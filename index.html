@@ -2491,15 +2491,56 @@ Access Key: <strong onclick="document.getElementById('accessKeyInput').value='RS
           <div style="font-size: 1.4rem; font-weight: 800; color: #DC2626; font-family: var(--font-mono); margin: 2px 0;">74.0%</div>
           <div style="font-size: 0.72rem; color: var(--text-body);">Teachers citing forgetting activity steps within 30 days as primary hurdle without cluster coaching.</div>
         </div>
-        <div style="background: var(--surface-subtle); padding: 0.85rem; border-radius: 8px; border-left: 4px solid var(--emerald-primary);">
-          <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Tri-Intervention Recovery</div>
-          <div style="font-size: 1.4rem; font-weight: 800; color: #059669; font-family: var(--font-mono); margin: 2px 0;">1.7%</div>
-          <div style="font-size: 0.72rem; color: var(--text-body);">Memory decay drops from 18.3% down to 1.7% when Shaikshik Samwaad is paired with micro-nudges.</div>
+        <div style="background: var(--surface-subtle); padding: 0.85rem; border-radius: 8px; border-left: 4px solid var(--emerald-primary); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Tri-Intervention Recovery</div>
+            <div style="font-size: 1.4rem; font-weight: 800; color: #059669; font-family: var(--font-mono); margin: 2px 0;">1.7%</div>
+            <div style="font-size: 0.72rem; color: var(--text-body);">Memory decay drops from 18.3% down to 1.7% when Shaikshik Samwaad is paired with micro-nudges.</div>
+          </div>
+          <div style="margin-top: 8px;">
+            <button onclick="toggleTriInterventionExplainer()" id="btnToggleTriExplainer" style="background: #ECFDF5; border: 1px solid #A7F3D0; color: #047857; font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.2s;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              <span>How this is measured (Plain English)</span>
+            </button>
+          </div>
         </div>
         <div style="background: var(--surface-subtle); padding: 0.85rem; border-radius: 8px; border-left: 4px solid #0284C7;">
           <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Retention Half-Life (t½)</div>
           <div style="font-size: 1.4rem; font-weight: 800; color: #0284C7; font-family: var(--font-mono); margin: 2px 0;">18 Days</div>
           <div style="font-size: 0.72rem; color: var(--text-body);">Days until 50% classroom practice drop without monthly cluster coaching touchpoint.</div>
+        </div>
+      </div>
+
+      <!-- Plain English Explainer Panel for Tri-Intervention Recovery -->
+      <div id="triInterventionExplainerPanel" style="display: none; margin-top: 0.85rem; margin-bottom: 0.85rem; padding: 1.1rem 1.25rem; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.65rem;">
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #DCFCE7; color: #15803D; padding: 2px 7px; border-radius: 4px; border: 1px solid #86EFAC;">DATA EXPLAINER</span>
+            <span style="font-size: 0.82rem; font-weight: 800; color: #14532D;">How We Measured Tri-Intervention Recovery</span>
+          </div>
+          <button onclick="toggleTriInterventionExplainer()" style="background: transparent; border: none; font-size: 1rem; color: #15803D; cursor: pointer; padding: 0 4px; line-height: 1;">✕</button>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.85rem; font-size: 0.78rem; color: #166534; line-height: 1.55;">
+          <div style="background: #FFFFFF; padding: 0.85rem; border-radius: 6px; border: 1px solid #DCFCE7;">
+            <div style="font-weight: 800; color: #14532D; margin-bottom: 0.3rem;">1. What Tri-Intervention Means</div>
+            Madhya Pradesh connects three separate professional development activities into one complete cycle:
+            <ul style="margin: 0.35rem 0 0 1rem; padding: 0;">
+              <li><strong>Digital Modules:</strong> Self-paced courses on DIKSHA for basic concept knowledge.</li>
+              <li><strong>District Orientation:</strong> Monthly meetings where master trainers align on lesson goals.</li>
+              <li><strong>Cluster Shaikshik Samwaad:</strong> Monthly school-level group meetings where teachers practice live teaching and solve classroom challenges together.</li>
+            </ul>
+          </div>
+
+          <div style="background: #FFFFFF; padding: 0.85rem; border-radius: 6px; border: 1px solid #DCFCE7;">
+            <div style="font-weight: 800; color: #14532D; margin-bottom: 0.3rem;">2. The Memory Barrier (18.3% Drop)</div>
+            In an in-depth study of 60 classrooms across 35 districts, 74.0% of teachers said that without regular cluster meetings, they forget multi-step classroom activities within 30 days. When teachers complete a single training without follow-up coaching, classroom practice drops at an estimated rate of 18.3% each month. About half of newly learned practices disappear within 18 days.
+          </div>
+
+          <div style="background: #FFFFFF; padding: 0.85rem; border-radius: 6px; border: 1px solid #DCFCE7;">
+            <div style="font-weight: 800; color: #14532D; margin-bottom: 0.3rem;">3. How 1.7% Recovery Happens</div>
+            When teachers participate in all three connected activities, this memory drop stops almost completely. Among the 14,210 verified teachers who attend cluster meetings regularly (3 or more rounds), month-to-month practice drop falls from 18.3% down to only 1.7% between rounds. The regular monthly coaching protects newly learned teaching methods from fading away.
+          </div>
         </div>
       </div>
       <div id="clss-transfer-visual" style="margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--surface-border);">
@@ -12682,6 +12723,21 @@ function scrollToSection(sectionId) {
         }
       }
     });
+  }
+
+  function toggleTriInterventionExplainer() {
+    const panel = document.getElementById('triInterventionExplainerPanel');
+    const btn = document.getElementById('btnToggleTriExplainer');
+    if (!panel) return;
+    const isHidden = (panel.style.display === 'none' || panel.style.display === '');
+    panel.style.display = isHidden ? 'block' : 'none';
+    if (btn) {
+      btn.style.background = isHidden ? '#DCFCE7' : '#ECFDF5';
+      btn.style.borderColor = isHidden ? '#86EFAC' : '#A7F3D0';
+    }
+    if (isHidden && typeof gsap !== 'undefined') {
+      gsap.from(panel, { opacity: 0, y: -8, duration: 0.25, ease: 'power2.out' });
+    }
   }
 
   </script>
