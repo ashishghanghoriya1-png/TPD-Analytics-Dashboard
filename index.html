@@ -2188,18 +2188,15 @@
 </div>
 <h2 class="auth-title">Restricted Executive Access</h2>
 <p class="auth-desc">Enter the access key to view teacher training numbers, district reach, and classroom assessment results.</p>
-<form id="authForm" onsubmit="handleAuthSubmit(event)">
+<form id="authForm" autocomplete="off" onsubmit="handleAuthSubmit(event)">
 <div class="auth-input-group">
-<input autocomplete="current-password" autofocus="" id="accessKeyInput" placeholder="Enter Access Key" required="" type="password"/>
+<input autocomplete="off" autofocus="" id="accessKeyInput" placeholder="Enter Access Key" required="" type="password"/>
 <button class="auth-toggle-btn" onclick="togglePasswordVisibility()" title="Show/Hide Access Key" type="button">
 <svg fill="none" height="18" id="eyeIcon" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18">
 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
 <circle cx="12" cy="12" r="3"></circle>
 </svg>
 </button>
-</div>
-<div style="font-size: 0.72rem; color: #475569; margin: 4px 0 10px 0; text-align: center; background: #F1F5F9; padding: 6px; border-radius: 6px;">
-Access Key: <strong onclick="document.getElementById('accessKeyInput').value='RSK-TPD-2026-SECURE'" style="color: #0284C7; user-select: all; cursor: pointer;">RSK-TPD-2026-SECURE</strong> (Click to auto-fill)
 </div>
 <div class="auth-error-msg" id="authErrorMsg" style="display: none;"></div>
 <button class="auth-submit-btn" id="authSubmitBtn" type="submit">
@@ -12472,16 +12469,7 @@ Exact model predictions testing each concrete intervention across the state teac
 
 
     /* --- Executive Password Protection Gate Logic --- */
-  const VALID_KEYS = [
-    'RSK-TPD-2026-SECURE',
-    'rsk-tpd-2026-secure',
-    'Rsk_Tpd#2026.mp',
-    'RSK_tpd#2026.mp',
-    'Rsk_TPD#2026.mp',
-    'RSK_TPD#2026.mp',
-    'peepul',
-    'rsk'
-  ];
+  const VALID_KEY_HASH = '4d5e24dc516a786a8ee90aac7911cf851c84c71c72bf5c49b9a830fefece65a9';
 
   async function computeHash(text) {
     try {
@@ -12493,7 +12481,7 @@ Exact model predictions testing each concrete intervention across the state teac
     } catch (err) {
       console.warn('crypto.subtle fallback', err);
     }
-    return text;
+    return '';
   }
 
   function checkExistingAuth() {
@@ -12519,12 +12507,8 @@ Exact model predictions testing each concrete intervention across the state teac
       btn.innerText = 'Verifying...';
     }
     
-    const cleanInput = val.toLowerCase().replace(/[^a-z0-9]/g, '');
-    const isMatch = VALID_KEYS.includes(val) || 
-                    cleanInput === 'rsktpd2026secure' || 
-                    cleanInput === 'rsktpd2026mp' || 
-                    cleanInput === 'rsk' || 
-                    cleanInput === 'peepul';
+    const hashedInput = await computeHash(val);
+    const isMatch = (hashedInput === VALID_KEY_HASH);
 
     if (isMatch) {
       sessionStorage.setItem('rsk_tpd_auth_session', 'authorized_session');
@@ -12532,7 +12516,7 @@ Exact model predictions testing each concrete intervention across the state teac
       unlockGate(true);
     } else {
       if (errEl) {
-        errEl.textContent = 'Incorrect access key. Use: RSK-TPD-2026-SECURE';
+        errEl.textContent = 'Incorrect access key. Please contact the RSK Analytics team.';
         errEl.style.display = 'block';
       }
       if (input) {
