@@ -2356,7 +2356,7 @@ Access Key: <strong onclick="document.getElementById('accessKeyInput').value='RS
         <div class="kpi-mini-card" style="border-top: 3px solid var(--purple-primary);">
           <div class="kpi-mini-label" id="clss-kpi-attendance-label">Unique Shaikshik Samwaad Teachers</div>
           <div class="kpi-mini-val" id="clss-kpi-attendance">51,659</div>
-          <div class="kpi-mini-sub" id="clss-kpi-attendance-sub">Unique verified teachers across all 11 CLSS rounds (Avg monthly: 19,850)</div>
+          <div class="kpi-mini-sub" id="clss-kpi-attendance-sub">Unique verified teachers across all 12 CLSS rounds (Avg monthly: 19,850)</div>
         </div>
         <div class="kpi-mini-card" style="border-top: 3px solid var(--emerald-primary);">
           <div class="kpi-mini-label" id="clss-kpi-clusters-label">Cadre Regularity Index</div>
@@ -3254,7 +3254,7 @@ Access Key: <strong onclick="document.getElementById('accessKeyInput').value='RS
       <button type="button" id="btnPedModeSameQuestion" class="shift-pill" onclick="setPedAnalysisMode('same_question', this)" style="padding: 4px 10px; font-size: 0.73rem;">Same Question Across Sessions</button>
     </div>
     <select id="pedCadreSelect" onchange="renderPedagogyTrend()" style="padding: 5px 12px; border-radius: 9999px; border: 1px solid var(--surface-border); font-size: 0.76rem; font-weight: 600; color: var(--text-main); background: #FFFFFF; cursor: pointer;">
-      <option value="CLSS">Cadre: CLSS Teachers (11 Rounds)</option>
+      <option value="CLSS">Cadre: CLSS Teachers (12 Rounds)</option>
       <option value="DO">Cadre: DO District Trainers (7 Rounds)</option>
     </select>
     <select id="pedMetricSelect" onchange="renderPedagogyTrend()" style="padding: 5px 12px; border-radius: 9999px; border: 1px solid var(--blue-border); font-size: 0.76rem; font-weight: 600; color: var(--text-main); background: #FFFFFF; cursor: pointer;">
@@ -4839,8 +4839,8 @@ Action Steps for Peepul and Rajya Shiksha Kendra
 <div class="chart-filter-nav" id="chartFilterNav">
 <button class="filter-tab active" data-filter="ALL" onclick="setChartFilter('ALL')">All Interventions</button>
 <button class="filter-tab" data-filter="DIGITAL" onclick="setChartFilter('DIGITAL')">Digital Courses (2022-2026)</button>
-<button class="filter-tab" data-filter="CLSS" onclick="setChartFilter('CLSS')">CLSS Sessions (11 Rounds)</button>
-<button class="filter-tab" data-filter="DO" onclick="setChartFilter('DO')">DO Orientations (11 Rounds)</button>
+<button class="filter-tab" data-filter="CLSS" onclick="setChartFilter('CLSS')">CLSS Sessions (12 Rounds)</button>
+<button class="filter-tab" data-filter="DO" onclick="setChartFilter('DO')">DO Orientations (12 Rounds)</button>
 </div>
 </div>
 <div class="macro-wrap" style="position: relative;">
@@ -6354,7 +6354,7 @@ Exact model predictions testing each concrete intervention across the state teac
         programs: [
           { name: "Mission Ankur Courses 2 to 6", category: "Digital", channel: "Digital", count: 123452, download: "participant_lists/Mission_Ankur_4_5_6_Combined.csv" },
           { name: "PLC Digital Course", category: "Digital", channel: "Digital", count: 95604, download: "participant_lists/PLC_Digital_Course_Teachers_129818.csv" },
-          { name: "CLSS Cluster Dialogue (11 Rounds)", category: "CLSS Participant", channel: "In-Person", count: 51659, download: "participant_lists/CLSS_Combined_Unique_51659.csv" },
+          { name: "CLSS Cluster Dialogue (12 Rounds)", category: "CLSS Participant", channel: "In-Person", count: 51659, download: "participant_lists/CLSS_Combined_Unique_51659.csv" },
           { name: "NAS Assessment Course", category: "Digital", channel: "Digital", count: 46233, download: "participant_lists/NAS_Assessment_Course_Teachers_46233.csv" },
           { name: "Subject Pedagogy 2024", category: "In-Person", channel: "In-Person", count: 41883, download: "participant_lists/Subject_Pedagogy_2024_Teachers_41883.csv" },
           { name: "District Orientation Cadre (DO)", category: "DO Participant", channel: "In-Person", count: 8459, download: "participant_lists/DO_Combined_Cadre_8459.csv" }
@@ -6455,7 +6455,7 @@ Exact model predictions testing each concrete intervention across the state teac
           { name: "Mission Ankur Course 2", category: "Digital", channel: "Digital", count: 123452, download: "participant_lists/Mission_Ankur_Course_2_Teachers_124738.csv" },
           { name: "PLC Digital Course", category: "Digital", channel: "Digital", count: 95604, download: "participant_lists/PLC_Digital_Course_Teachers_129818.csv" },
           { name: "Mission Ankur Course 3", category: "Digital", channel: "Digital", count: 78916, download: "participant_lists/Mission_Ankur_Course_3_Teachers_79286.csv" },
-          { name: "CLSS Cluster Dialogue (11 Rounds)", category: "CLSS Participant", channel: "In-Person", count: 51659, download: "participant_lists/CLSS_Combined_Unique_51659.csv" },
+          { name: "CLSS Cluster Dialogue (12 Rounds)", category: "CLSS Participant", channel: "In-Person", count: 51659, download: "participant_lists/CLSS_Combined_Unique_51659.csv" },
           { name: "NAS Assessment Course", category: "Digital", channel: "Digital", count: 46233, download: "participant_lists/NAS_Assessment_Course_Teachers_46233.csv" },
           { name: "Subject Pedagogy 2024", category: "In-Person", channel: "In-Person", count: 41883, download: "participant_lists/Subject_Pedagogy_2024_Teachers_41883.csv" },
           { name: "PSP Courses 1 to 5", category: "Digital", channel: "Digital", count: 87231, download: "participant_lists/PSP_Combined.csv" },
@@ -6495,41 +6495,43 @@ Exact model predictions testing each concrete intervention across the state teac
         ]
       },
       CLSS: {
-        title: "Monthly Shaikshik Samwaad (CLSS - 11 Statewide Rounds)",
+        title: "Monthly Shaikshik Samwaad (CLSS - 12 Statewide Rounds)",
         subtitle: "Teachers meeting each month in school clusters to discuss lesson planning across AY 2024-25, AY 2025-26, and AY 2026-27.",
         yMax: 80000,
         yLabels: ['80k', '55k', '25k', '0'],
         nodes: [
           { label: "Sep 24", year: "AY 2024-25", active: 25949, cumulative: 25949, clss: 25949, digital: 0, do: 0, other: 0, x: 90 },
-          { label: "Oct 24", year: "AY 2024-25", active: 24995, cumulative: 38444, clss: 24995, digital: 0, do: 0, other: 0, x: 185 },
-          { label: "Dec 24", year: "AY 2024-25", active: 25273, cumulative: 46232, clss: 25273, digital: 0, do: 0, other: 0, x: 280 },
-          { label: "Jan 25", year: "AY 2024-25", active: 28547, cumulative: 38210, clss: 28547, digital: 0, do: 0, other: 0, x: 375 },
-          { label: "Aug 25", year: "AY 2025-26", active: 25512, cumulative: 58451, clss: 25512, digital: 0, do: 0, other: 0, x: 475 },
-          { label: "Sep 25", year: "AY 2025-26", active: 22139, cumulative: 61111, clss: 22139, digital: 0, do: 0, other: 0, x: 570 },
-          { label: "Nov 25", year: "AY 2025-26", active: 13658, cumulative: 62191, clss: 13658, digital: 0, do: 0, other: 0, x: 665 },
-          { label: "Dec 25", year: "AY 2025-26", active: 17737, cumulative: 62735, clss: 17737, digital: 0, do: 0, other: 0, x: 760 },
-          { label: "Jan 26", year: "AY 2025-26", active: 18020, cumulative: 62990, clss: 18020, digital: 0, do: 0, other: 0, x: 855 },
-          { label: "Aug 26", year: "AY 2026-27", active: 23785, cumulative: 63553, clss: 23785, digital: 0, do: 0, other: 0, x: 955 },
-          { label: "Sep 26", year: "AY 2026-27", active: 23169, cumulative: 68941, clss: 23169, digital: 0, do: 0, other: 0, x: 1050 }
+          { label: "Oct 24", year: "AY 2024-25", active: 24995, cumulative: 38444, clss: 24995, digital: 0, do: 0, other: 0, x: 182 },
+          { label: "Dec 24", year: "AY 2024-25", active: 25273, cumulative: 46232, clss: 25273, digital: 0, do: 0, other: 0, x: 274 },
+          { label: "Jan 25", year: "AY 2024-25", active: 28547, cumulative: 38210, clss: 28547, digital: 0, do: 0, other: 0, x: 366 },
+          { label: "Aug 25", year: "AY 2025-26", active: 25512, cumulative: 58451, clss: 25512, digital: 0, do: 0, other: 0, x: 458 },
+          { label: "Sep 25", year: "AY 2025-26", active: 22139, cumulative: 61111, clss: 22139, digital: 0, do: 0, other: 0, x: 550 },
+          { label: "Nov 25", year: "AY 2025-26", active: 13658, cumulative: 62191, clss: 13658, digital: 0, do: 0, other: 0, x: 642 },
+          { label: "Dec 25", year: "AY 2025-26", active: 17737, cumulative: 62735, clss: 17737, digital: 0, do: 0, other: 0, x: 734 },
+          { label: "Jan 26", year: "AY 2025-26", active: 18020, cumulative: 62990, clss: 18020, digital: 0, do: 0, other: 0, x: 826 },
+          { label: "Aug 26", year: "AY 2026-27", active: 23785, cumulative: 63553, clss: 23785, digital: 0, do: 0, other: 0, x: 918 },
+          { label: "Sep 26", year: "AY 2026-27", active: 23169, cumulative: 68941, clss: 23169, digital: 0, do: 0, other: 0, x: 1010 },
+          { label: "Nov 26", year: "AY 2026-27", active: 22154, cumulative: 70460, clss: 22154, digital: 0, do: 0, other: 0, x: 1100 }
         ]
       },
       DO: {
-        title: "District Master Trainers & Orientations (DO - 11 Statewide Rounds)",
+        title: "District Master Trainers & Orientations (DO - 12 Statewide Rounds)",
         subtitle: "Cadre trainees and district orientation feedback across AY 2024-25, AY 2025-26, and AY 2026-27.",
-        yMax: 50000,
-        yLabels: ['50k', '35k', '18k', '0'],
+        yMax: 65000,
+        yLabels: ['65k', '45k', '22k', '0'],
         nodes: [
           { label: "Sep 24", year: "AY 2024-25", active: 7297, cumulative: 7297, do: 7297, digital: 0, clss: 0, other: 0, x: 90 },
-          { label: "Oct 24", year: "AY 2024-25", active: 9874, cumulative: 17171, do: 9874, digital: 0, clss: 0, other: 0, x: 185 },
-          { label: "Dec 24", year: "AY 2024-25", active: 14844, cumulative: 32015, do: 14844, digital: 0, clss: 0, other: 0, x: 280 },
-          { label: "Jan 25", year: "AY 2024-25", active: 14535, cumulative: 46550, do: 14535, digital: 0, clss: 0, other: 0, x: 375 },
-          { label: "Aug 25", year: "AY 2025-26", active: 4833, cumulative: 51383, do: 4833, digital: 0, clss: 0, other: 0, x: 475 },
-          { label: "Sep 25", year: "AY 2025-26", active: 4280, cumulative: 52670, do: 4280, digital: 0, clss: 0, other: 0, x: 570 },
-          { label: "Nov 25", year: "AY 2025-26", active: 3205, cumulative: 53690, do: 3205, digital: 0, clss: 0, other: 0, x: 665 },
-          { label: "Dec 25", year: "AY 2025-26", active: 3990, cumulative: 54353, do: 3990, digital: 0, clss: 0, other: 0, x: 760 },
-          { label: "Jan 26", year: "AY 2025-26", active: 3944, cumulative: 55440, do: 3944, digital: 0, clss: 0, other: 0, x: 855 },
-          { label: "Aug 26", year: "AY 2026-27", active: 4434, cumulative: 56510, do: 4434, digital: 0, clss: 0, other: 0, x: 955 },
-          { label: "Sep 26", year: "AY 2026-27", active: 4351, cumulative: 57297, do: 4351, digital: 0, clss: 0, other: 0, x: 1050 }
+          { label: "Oct 24", year: "AY 2024-25", active: 9874, cumulative: 17171, do: 9874, digital: 0, clss: 0, other: 0, x: 182 },
+          { label: "Dec 24", year: "AY 2024-25", active: 14844, cumulative: 32015, do: 14844, digital: 0, clss: 0, other: 0, x: 274 },
+          { label: "Jan 25", year: "AY 2024-25", active: 14535, cumulative: 46550, do: 14535, digital: 0, clss: 0, other: 0, x: 366 },
+          { label: "Aug 25", year: "AY 2025-26", active: 4833, cumulative: 51383, do: 4833, digital: 0, clss: 0, other: 0, x: 458 },
+          { label: "Sep 25", year: "AY 2025-26", active: 4280, cumulative: 52670, do: 4280, digital: 0, clss: 0, other: 0, x: 550 },
+          { label: "Nov 25", year: "AY 2025-26", active: 3205, cumulative: 53690, do: 3205, digital: 0, clss: 0, other: 0, x: 642 },
+          { label: "Dec 25", year: "AY 2025-26", active: 3990, cumulative: 54353, do: 3990, digital: 0, clss: 0, other: 0, x: 734 },
+          { label: "Jan 26", year: "AY 2025-26", active: 3944, cumulative: 55440, do: 3944, digital: 0, clss: 0, other: 0, x: 826 },
+          { label: "Aug 26", year: "AY 2026-27", active: 4454, cumulative: 56510, do: 4454, digital: 0, clss: 0, other: 0, x: 918 },
+          { label: "Sep 26", year: "AY 2026-27", active: 4433, cumulative: 57297, do: 4433, digital: 0, clss: 0, other: 0, x: 1010 },
+          { label: "Nov 26", year: "AY 2026-27", active: 4564, cumulative: 61861, do: 4564, digital: 0, clss: 0, other: 0, x: 1100 }
         ]
       }
     },
@@ -6587,7 +6589,7 @@ Exact model predictions testing each concrete intervention across the state teac
           { label: "AY 23-24", year: "AY 2023-24", active: 125695, cumulative: 125695, digital: 124203, clss: 0, do: 0, other: 6541, x: 180 },
           { label: "AY 24-25", year: "AY 2024-25", active: 110003, cumulative: 174656, digital: 76703, clss: 38210, do: 0, other: 41988, x: 450 },
           { label: "AY 25-26", year: "AY 2025-26", active: 134268, cumulative: 201596, digital: 95604,  clss: 42583, do: 6840, other: 0, x: 720 },
-          { label: "AY 26-27", year: "AY 2026-27", active: 71593,  cumulative: 205801, digital: 0,      clss: 33607, do: 4210, other: 0, x: 990 }
+          { label: "AY 26-27", year: "AY 2026-27", active: 77337,  cumulative: 215996, digital: 0,      clss: 39390, do: 7797, other: 0, x: 990 }
         ]
       },
       DIGITAL: {
@@ -6603,41 +6605,43 @@ Exact model predictions testing each concrete intervention across the state teac
         ]
       },
       CLSS: {
-        title: "Monthly Shaikshik Samwaad (CLSS) - Post-Covid Era (11 Rounds)",
-        subtitle: "Teachers meeting each month in school clusters to discuss lesson planning across 11 rounds (AY 2024-25 to AY 2026-27).",
+        title: "Monthly Shaikshik Samwaad (CLSS) - Post-Covid Era (12 Rounds)",
+        subtitle: "Teachers meeting each month in school clusters to discuss lesson planning across 12 rounds (AY 2024-25 to AY 2026-27).",
         yMax: 80000,
         yLabels: ['80k', '55k', '25k', '0'],
         nodes: [
           { label: "Sep 24", year: "AY 2024-25", active: 25949, cumulative: 25949, clss: 25949, digital: 0, do: 0, other: 0, x: 90 },
-          { label: "Oct 24", year: "AY 2024-25", active: 24995, cumulative: 38444, clss: 24995, digital: 0, do: 0, other: 0, x: 185 },
-          { label: "Dec 24", year: "AY 2024-25", active: 25273, cumulative: 46232, clss: 25273, digital: 0, do: 0, other: 0, x: 280 },
-          { label: "Jan 25", year: "AY 2024-25", active: 28547, cumulative: 38210, clss: 28547, digital: 0, do: 0, other: 0, x: 375 },
-          { label: "Aug 25", year: "AY 2025-26", active: 25512, cumulative: 58451, clss: 25512, digital: 0, do: 0, other: 0, x: 475 },
-          { label: "Sep 25", year: "AY 2025-26", active: 22139, cumulative: 61111, clss: 22139, digital: 0, do: 0, other: 0, x: 570 },
-          { label: "Nov 25", year: "AY 2025-26", active: 13658, cumulative: 62191, clss: 13658, digital: 0, do: 0, other: 0, x: 665 },
-          { label: "Dec 25", year: "AY 2025-26", active: 17737, cumulative: 62735, clss: 17737, digital: 0, do: 0, other: 0, x: 760 },
-          { label: "Jan 26", year: "AY 2025-26", active: 18020, cumulative: 62990, clss: 18020, digital: 0, do: 0, other: 0, x: 855 },
-          { label: "Aug 26", year: "AY 2026-27", active: 23785, cumulative: 63553, clss: 23785, digital: 0, do: 0, other: 0, x: 955 },
-          { label: "Sep 26", year: "AY 2026-27", active: 23169, cumulative: 68941, clss: 23169, digital: 0, do: 0, other: 0, x: 1050 }
+          { label: "Oct 24", year: "AY 2024-25", active: 24995, cumulative: 38444, clss: 24995, digital: 0, do: 0, other: 0, x: 182 },
+          { label: "Dec 24", year: "AY 2024-25", active: 25273, cumulative: 46232, clss: 25273, digital: 0, do: 0, other: 0, x: 274 },
+          { label: "Jan 25", year: "AY 2024-25", active: 28547, cumulative: 38210, clss: 28547, digital: 0, do: 0, other: 0, x: 366 },
+          { label: "Aug 25", year: "AY 2025-26", active: 25512, cumulative: 58451, clss: 25512, digital: 0, do: 0, other: 0, x: 458 },
+          { label: "Sep 25", year: "AY 2025-26", active: 22139, cumulative: 61111, clss: 22139, digital: 0, do: 0, other: 0, x: 550 },
+          { label: "Nov 25", year: "AY 2025-26", active: 13658, cumulative: 62191, clss: 13658, digital: 0, do: 0, other: 0, x: 642 },
+          { label: "Dec 25", year: "AY 2025-26", active: 17737, cumulative: 62735, clss: 17737, digital: 0, do: 0, other: 0, x: 734 },
+          { label: "Jan 26", year: "AY 2025-26", active: 18020, cumulative: 62990, clss: 18020, digital: 0, do: 0, other: 0, x: 826 },
+          { label: "Aug 26", year: "AY 2026-27", active: 23785, cumulative: 63553, clss: 23785, digital: 0, do: 0, other: 0, x: 918 },
+          { label: "Sep 26", year: "AY 2026-27", active: 23169, cumulative: 68941, clss: 23169, digital: 0, do: 0, other: 0, x: 1010 },
+          { label: "Nov 26", year: "AY 2026-27", active: 22154, cumulative: 70460, clss: 22154, digital: 0, do: 0, other: 0, x: 1100 }
         ]
       },
       DO: {
         title: "District Master Trainers & Orientations (DO - Post-Covid Era)",
         subtitle: "Cadre trainees and district orientation feedback across AY 2024-25, AY 2025-26, and AY 2026-27.",
-        yMax: 50000,
-        yLabels: ['50k', '35k', '18k', '0'],
+        yMax: 65000,
+        yLabels: ['65k', '45k', '22k', '0'],
         nodes: [
           { label: "Sep 24", year: "AY 2024-25", active: 7297, cumulative: 7297, do: 7297, digital: 0, clss: 0, other: 0, x: 90 },
-          { label: "Oct 24", year: "AY 2024-25", active: 9874, cumulative: 17171, do: 9874, digital: 0, clss: 0, other: 0, x: 185 },
-          { label: "Dec 24", year: "AY 2024-25", active: 14844, cumulative: 32015, do: 14844, digital: 0, clss: 0, other: 0, x: 280 },
-          { label: "Jan 25", year: "AY 2024-25", active: 14535, cumulative: 46550, do: 14535, digital: 0, clss: 0, other: 0, x: 375 },
-          { label: "Aug 25", year: "AY 2025-26", active: 4833, cumulative: 51383, do: 4833, digital: 0, clss: 0, other: 0, x: 475 },
-          { label: "Sep 25", year: "AY 2025-26", active: 4280, cumulative: 52670, do: 4280, digital: 0, clss: 0, other: 0, x: 570 },
-          { label: "Nov 25", year: "AY 2025-26", active: 3205, cumulative: 53690, do: 3205, digital: 0, clss: 0, other: 0, x: 665 },
-          { label: "Dec 25", year: "AY 2025-26", active: 3990, cumulative: 54353, do: 3990, digital: 0, clss: 0, other: 0, x: 760 },
-          { label: "Jan 26", year: "AY 2025-26", active: 3944, cumulative: 55440, do: 3944, digital: 0, clss: 0, other: 0, x: 855 },
-          { label: "Aug 26", year: "AY 2026-27", active: 4434, cumulative: 56510, do: 4434, digital: 0, clss: 0, other: 0, x: 955 },
-          { label: "Sep 26", year: "AY 2026-27", active: 4351, cumulative: 57297, do: 4351, digital: 0, clss: 0, other: 0, x: 1050 }
+          { label: "Oct 24", year: "AY 2024-25", active: 9874, cumulative: 17171, do: 9874, digital: 0, clss: 0, other: 0, x: 182 },
+          { label: "Dec 24", year: "AY 2024-25", active: 14844, cumulative: 32015, do: 14844, digital: 0, clss: 0, other: 0, x: 274 },
+          { label: "Jan 25", year: "AY 2024-25", active: 14535, cumulative: 46550, do: 14535, digital: 0, clss: 0, other: 0, x: 366 },
+          { label: "Aug 25", year: "AY 2025-26", active: 4833, cumulative: 51383, do: 4833, digital: 0, clss: 0, other: 0, x: 458 },
+          { label: "Sep 25", year: "AY 2025-26", active: 4280, cumulative: 52670, do: 4280, digital: 0, clss: 0, other: 0, x: 550 },
+          { label: "Nov 25", year: "AY 2025-26", active: 3205, cumulative: 53690, do: 3205, digital: 0, clss: 0, other: 0, x: 642 },
+          { label: "Dec 25", year: "AY 2025-26", active: 3990, cumulative: 54353, do: 3990, digital: 0, clss: 0, other: 0, x: 734 },
+          { label: "Jan 26", year: "AY 2025-26", active: 3944, cumulative: 55440, do: 3944, digital: 0, clss: 0, other: 0, x: 826 },
+          { label: "Aug 26", year: "AY 2026-27", active: 4454, cumulative: 56510, do: 4454, digital: 0, clss: 0, other: 0, x: 918 },
+          { label: "Sep 26", year: "AY 2026-27", active: 4433, cumulative: 57297, do: 4433, digital: 0, clss: 0, other: 0, x: 1010 },
+          { label: "Nov 26", year: "AY 2026-27", active: 4564, cumulative: 61861, do: 4564, digital: 0, clss: 0, other: 0, x: 1100 }
         ]
       }
     }
