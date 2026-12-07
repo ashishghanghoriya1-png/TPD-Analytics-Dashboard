@@ -3158,6 +3158,73 @@ Access Key: <strong onclick="document.getElementById('accessKeyInput').value='RS
 
     </div>
 
+    <!-- ALL-55 DISTRICT OVERALL SCORECARD (LIVE 2022-2026 + AY 2026-27 CASCADE) -->
+    <div class="panel" id="district-55-scorecard-panel" style="margin-bottom: 1.5rem; border-top: 4px solid #0284C7;">
+      <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: flex-start;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
+            <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #E0F2FE; color: #0284C7; padding: 2px 7px; border-radius: 4px; border: 1px solid #BAE6FD;">ALL 55 DISTRICTS LIVE</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Observed Attendance, Retention &amp; DO-to-CLSS Cascade Fidelity</span>
+          </div>
+          <div class="panel-title">All 55 Districts: Overall Training &amp; Cascade Scorecard (2022 to Nov 2026)</div>
+          <div class="panel-desc">Live verified counts across all 55 administrative districts combining multi-year online completion rates with August, September, and November 2026 cluster and district orientation data.</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+          <input type="text" id="dist55SearchInput" oninput="render55DistrictScorecard()" placeholder="Search district..." style="padding: 5px 10px; border-radius: 6px; border: 1px solid var(--surface-border); font-size: 0.78rem; width: 165px; outline: none; background: #FFFFFF;">
+          <select id="dist55SortSelect" onchange="render55DistrictScorecard()" style="padding: 5px 10px; border-radius: 6px; border: 1px solid var(--surface-border); font-size: 0.78rem; font-weight: 700; color: var(--text-main); background: #FFFFFF; cursor: pointer;">
+            <option value="ay26_clss">Sort: AY 26-27 CLSS Reach</option>
+            <option value="nov26_clss">Sort: Nov 2026 Attendance</option>
+            <option value="sep_nov_ret">Sort: Sep-to-Nov Return %</option>
+            <option value="dep_fidelity">Sort: Nov DO Deployment Fidelity %</option>
+            <option value="dig_comp_rate">Sort: Digital Completion %</option>
+            <option value="district">Sort: District Name (A-Z)</option>
+          </select>
+          <button type="button" class="dl-btn" onclick="download55DistrictScorecardXlsx()" style="font-size: 0.76rem; padding: 5px 11px;">
+            Download 55 Districts (.xlsx)
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Strip -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin: 0.85rem 0 1rem;">
+        <div style="background: var(--surface-subtle); padding: 0.8rem 0.95rem; border-radius: 8px; border-left: 4px solid #0284C7;">
+          <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">District Reporting Coverage</div>
+          <div style="font-size: 1.35rem; font-weight: 800; color: #0284C7; font-family: var(--font-mono); margin: 2px 0;">55 / 55</div>
+          <div style="font-size: 0.72rem; color: var(--text-body);">Every administrative district (including Mauganj, Maihar, Pandhurna, Niwari) active in Nov 2026.</div>
+        </div>
+        <div style="background: var(--surface-subtle); padding: 0.8rem 0.95rem; border-radius: 8px; border-left: 4px solid #059669;">
+          <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Top Nov Deployment Fidelity</div>
+          <div id="dist55TopFidelityVal" style="font-size: 1.35rem; font-weight: 800; color: #059669; font-family: var(--font-mono); margin: 2px 0;">--</div>
+          <div id="dist55TopFidelitySub" style="font-size: 0.72rem; color: var(--text-body);">Highest district share of DO trainers leading Nov clusters.</div>
+        </div>
+        <div style="background: var(--surface-subtle); padding: 0.8rem 0.95rem; border-radius: 8px; border-left: 4px solid #D97706;">
+          <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Lowest Nov Deployment Fidelity</div>
+          <div id="dist55LowFidelityVal" style="font-size: 1.35rem; font-weight: 800; color: #D97706; font-family: var(--font-mono); margin: 2px 0;">--</div>
+          <div id="dist55LowFidelitySub" style="font-size: 0.72rem; color: var(--text-body);">District needing immediate DO-to-cluster deployment follow-up.</div>
+        </div>
+      </div>
+
+      <!-- Scrollable 55-District Table -->
+      <div style="max-height: 430px; overflow-y: auto; border: 1px solid var(--surface-border); border-radius: 8px; background: #FFFFFF;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.78rem; text-align: left;">
+          <thead style="position: sticky; top: 0; z-index: 5; background: var(--surface-subtle); border-bottom: 2px solid var(--surface-border);">
+            <tr style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">
+              <th style="padding: 9px 10px;">#</th>
+              <th style="padding: 9px 10px;">District</th>
+              <th style="padding: 9px 10px; text-align: right;">AY 26-27 CLSS</th>
+              <th style="padding: 9px 10px; text-align: right;">Nov 26 CLSS</th>
+              <th style="padding: 9px 10px; text-align: right;">Sep-Nov Return</th>
+              <th style="padding: 9px 10px; text-align: right;">Nov DO Cadre</th>
+              <th style="padding: 9px 10px; text-align: right;">Nov Deploy Fidelity</th>
+              <th style="padding: 9px 10px; text-align: right;">Nov Cert. Rate</th>
+              <th style="padding: 9px 10px; text-align: right;">Digital Comp. %</th>
+            </tr>
+          </thead>
+          <tbody id="dist55ScorecardBody"></tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="panel" id="pedagogy-panel">
 <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: flex-start;">
   <div>
@@ -12752,6 +12819,71 @@ function scrollToSection(sectionId) {
       gsap.from(panel, { opacity: 0, y: -8, duration: 0.25, ease: 'power2.out' });
     }
   }
+
+
+  const district55LiveData = [{"district": "AGAR MALWA", "ay26_clss": 369, "nov26_clss": 194, "sep_nov_ret": 51.6, "nov_do": 3, "nov_fac": 40, "nov_overlap": 1, "dep_fidelity": 33.3, "cert_rate": 2.5, "dig_comp_rate": 72.2, "dig_note": "Direct"}, {"district": "ALIRAJPUR", "ay26_clss": 567, "nov26_clss": 308, "sep_nov_ret": 50.9, "nov_do": 103, "nov_fac": 96, "nov_overlap": 68, "dep_fidelity": 66.0, "cert_rate": 70.8, "dig_comp_rate": 83.4, "dig_note": "Direct"}, {"district": "ANUPPUR", "ay26_clss": 450, "nov26_clss": 246, "sep_nov_ret": 53.4, "nov_do": 69, "nov_fac": 69, "nov_overlap": 52, "dep_fidelity": 75.4, "cert_rate": 75.4, "dig_comp_rate": 78.1, "dig_note": "Direct"}, {"district": "ASHOKNAGAR", "ay26_clss": 505, "nov26_clss": 302, "sep_nov_ret": 59.9, "nov_do": 68, "nov_fac": 73, "nov_overlap": 50, "dep_fidelity": 73.5, "cert_rate": 68.5, "dig_comp_rate": 84.0, "dig_note": "Direct"}, {"district": "BALAGHAT", "ay26_clss": 1229, "nov26_clss": 663, "sep_nov_ret": 50.8, "nov_do": 102, "nov_fac": 117, "nov_overlap": 71, "dep_fidelity": 69.6, "cert_rate": 60.7, "dig_comp_rate": 80.0, "dig_note": "Direct"}, {"district": "BARWANI", "ay26_clss": 859, "nov26_clss": 429, "sep_nov_ret": 49.7, "nov_do": 95, "nov_fac": 87, "nov_overlap": 54, "dep_fidelity": 56.8, "cert_rate": 62.1, "dig_comp_rate": 82.0, "dig_note": "Direct"}, {"district": "BETUL", "ay26_clss": 1306, "nov26_clss": 800, "sep_nov_ret": 63.7, "nov_do": 134, "nov_fac": 137, "nov_overlap": 108, "dep_fidelity": 80.6, "cert_rate": 78.8, "dig_comp_rate": 76.0, "dig_note": "Direct"}, {"district": "BHIND", "ay26_clss": 1003, "nov26_clss": 502, "sep_nov_ret": 50.2, "nov_do": 93, "nov_fac": 95, "nov_overlap": 65, "dep_fidelity": 69.9, "cert_rate": 68.4, "dig_comp_rate": 79.5, "dig_note": "Direct"}, {"district": "BHOPAL", "ay26_clss": 563, "nov26_clss": 251, "sep_nov_ret": 40.9, "nov_do": 66, "nov_fac": 59, "nov_overlap": 44, "dep_fidelity": 66.7, "cert_rate": 74.6, "dig_comp_rate": 79.8, "dig_note": "Direct"}, {"district": "BURHANPUR", "ay26_clss": 322, "nov26_clss": 169, "sep_nov_ret": 38.9, "nov_do": 41, "nov_fac": 46, "nov_overlap": 29, "dep_fidelity": 70.7, "cert_rate": 63.0, "dig_comp_rate": 75.8, "dig_note": "Direct"}, {"district": "CHHATARPUR", "ay26_clss": 1092, "nov26_clss": 593, "sep_nov_ret": 54.8, "nov_do": 96, "nov_fac": 96, "nov_overlap": 56, "dep_fidelity": 58.3, "cert_rate": 58.3, "dig_comp_rate": 80.2, "dig_note": "Direct"}, {"district": "CHHINDWARA", "ay26_clss": 1437, "nov26_clss": 856, "sep_nov_ret": 55.3, "nov_do": 153, "nov_fac": 163, "nov_overlap": 119, "dep_fidelity": 77.8, "cert_rate": 73.0, "dig_comp_rate": 76.9, "dig_note": "Direct"}, {"district": "DAMOH", "ay26_clss": 726, "nov26_clss": 407, "sep_nov_ret": 50.8, "nov_do": 81, "nov_fac": 78, "nov_overlap": 55, "dep_fidelity": 67.9, "cert_rate": 70.5, "dig_comp_rate": 78.3, "dig_note": "Direct"}, {"district": "DATIA", "ay26_clss": 574, "nov26_clss": 332, "sep_nov_ret": 54.6, "nov_do": 60, "nov_fac": 48, "nov_overlap": 38, "dep_fidelity": 63.3, "cert_rate": 79.2, "dig_comp_rate": 80.2, "dig_note": "Direct"}, {"district": "DEWAS", "ay26_clss": 669, "nov26_clss": 443, "sep_nov_ret": 54.2, "nov_do": 81, "nov_fac": 111, "nov_overlap": 69, "dep_fidelity": 85.2, "cert_rate": 62.2, "dig_comp_rate": 75.7, "dig_note": "Direct"}, {"district": "DHAR", "ay26_clss": 1317, "nov26_clss": 746, "sep_nov_ret": 56.8, "nov_do": 158, "nov_fac": 145, "nov_overlap": 107, "dep_fidelity": 67.7, "cert_rate": 73.8, "dig_comp_rate": 78.2, "dig_note": "Direct"}, {"district": "DINDORI", "ay26_clss": 478, "nov26_clss": 175, "sep_nov_ret": 36.3, "nov_do": 52, "nov_fac": 51, "nov_overlap": 27, "dep_fidelity": 51.9, "cert_rate": 52.9, "dig_comp_rate": 78.7, "dig_note": "Direct"}, {"district": "GUNA", "ay26_clss": 691, "nov26_clss": 356, "sep_nov_ret": 48.3, "nov_do": 78, "nov_fac": 78, "nov_overlap": 45, "dep_fidelity": 57.7, "cert_rate": 57.7, "dig_comp_rate": 79.0, "dig_note": "Direct"}, {"district": "GWALIOR", "ay26_clss": 839, "nov26_clss": 392, "sep_nov_ret": 42.5, "nov_do": 83, "nov_fac": 73, "nov_overlap": 47, "dep_fidelity": 56.6, "cert_rate": 64.4, "dig_comp_rate": 78.5, "dig_note": "Direct"}, {"district": "HARDA", "ay26_clss": 301, "nov26_clss": 166, "sep_nov_ret": 53.5, "nov_do": 39, "nov_fac": 40, "nov_overlap": 30, "dep_fidelity": 76.9, "cert_rate": 75.0, "dig_comp_rate": 79.0, "dig_note": "Direct"}, {"district": "INDORE", "ay26_clss": 774, "nov26_clss": 295, "sep_nov_ret": 35.4, "nov_do": 64, "nov_fac": 74, "nov_overlap": 51, "dep_fidelity": 79.7, "cert_rate": 68.9, "dig_comp_rate": 78.4, "dig_note": "Direct"}, {"district": "JABALPUR", "ay26_clss": 704, "nov26_clss": 340, "sep_nov_ret": 41.1, "nov_do": 62, "nov_fac": 74, "nov_overlap": 39, "dep_fidelity": 62.9, "cert_rate": 52.7, "dig_comp_rate": 76.4, "dig_note": "Direct"}, {"district": "JHABUA", "ay26_clss": 649, "nov26_clss": 416, "sep_nov_ret": 68.6, "nov_do": 102, "nov_fac": 120, "nov_overlap": 83, "dep_fidelity": 81.4, "cert_rate": 69.2, "dig_comp_rate": 81.0, "dig_note": "Direct"}, {"district": "KATNI", "ay26_clss": 625, "nov26_clss": 356, "sep_nov_ret": 53.2, "nov_do": 71, "nov_fac": 66, "nov_overlap": 48, "dep_fidelity": 67.6, "cert_rate": 72.7, "dig_comp_rate": 79.3, "dig_note": "Direct"}, {"district": "KHANDWA", "ay26_clss": 617, "nov26_clss": 314, "sep_nov_ret": 50.0, "nov_do": 57, "nov_fac": 54, "nov_overlap": 38, "dep_fidelity": 66.7, "cert_rate": 70.4, "dig_comp_rate": 80.6, "dig_note": "Direct"}, {"district": "KHARGONE", "ay26_clss": 862, "nov26_clss": 511, "sep_nov_ret": 52.6, "nov_do": 162, "nov_fac": 99, "nov_overlap": 65, "dep_fidelity": 40.1, "cert_rate": 65.7, "dig_comp_rate": 81.9, "dig_note": "Direct"}, {"district": "MAIHAR", "ay26_clss": 163, "nov26_clss": 163, "sep_nov_ret": 0.0, "nov_do": 65, "nov_fac": 70, "nov_overlap": 47, "dep_fidelity": 72.3, "cert_rate": 67.1, "dig_comp_rate": 83.0, "dig_note": "Parent (Satna)"}, {"district": "MANDLA", "ay26_clss": 959, "nov26_clss": 495, "sep_nov_ret": 48.4, "nov_do": 101, "nov_fac": 105, "nov_overlap": 75, "dep_fidelity": 74.3, "cert_rate": 71.4, "dig_comp_rate": 77.5, "dig_note": "Direct"}, {"district": "MANDSAUR", "ay26_clss": 837, "nov26_clss": 478, "sep_nov_ret": 53.0, "nov_do": 81, "nov_fac": 88, "nov_overlap": 71, "dep_fidelity": 87.7, "cert_rate": 80.7, "dig_comp_rate": 81.3, "dig_note": "Direct"}, {"district": "MAUGANJ", "ay26_clss": 146, "nov26_clss": 146, "sep_nov_ret": 0.0, "nov_do": 45, "nov_fac": 51, "nov_overlap": 33, "dep_fidelity": 73.3, "cert_rate": 64.7, "dig_comp_rate": 80.4, "dig_note": "Parent (Rewa)"}, {"district": "MORENA", "ay26_clss": 1119, "nov26_clss": 681, "sep_nov_ret": 60.6, "nov_do": 126, "nov_fac": 110, "nov_overlap": 90, "dep_fidelity": 71.4, "cert_rate": 81.8, "dig_comp_rate": 84.0, "dig_note": "Direct"}, {"district": "NARMADAPURAM", "ay26_clss": 894, "nov26_clss": 538, "sep_nov_ret": 57.9, "nov_do": 79, "nov_fac": 83, "nov_overlap": 59, "dep_fidelity": 74.7, "cert_rate": 71.1, "dig_comp_rate": 77.4, "dig_note": "Direct"}, {"district": "NARSINGHPUR", "ay26_clss": 656, "nov26_clss": 383, "sep_nov_ret": 61.7, "nov_do": 91, "nov_fac": 88, "nov_overlap": 74, "dep_fidelity": 81.3, "cert_rate": 84.1, "dig_comp_rate": 84.7, "dig_note": "Direct"}, {"district": "NEEMUCH", "ay26_clss": 571, "nov26_clss": 267, "sep_nov_ret": 43.1, "nov_do": 46, "nov_fac": 51, "nov_overlap": 32, "dep_fidelity": 69.6, "cert_rate": 62.7, "dig_comp_rate": 77.7, "dig_note": "Direct"}, {"district": "NIWARI", "ay26_clss": 241, "nov26_clss": 117, "sep_nov_ret": 46.9, "nov_do": 31, "nov_fac": 30, "nov_overlap": 25, "dep_fidelity": 80.6, "cert_rate": 83.3, "dig_comp_rate": 80.0, "dig_note": "Direct"}, {"district": "PANDHURNA", "ay26_clss": 138, "nov26_clss": 138, "sep_nov_ret": 0.0, "nov_do": 13, "nov_fac": 21, "nov_overlap": 10, "dep_fidelity": 76.9, "cert_rate": 47.6, "dig_comp_rate": 76.9, "dig_note": "Parent (Chhindwara)"}, {"district": "PANNA", "ay26_clss": 845, "nov26_clss": 487, "sep_nov_ret": 57.6, "nov_do": 95, "nov_fac": 109, "nov_overlap": 81, "dep_fidelity": 85.3, "cert_rate": 74.3, "dig_comp_rate": 82.7, "dig_note": "Direct"}, {"district": "RAISEN", "ay26_clss": 797, "nov26_clss": 490, "sep_nov_ret": 61.2, "nov_do": 92, "nov_fac": 107, "nov_overlap": 66, "dep_fidelity": 71.7, "cert_rate": 61.7, "dig_comp_rate": 79.0, "dig_note": "Direct"}, {"district": "RAJGARH", "ay26_clss": 1107, "nov26_clss": 678, "sep_nov_ret": 58.2, "nov_do": 138, "nov_fac": 130, "nov_overlap": 92, "dep_fidelity": 66.7, "cert_rate": 70.8, "dig_comp_rate": 74.4, "dig_note": "Direct"}, {"district": "RATLAM", "ay26_clss": 1110, "nov26_clss": 646, "sep_nov_ret": 59.0, "nov_do": 122, "nov_fac": 109, "nov_overlap": 83, "dep_fidelity": 68.0, "cert_rate": 76.1, "dig_comp_rate": 77.3, "dig_note": "Direct"}, {"district": "REWA", "ay26_clss": 917, "nov26_clss": 510, "sep_nov_ret": 46.1, "nov_do": 119, "nov_fac": 135, "nov_overlap": 81, "dep_fidelity": 68.1, "cert_rate": 60.0, "dig_comp_rate": 80.4, "dig_note": "Direct"}, {"district": "SAGAR", "ay26_clss": 948, "nov26_clss": 486, "sep_nov_ret": 47.1, "nov_do": 122, "nov_fac": 108, "nov_overlap": 87, "dep_fidelity": 71.3, "cert_rate": 80.6, "dig_comp_rate": 77.5, "dig_note": "Direct"}, {"district": "SATNA", "ay26_clss": 920, "nov26_clss": 377, "sep_nov_ret": 35.8, "nov_do": 132, "nov_fac": 107, "nov_overlap": 96, "dep_fidelity": 72.7, "cert_rate": 89.7, "dig_comp_rate": 83.0, "dig_note": "Direct"}, {"district": "SEHORE", "ay26_clss": 517, "nov26_clss": 346, "sep_nov_ret": 50.4, "nov_do": 59, "nov_fac": 65, "nov_overlap": 38, "dep_fidelity": 64.4, "cert_rate": 58.5, "dig_comp_rate": 74.3, "dig_note": "Direct"}, {"district": "SEONI", "ay26_clss": 1055, "nov26_clss": 527, "sep_nov_ret": 48.8, "nov_do": 100, "nov_fac": 90, "nov_overlap": 66, "dep_fidelity": 66.0, "cert_rate": 73.3, "dig_comp_rate": 78.6, "dig_note": "Direct"}, {"district": "SHAHDOL", "ay26_clss": 598, "nov26_clss": 404, "sep_nov_ret": 66.4, "nov_do": 90, "nov_fac": 101, "nov_overlap": 68, "dep_fidelity": 75.6, "cert_rate": 67.3, "dig_comp_rate": 77.9, "dig_note": "Direct"}, {"district": "SHAJAPUR", "ay26_clss": 575, "nov26_clss": 376, "sep_nov_ret": 66.0, "nov_do": 69, "nov_fac": 78, "nov_overlap": 55, "dep_fidelity": 79.7, "cert_rate": 70.5, "dig_comp_rate": 79.3, "dig_note": "Direct"}, {"district": "SHEOPUR", "ay26_clss": 422, "nov26_clss": 215, "sep_nov_ret": 45.6, "nov_do": 53, "nov_fac": 55, "nov_overlap": 42, "dep_fidelity": 79.2, "cert_rate": 76.4, "dig_comp_rate": 83.9, "dig_note": "Direct"}, {"district": "SHIVPURI", "ay26_clss": 698, "nov26_clss": 383, "sep_nov_ret": 47.7, "nov_do": 73, "nov_fac": 97, "nov_overlap": 48, "dep_fidelity": 65.8, "cert_rate": 49.5, "dig_comp_rate": 82.1, "dig_note": "Direct"}, {"district": "SIDHI", "ay26_clss": 770, "nov26_clss": 485, "sep_nov_ret": 65.0, "nov_do": 88, "nov_fac": 97, "nov_overlap": 66, "dep_fidelity": 75.0, "cert_rate": 68.0, "dig_comp_rate": 82.5, "dig_note": "Direct"}, {"district": "SINGRAULI", "ay26_clss": 424, "nov26_clss": 185, "sep_nov_ret": 39.2, "nov_do": 38, "nov_fac": 27, "nov_overlap": 14, "dep_fidelity": 36.8, "cert_rate": 51.9, "dig_comp_rate": 77.4, "dig_note": "Direct"}, {"district": "TIKAMGARH", "ay26_clss": 436, "nov26_clss": 214, "sep_nov_ret": 47.3, "nov_do": 46, "nov_fac": 63, "nov_overlap": 32, "dep_fidelity": 69.6, "cert_rate": 50.8, "dig_comp_rate": 79.1, "dig_note": "Direct"}, {"district": "UJJAIN", "ay26_clss": 912, "nov26_clss": 440, "sep_nov_ret": 44.0, "nov_do": 106, "nov_fac": 86, "nov_overlap": 62, "dep_fidelity": 58.5, "cert_rate": 72.1, "dig_comp_rate": 75.3, "dig_note": "Direct"}, {"district": "UMARIA", "ay26_clss": 427, "nov26_clss": 245, "sep_nov_ret": 57.8, "nov_do": 65, "nov_fac": 62, "nov_overlap": 45, "dep_fidelity": 69.2, "cert_rate": 72.6, "dig_comp_rate": 79.6, "dig_note": "Direct"}, {"district": "VIDISHA", "ay26_clss": 990, "nov26_clss": 531, "sep_nov_ret": 48.1, "nov_do": 106, "nov_fac": 103, "nov_overlap": 76, "dep_fidelity": 71.7, "cert_rate": 73.8, "dig_comp_rate": 74.9, "dig_note": "Direct"}];
+
+  function render55DistrictScorecard() {
+    const tbody = document.getElementById('dist55ScorecardBody');
+    if (!tbody || typeof district55LiveData === 'undefined') return;
+
+    const query = (document.getElementById('dist55SearchInput')?.value || '').toUpperCase().trim();
+    const sortBy = document.getElementById('dist55SortSelect')?.value || 'ay26_clss';
+
+    // Update top/low fidelity summary cards
+    const sortedFid = [...district55LiveData].sort((a, b) => b.dep_fidelity - a.dep_fidelity);
+    if (sortedFid.length > 0) {
+      const topD = sortedFid[0];
+      const lowD = sortedFid[sortedFid.length - 1];
+      const topVal = document.getElementById('dist55TopFidelityVal');
+      const topSub = document.getElementById('dist55TopFidelitySub');
+      const lowVal = document.getElementById('dist55LowFidelityVal');
+      const lowSub = document.getElementById('dist55LowFidelitySub');
+      if (topVal) topVal.textContent = topD.district + ' (' + topD.dep_fidelity.toFixed(1) + '%)';
+      if (topSub) topSub.textContent = topD.nov_overlap + ' of ' + topD.nov_do + ' Nov DO trainers led a cluster session.';
+      if (lowVal) lowVal.textContent = lowD.district + ' (' + lowD.dep_fidelity.toFixed(1) + '%)';
+      if (lowSub) lowSub.textContent = lowD.nov_overlap + ' of ' + lowD.nov_do + ' Nov DO trainers led a cluster session.';
+    }
+
+    let filtered = district55LiveData.filter(d => !query || d.district.includes(query));
+    filtered.sort((a, b) => {
+      if (sortBy === 'district') return a.district.localeCompare(b.district);
+      return (b[sortBy] || 0) - (a[sortBy] || 0);
+    });
+
+    let html = '';
+    filtered.forEach((d, idx) => {
+      const isNewNov = d.dig_note && d.dig_note.startsWith('Parent') && d.sep_nov_ret === 0;
+      const retText = isNewNov ? '<span style="font-size:0.68rem; color:#0284C7; font-weight:700;">New in Nov</span>' : (d.sep_nov_ret.toFixed(1) + '%');
+      const fidColor = d.dep_fidelity >= 75 ? '#059669' : (d.dep_fidelity >= 65 ? '#D97706' : '#DC2626');
+      const certColor = d.cert_rate >= 75 ? '#059669' : (d.cert_rate >= 65 ? '#D97706' : '#DC2626');
+      const digSuffix = (d.dig_note && d.dig_note.startsWith('Parent')) ? ' <span style="font-size:0.65rem;color:#64748B;">*</span>' : '';
+
+      html += `
+        <tr style="border-bottom: 1px solid var(--surface-border);">
+          <td style="padding: 8px 10px; font-family: var(--font-mono); color: var(--text-muted);">${idx + 1}</td>
+          <td style="padding: 8px 10px; font-weight: 700; color: var(--text-main);">${d.district}${digSuffix}</td>
+          <td style="padding: 8px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700;">${d.ay26_clss.toLocaleString()}</td>
+          <td style="padding: 8px 10px; text-align: right; font-family: var(--font-mono);">${d.nov26_clss.toLocaleString()}</td>
+          <td style="padding: 8px 10px; text-align: right; font-family: var(--font-mono);">${retText}</td>
+          <td style="padding: 8px 10px; text-align: right; font-family: var(--font-mono);">${d.nov_do.toLocaleString()}</td>
+          <td style="padding: 8px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700; color: ${fidColor};">${d.dep_fidelity.toFixed(1)}%</td>
+          <td style="padding: 8px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700; color: ${certColor};">${d.cert_rate.toFixed(1)}%</td>
+          <td style="padding: 8px 10px; text-align: right; font-family: var(--font-mono);">${d.dig_comp_rate.toFixed(1)}%</td>
+        </tr>
+      `;
+    });
+    tbody.innerHTML = html;
+  }
+
+  function download55DistrictScorecardXlsx() {
+    if (typeof XLSX === 'undefined' || typeof district55LiveData === 'undefined') return;
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(district55LiveData), '55_Districts_Live_2026');
+    XLSX.writeFile(wb, 'MP_All_55_Districts_Overall_Scorecard_2026.xlsx');
+  }
+
+  window.addEventListener('DOMContentLoaded', render55DistrictScorecard);
 
   </script>
   <div class="modal-backdrop" id="sourceModal" onclick="if(event.target === this) closeSourceModal()">
