@@ -2356,7 +2356,7 @@
           <div class="kpi-mini-sub" id="clss-kpi-attendance-sub">Unique verified teachers across all 12 CLSS rounds (Avg monthly: 19,850)</div>
         </div>
         <div class="kpi-mini-card" style="border-top: 3px solid var(--emerald-primary);">
-          <div class="kpi-mini-label" id="clss-kpi-clusters-label">Cadre Regularity Index</div>
+          <div class="kpi-mini-label" id="clss-kpi-clusters-label">Regular Attendees (3+ Rounds)</div>
           <div class="kpi-mini-val" id="clss-kpi-clusters">15,480</div>
           <div class="kpi-mini-sub" id="clss-kpi-clusters-sub">27.5% attending 3+ consecutive rounds across 55 districts</div>
         </div>
@@ -11565,7 +11565,7 @@ Exact model predictions testing each concrete intervention across the state teac
       setTxt('clss-kpi-attendance-label', 'Unique Shaikshik Samwaad Teachers');
       setTxt('clss-kpi-attendance', clssInfo.att);
       setTxt('clss-kpi-attendance-sub', clssInfo.sub + (ver === 'ALL_ACCOUNTS' ? ' (All records)' : ' (Verified)'));
-      setTxt('clss-kpi-clusters-label', 'Cadre Regularity Index');
+      setTxt('clss-kpi-clusters-label', 'Regular Attendees (3+ Rounds)');
       setTxt('clss-kpi-clusters', clssInfo.clusters);
       setTxt('clss-kpi-clusters-sub', clssInfo.csub);
       setTxt('clss-kpi-closure-label', clssInfo.c3lbl);
