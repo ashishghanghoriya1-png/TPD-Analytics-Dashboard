@@ -13126,27 +13126,24 @@ function scrollToSection(sectionId) {
     if (!rec) return { code: 'nodata', label: 'No Data', color: '#E2E8F0' };
     const highIdle = rec.idle_pct >= 30;
     const highUnc = rec.unc_pct >= 30;
-    if (highIdle && highUnc) return { code: 'double', label: 'Double Leakage (Idle DO + Uncertified)', color: '#DC2626' };
-    if (highUnc) return { code: 'uncert', label: 'Uncertified Clusters (>=30% No DO)', color: '#7C3AED' };
-    if (highIdle) return { code: 'idle', label: 'Idle DO Cadre (>=30% Did Not Lead)', color: '#EA580C' };
-    return { code: 'healthy', label: 'Healthy Cascade (<30% Both)', color: '#059669' };
+    if (highIdle && highUnc) return { code: 'double', label: 'Red: Both Idle DO & Uncertified (>=30%)', color: '#DC2626' };
+    if (highUnc || highIdle) return { code: 'warn', label: 'Yellow: One Gap >=30% (Idle DO or Uncertified)', color: '#EAB308' };
+    return { code: 'healthy', label: 'Green: Healthy (<30% Both)', color: '#16A34A' };
   }
 
   function getCascadeFillColor(rec, mode) {
     if (!rec) return '#E2E8F0';
     if (mode === 'idle_do') {
       if (rec.do === 0) return '#CBD5E1';
-      if (rec.idle_pct >= 40) return '#B91C1C';
-      if (rec.idle_pct >= 30) return '#EA580C';
-      if (rec.idle_pct >= 20) return '#F59E0B';
-      return '#10B981';
+      if (rec.idle_pct >= 35) return '#DC2626';
+      if (rec.idle_pct >= 20) return '#EAB308';
+      return '#16A34A';
     }
     if (mode === 'uncert_clss') {
       if (rec.fac === 0) return '#CBD5E1';
-      if (rec.unc_pct >= 50) return '#5B21B6';
-      if (rec.unc_pct >= 35) return '#7C3AED';
-      if (rec.unc_pct >= 20) return '#38BDF8';
-      return '#059669';
+      if (rec.unc_pct >= 35) return '#DC2626';
+      if (rec.unc_pct >= 20) return '#EAB308';
+      return '#16A34A';
     }
     return getCascadeDistrictStatus(rec).color;
   }
@@ -13223,22 +13220,19 @@ function scrollToSection(sectionId) {
     if (legendEl) {
       if (mode === 'idle_do') {
         legendEl.innerHTML = `
-          <span style="display:flex;align-items:center;gap:5px;"><span style="width:11px;height:11px;border-radius:3px;background:#10B981;display:inline-block;"></span>&lt;20% Idle DO</span>
-          <span style="display:flex;align-items:center;gap:5px;"><span style="width:11px;height:11px;border-radius:3px;background:#F59E0B;display:inline-block;"></span>20-29.9% Idle</span>
-          <span style="display:flex;align-items:center;gap:5px;"><span style="width:11px;height:11px;border-radius:3px;background:#EA580C;display:inline-block;"></span>30-39.9% Idle</span>
-          <span style="display:flex;align-items:center;gap:5px;"><span style="width:11px;height:11px;border-radius:3px;background:#B91C1C;display:inline-block;"></span>&ge;40% Idle DO</span>`;
+          <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:3px;background:#16A34A;display:inline-block;"></span>Green: &lt;20% Idle DO</span>
+          <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:3px;background:#EAB308;display:inline-block;"></span>Yellow: 20% to 34.9% Idle DO</span>
+          <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:3px;background:#DC2626;display:inline-block;"></span>Red: &ge;35% Idle DO</span>`;
       } else if (mode === 'uncert_clss') {
         legendEl.innerHTML = `
-          <span style="display:flex;align-items:center;gap:5px;"><span style="width:11px;height:11px;border-radius:3px;background:#059669;display:inline-block;"></span>&lt;20% Uncertified</span>
-          <span style="display:flex;align-items:center;gap:5px;"><span style="width:11px;height:11px;border-radius:3px;background:#38BDF8;display:inline-block;"></span>20-34.9% No DO</span>
-          <span style="display:flex;align-items:center;gap:5px;"><span style="width:11px;height:11px;border-radius:3px;background:#7C3AED;display:inline-block;"></span>35-49.9% No DO</span>
-          <span style="display:flex;align-items:center;gap:5px;"><span style="width:11px;height:11px;border-radius:3px;background:#5B21B6;display:inline-block;"></span>&ge;50% Led Without DO</span>`;
+          <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:3px;background:#16A34A;display:inline-block;"></span>Green: &lt;20% Led Without DO</span>
+          <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:3px;background:#EAB308;display:inline-block;"></span>Yellow: 20% to 34.9% Without DO</span>
+          <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:3px;background:#DC2626;display:inline-block;"></span>Red: &ge;35% Led Without DO</span>`;
       } else {
         legendEl.innerHTML = `
-          <span style="display:flex;align-items:center;gap:5px;"><span style="width:11px;height:11px;border-radius:3px;background:#059669;display:inline-block;"></span>Healthy (&lt;30% both)</span>
-          <span style="display:flex;align-items:center;gap:5px;"><span style="width:11px;height:11px;border-radius:3px;background:#EA580C;display:inline-block;"></span>Idle DO (&ge;30% idle)</span>
-          <span style="display:flex;align-items:center;gap:5px;"><span style="width:11px;height:11px;border-radius:3px;background:#7C3AED;display:inline-block;"></span>Uncertified Clusters (&ge;30% no DO)</span>
-          <span style="display:flex;align-items:center;gap:5px;"><span style="width:11px;height:11px;border-radius:3px;background:#DC2626;display:inline-block;"></span>Double Leakage (Both &ge;30%)</span>`;
+          <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:3px;background:#16A34A;display:inline-block;"></span>Green: Healthy (&lt;30% both)</span>
+          <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:3px;background:#EAB308;display:inline-block;"></span>Yellow: One Gap &ge;30% (Idle DO or Uncertified)</span>
+          <span style="display:flex;align-items:center;gap:5px;"><span style="width:12px;height:12px;border-radius:3px;background:#DC2626;display:inline-block;"></span>Red: Both Gaps &ge;30%</span>`;
       }
     }
 
