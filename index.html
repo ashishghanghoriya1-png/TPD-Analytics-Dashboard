@@ -1589,6 +1589,81 @@
       color: var(--blue-primary);
     }
 
+    .active-scope-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      padding: 0.4rem 0.75rem;
+      border-top: 1px solid var(--surface-border);
+      background: #F8FAFC;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      color: var(--text-body);
+      line-height: 1.4;
+    }
+
+    .active-scope-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    .active-scope-pill.ran {
+      background: #DCFCE7;
+      color: #166534;
+      border: 1px solid #86EFAC;
+    }
+
+    .active-scope-pill.off {
+      background: #F1F5F9;
+      color: #475569;
+      border: 1px solid #CBD5E1;
+    }
+
+    .data-period-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      padding: 2px 8px;
+      border-radius: 9999px;
+    }
+
+    .data-period-badge.outside {
+      background: #FEF3C7;
+      color: #92400E;
+      border-color: #FCD34D;
+    }
+
+    .year-notice-banner {
+      display: none;
+      margin: 0.75rem 0 1rem 0;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      border: 1px solid #FCD34D;
+      border-left: 4px solid #D97706;
+      background: #FFFBEB;
+      color: #78350F;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .panel-outside-year {
+      opacity: 0.45;
+      transition: opacity 0.2s ease;
+    }
+
     .slicer-reset-btn {
       background: none;
       border: 1px solid var(--surface-border);
@@ -1820,6 +1895,81 @@
     .era-pill.active .slicer-badge, .slicer-pill.active .slicer-badge {
       background: var(--blue-subtle);
       color: var(--blue-primary);
+    }
+
+    .active-scope-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      padding: 0.4rem 0.75rem;
+      border-top: 1px solid var(--surface-border);
+      background: #F8FAFC;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      color: var(--text-body);
+      line-height: 1.4;
+    }
+
+    .active-scope-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    .active-scope-pill.ran {
+      background: #DCFCE7;
+      color: #166534;
+      border: 1px solid #86EFAC;
+    }
+
+    .active-scope-pill.off {
+      background: #F1F5F9;
+      color: #475569;
+      border: 1px solid #CBD5E1;
+    }
+
+    .data-period-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      padding: 2px 8px;
+      border-radius: 9999px;
+    }
+
+    .data-period-badge.outside {
+      background: #FEF3C7;
+      color: #92400E;
+      border-color: #FCD34D;
+    }
+
+    .year-notice-banner {
+      display: none;
+      margin: 0.75rem 0 1rem 0;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      border: 1px solid #FCD34D;
+      border-left: 4px solid #D97706;
+      background: #FFFBEB;
+      color: #78350F;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .panel-outside-year {
+      opacity: 0.45;
+      transition: opacity 0.2s ease;
     }
 
     .slicer-reset-btn {
@@ -2469,6 +2619,11 @@
         </div>
       </div>
     </div>
+
+    <!-- LINE 3: Active Scope Status Strip -->
+    <div id="active-scope-banner" class="active-scope-banner" role="status" aria-live="polite">
+      <span><strong>Active Scope (All Years):</strong> Digital (19 courses, 179,878), In-Person (80,035), CLSS (12 rounds, 54,238), DO Cadre (12,648).</span>
+    </div>
   </div>
 
   <!-- TAB 1: SHAIKSHIK SAMWAAD (CLSS) -->
@@ -2504,21 +2659,23 @@
         </div>
       </div>
 
-      <div class="story-step-header" style="border-left-color: #059669;">
+      <div id="clss-year-notice" class="year-notice-banner"></div>
+
+      <div class="story-step-header" id="clss-step2-header" style="border-left-color: #059669;">
         <span class="story-step-pill" style="background: #059669;">Step 2</span>
         <div>
           <div class="story-step-title">Delivery Link</div>
           <div class="story-step-sub">Next, check whether District Orientation trainers actually led cluster sessions and how scores moved across 12 rounds.</div>
         </div>
       </div>
-      <div class="hero-two-col" style="margin-top: 1rem;">
+      <div class="hero-two-col" id="clss-delivery-grid" style="margin-top: 1rem;">
         <!-- MONTHLY DO-TO-CLUSTER CASCADE EXCEPTION MAP -->
     <div class="panel" id="cascade-exception-map-panel" style="margin-top: 1.25rem; border-top: 4px solid #DC2626;">
       <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: flex-start;">
         <div>
-          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap;">
             <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #FEE2E2; color: #B91C1C; padding: 2px 7px; border-radius: 4px; border: 1px solid #FECACA;">MONTHLY CASCADE EXCEPTION MAP</span>
-            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Independent District vs Cluster Rosters (Aug, Sep &amp; Nov 2026)</span>
+            <span id="clss-map-period-badge" class="data-period-badge">Data Period: AY 2026-27 (Aug, Sep &amp; Nov 2026)</span>
           </div>
           <div class="panel-title">Where DO Trainers Did Not Lead vs. Uncertified Cluster Sessions</div>
           <div class="panel-desc">Switch month and indicator to highlight districts with idle DO-trained educators or clusters led without same-month District Orientation. Click any district to inspect block-level gaps.</div>
@@ -2617,7 +2774,7 @@
         <div>
           <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; flex-wrap: wrap;">
             <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #DCFCE7; color: #166534; padding: 2px 8px; border-radius: 9999px; border: 1px solid #86EFAC;">FACTUAL CLSS RECORDS (12 ROUNDS)</span>
-            <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 600;">Sep 2024 to Nov 2026</span>
+            <span id="clss-12round-period-badge" class="data-period-badge">Data Period: AY 2024-25 to 2026-27</span>
           </div>
           <div class="panel-title">12-Round CLSS Score Progression</div>
           <div class="panel-desc">Participant rating progression and attendance across 3 academic years.</div>
@@ -2647,58 +2804,65 @@
           <text x="448" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">AY 2025-26 (0-5 Q136)</text>
           <text x="702" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#6D28D9">AY 2026-27 (0-5 Q91)</text>
 
-          <!-- Polylines per AY (y = 145 - (pct - 70)*4) -->
-          <!-- AY 24-25: Sep24(73.59->130.6), Oct24(74.00->129.0), Dec24(74.70->126.2), Jan25(74.92->125.3) -->
-          <polyline fill="none" stroke="#0284C7" stroke-width="2.5" points="85,131 147,129 209,126 271,125"/>
-          <!-- AY 25-26: Aug25(93.29->51.8), Sep25(93.52->50.9), Nov25(92.97->53.1), Dec25(93.79->49.8), Jan26(93.79->49.8) -->
-          <polyline fill="none" stroke="#059669" stroke-width="2.5" points="325,52 387,51 449,53 511,50 573,50"/>
-          <!-- AY 26-27: Aug26(96.33->39.7), Sep26(96.08->40.7), Nov26(92.98->53.1) -->
-          <polyline fill="none" stroke="#7C3AED" stroke-width="2.5" points="635,40 697,41 759,53"/>
-
-          <!-- Data Points & Labels -->
-          <g font-size="9.5" font-family="monospace" font-weight="700" text-anchor="middle">
-            <circle cx="85" cy="131" r="4" fill="#0284C7"/><text x="85" y="122" fill="#0369A1">73.6%</text><text x="85" y="168" fill="#475569">Sep 24</text>
-            <circle cx="147" cy="129" r="4" fill="#0284C7"/><text x="147" y="120" fill="#0369A1">74.0%</text><text x="147" y="168" fill="#475569">Oct 24</text>
-            <circle cx="209" cy="126" r="4" fill="#0284C7"/><text x="209" y="117" fill="#0369A1">74.7%</text><text x="209" y="168" fill="#475569">Dec 24</text>
-            <circle cx="271" cy="125" r="4" fill="#0284C7"/><text x="271" y="116" fill="#0369A1">74.9%</text><text x="271" y="168" fill="#475569">Jan 25</text>
-
-            <circle cx="325" cy="52" r="4" fill="#059669"/><text x="325" y="43" fill="#047857">93.3%</text><text x="325" y="168" fill="#475569">Aug 25</text>
-            <circle cx="387" cy="51" r="4" fill="#059669"/><text x="387" y="42" fill="#047857">93.5%</text><text x="387" y="168" fill="#475569">Sep 25</text>
-            <circle cx="449" cy="53" r="4" fill="#DC2626"/><text x="449" y="68" fill="#DC2626">93.0% (Dip)</text><text x="449" y="168" fill="#DC2626">Nov 25</text>
-            <circle cx="511" cy="50" r="4" fill="#059669"/><text x="511" y="41" fill="#047857">93.8%</text><text x="511" y="168" fill="#475569">Dec 25</text>
-            <circle cx="573" cy="50" r="4" fill="#059669"/><text x="573" y="41" fill="#047857">93.8%</text><text x="573" y="168" fill="#475569">Jan 26</text>
-
-            <circle cx="635" cy="40" r="4" fill="#7C3AED"/><text x="635" y="31" fill="#6D28D9">96.3%</text><text x="635" y="168" fill="#475569">Aug 26</text>
-            <circle cx="697" cy="41" r="4" fill="#7C3AED"/><text x="697" y="32" fill="#6D28D9">96.1%</text><text x="697" y="168" fill="#475569">Sep 26</text>
-            <circle cx="759" cy="53" r="4" fill="#D97706"/><text x="759" y="68" fill="#B45309">93.0%</text><text x="759" y="168" fill="#475569">Nov 26</text>
+          <!-- Polylines & Data Points per AY (y = 145 - (pct - 70)*4) -->
+          <g id="clss-prog-2425">
+            <polyline fill="none" stroke="#0284C7" stroke-width="2.5" points="85,131 147,129 209,126 271,125"/>
+            <g font-size="9.5" font-family="monospace" font-weight="700" text-anchor="middle">
+              <circle cx="85" cy="131" r="4" fill="#0284C7"/><text x="85" y="122" fill="#0369A1">73.6%</text><text x="85" y="168" fill="#475569">Sep 24</text>
+              <circle cx="147" cy="129" r="4" fill="#0284C7"/><text x="147" y="120" fill="#0369A1">74.0%</text><text x="147" y="168" fill="#475569">Oct 24</text>
+              <circle cx="209" cy="126" r="4" fill="#0284C7"/><text x="209" y="117" fill="#0369A1">74.7%</text><text x="209" y="168" fill="#475569">Dec 24</text>
+              <circle cx="271" cy="125" r="4" fill="#0284C7"/><text x="271" y="116" fill="#0369A1">74.9%</text><text x="271" y="168" fill="#475569">Jan 25</text>
+            </g>
+            <g font-size="8.5" font-family="monospace" fill="#64748B" text-anchor="middle">
+              <text x="85" y="184">25,083</text><text x="147" y="184">26,814</text><text x="209" y="184">24,320</text><text x="271" y="184">26,576</text>
+            </g>
           </g>
 
-          <!-- Attendance counts footer inside SVG -->
-          <g font-size="8.5" font-family="monospace" fill="#64748B" text-anchor="middle">
-            <text x="85" y="184">25,083</text><text x="147" y="184">26,814</text><text x="209" y="184">24,320</text><text x="271" y="184">26,576</text>
-            <text x="325" y="184">25,512</text><text x="387" y="184">22,139</text><text x="449" y="184">13,658</text><text x="511" y="184">17,737</text><text x="573" y="184">18,221</text>
-            <text x="635" y="184">23,785</text><text x="697" y="184">23,169</text><text x="759" y="184">22,154</text>
+          <g id="clss-prog-2526">
+            <polyline fill="none" stroke="#059669" stroke-width="2.5" points="325,52 387,51 449,53 511,50 573,50"/>
+            <g font-size="9.5" font-family="monospace" font-weight="700" text-anchor="middle">
+              <circle cx="325" cy="52" r="4" fill="#059669"/><text x="325" y="43" fill="#047857">93.3%</text><text x="325" y="168" fill="#475569">Aug 25</text>
+              <circle cx="387" cy="51" r="4" fill="#059669"/><text x="387" y="42" fill="#047857">93.5%</text><text x="387" y="168" fill="#475569">Sep 25</text>
+              <circle cx="449" cy="53" r="4" fill="#DC2626"/><text x="449" y="68" fill="#DC2626">93.0% (Dip)</text><text x="449" y="168" fill="#DC2626">Nov 25</text>
+              <circle cx="511" cy="50" r="4" fill="#059669"/><text x="511" y="41" fill="#047857">93.8%</text><text x="511" y="168" fill="#475569">Dec 25</text>
+              <circle cx="573" cy="50" r="4" fill="#059669"/><text x="573" y="41" fill="#047857">93.8%</text><text x="573" y="168" fill="#475569">Jan 26</text>
+            </g>
+            <g font-size="8.5" font-family="monospace" fill="#64748B" text-anchor="middle">
+              <text x="325" y="184">25,512</text><text x="387" y="184">22,139</text><text x="449" y="184">13,658</text><text x="511" y="184">17,737</text><text x="573" y="184">18,221</text>
+            </g>
+          </g>
+
+          <g id="clss-prog-2627">
+            <polyline fill="none" stroke="#7C3AED" stroke-width="2.5" points="635,40 697,41 759,53"/>
+            <g font-size="9.5" font-family="monospace" font-weight="700" text-anchor="middle">
+              <circle cx="635" cy="40" r="4" fill="#7C3AED"/><text x="635" y="31" fill="#6D28D9">96.3%</text><text x="635" y="168" fill="#475569">Aug 26</text>
+              <circle cx="697" cy="41" r="4" fill="#7C3AED"/><text x="697" y="32" fill="#6D28D9">96.1%</text><text x="697" y="168" fill="#475569">Sep 26</text>
+              <circle cx="759" cy="53" r="4" fill="#D97706"/><text x="759" y="68" fill="#B45309">93.0%</text><text x="759" y="168" fill="#475569">Nov 26</text>
+            </g>
+            <g font-size="8.5" font-family="monospace" fill="#64748B" text-anchor="middle">
+              <text x="635" y="184">23,785</text><text x="697" y="184">23,169</text><text x="759" y="184">22,154</text>
+            </g>
           </g>
           <text x="46" y="184" text-anchor="end" font-size="8.5" fill="#64748B" font-family="monospace">n=</text>
         </svg>
       </div>
     </div>
       </div>
-      <div class="story-step-header" style="border-left-color: #0284C7;">
+      <div class="story-step-header" id="clss-step3-header" style="border-left-color: #0284C7;">
         <span class="story-step-pill" style="background: #0284C7;">Step 3</span>
         <div>
           <div class="story-step-title">Why Quality Moves</div>
           <div class="story-step-sub">See what drives session quality: facilitator liking, open feedback themes, and month-to-month teacher return rates.</div>
         </div>
       </div>
-      <div class="three-col-charts">
+      <div class="three-col-charts" id="clss-three-col-charts">
         <!-- Left SVG: Facilitator Liking vs Performance -->
-        <div style="background: #FFFFFF; border: 1px solid var(--surface-border); border-left: 4px solid #0284C7; border-radius: 10px; padding: 1rem;">
+        <div id="clss-liking-card" style="background: #FFFFFF; border: 1px solid var(--surface-border); border-left: 4px solid #0284C7; border-radius: 10px; padding: 1rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; flex-wrap: wrap;">
             <strong style="font-size: 0.85rem; color: #0369A1;">Facilitator Liking vs Session Score</strong>
-            <span style="font-size: 0.7rem; font-family: var(--font-mono); font-weight: 800; background: #E0F2FE; color: #0369A1; padding: 2px 7px; border-radius: 9999px;">DO Clarity r = 0.36 (n=9,814)</span>
+            <span id="clss-liking-period-badge" class="data-period-badge">Data Period: AY 2024-25 &amp; 2026-27</span>
           </div>
-          <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.5rem;">High-liking facilitators score higher with participants (p = 2.49e-80)</div>
+          <div id="clss-liking-sub" style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.5rem;">High-liking facilitators score higher with participants (p = 2.49e-80)</div>
           <svg id="clss-liking-perf-svg" viewBox="0 0 400 165" width="100%" style="height: auto; display: block;" role="img" aria-label="Grouped bar chart comparing High Liking 3.74 vs Low Liking 3.58 and DO Clarity correlation r=0.36">
             <!-- Baseline & Grid (scale 3.40 to 3.85 -> y 125 to 30) -->
             <line x1="55" y1="30" x2="235" y2="30" stroke="#E2E8F0" stroke-dasharray="3,3"/>
@@ -2735,12 +2899,12 @@
           </svg>
         </div>
         <!-- Right SVG: Facilitator Feedback Mix -->
-        <div style="background: #FFFFFF; border: 1px solid var(--surface-border); border-left: 4px solid #D97706; border-radius: 10px; padding: 1rem;">
+        <div id="clss-feedback-card" style="background: #FFFFFF; border: 1px solid var(--surface-border); border-left: 4px solid #D97706; border-radius: 10px; padding: 1rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; flex-wrap: wrap;">
             <strong style="font-size: 0.85rem; color: #B45309;">Facilitator Feedback Mix</strong>
-            <span style="font-size: 0.7rem; font-family: var(--font-mono); font-weight: 800; background: #FEF3C7; color: #92400E; padding: 2px 7px; border-radius: 9999px;">AY 24-25 to 26-27</span>
+            <span id="clss-feedback-period-badge" class="data-period-badge">Data Period: AY 2024-25 to 2026-27</span>
           </div>
-          <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.5rem;">Top themes in facilitator open comments and challenge logs</div>
+          <div id="clss-feedback-sub" style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.5rem;">Top themes in facilitator open comments and challenge logs</div>
           <svg id="clss-feedback-mix-svg" viewBox="0 0 400 165" width="100%" style="height: auto; display: block;" role="img" aria-label="Horizontal ranked bars of facilitator feedback: Positive 50.9%, Digital/AI 24.7%, Attendance 19.0%, Guidebooks 15.5%">
             <!-- Bar 1: Positive 50.9% -->
             <text x="0" y="28" font-size="11" font-weight="700" fill="#0F172A">Positive Appreciation</text>
@@ -2767,12 +2931,12 @@
             <text x="348" y="142" font-size="11" font-weight="800" fill="#0369A1" font-family="monospace">15.5%</text>
           </svg>
         </div>
-        <div style="background: #FFFFFF; border: 1px solid var(--surface-border); border-left: 4px solid #7C3AED; border-radius: 10px; padding: 1rem;">
+        <div id="clss-transfer-card" style="background: #FFFFFF; border: 1px solid var(--surface-border); border-left: 4px solid #7C3AED; border-radius: 10px; padding: 1rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; flex-wrap: wrap;">
             <strong style="font-size: 0.85rem; color: #6D28D9;">CLSS Return Rate by Cycle</strong>
-            <span style="font-size: 0.7rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; padding: 2px 7px; border-radius: 9999px;">85.5% 3-Round Continuity</span>
+            <span id="clss-transfer-period-badge" class="data-period-badge">Data Period: AY 2025-26 to 2026-27</span>
           </div>
-          <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.5rem;">Verified month-to-month teacher return rates (%)</div>
+          <div id="clss-transfer-sub" style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.5rem;">Verified month-to-month teacher return rates (%)</div>
           <svg id="clss-transfer-chart-svg" viewBox="0 0 760 112" width="100%" height="112" style="display:block; max-width:100%;"></svg>
         </div>
       </div>
@@ -3090,7 +3254,8 @@
           Score comparisons before and after each course, completion rates, and test results across all 19 online courses.
         </div>
 </div>
-<div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+<div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+<span id="dig-kpi-period-badge" class="data-period-badge">Data Period: All Years (AY 2022-23 to 2025-26)</span>
 <span style="font-family: var(--font-mono); font-size: 0.76rem; background: var(--blue-subtle); color: var(--blue-primary); padding: 4px 10px; border-radius: 9999px; font-weight: 700; border: 1px solid var(--blue-border);">
           11 Paired Pre/Post Evaluations
         </span>
@@ -3099,6 +3264,7 @@
         </span>
 </div>
 </div>
+<div id="digital-year-notice" class="year-notice-banner"></div>
 <!-- 4 Summary KPI Mini-Cards -->
 <div id="dig-kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; margin-bottom: 1.25rem;">
 <div style="background: var(--surface-subtle); border: 1px solid var(--surface-border); border-radius: 12px; padding: 12px 14px;">
@@ -3132,13 +3298,19 @@
       </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
   <div id="digital-completion-visual" style="background: var(--surface-subtle); border: 1px solid var(--surface-border); border-radius: 12px; padding: 1rem;">
-    <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.25rem;">Course Completion Rate (%)</div>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom: 0.25rem;">
+      <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-main);">Course Completion Rate (%)</div>
+      <span id="dig-comp-period-badge" class="data-period-badge">Data Period: All Years</span>
+    </div>
     <div id="dig-completion-chart-sub" style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.6rem;">Verified DIKSHA completions across major courses</div>
     <svg id="dig-completion-chart-svg" viewBox="0 0 420 190" width="100%" height="190" style="display:block;"></svg>
   </div>
 
   <div id="digital-shift-visual" style="background: var(--surface-subtle); border: 1px solid var(--surface-border); border-radius: 12px; padding: 1rem;">
-    <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.25rem;">Pre-to-Post Knowledge Shift</div>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom: 0.25rem;">
+      <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-main);">Pre-to-Post Knowledge Shift</div>
+      <span id="dig-shift-period-badge" class="data-period-badge">Data Period: All Years</span>
+    </div>
     <div id="dig-shift-chart-sub" style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.6rem;">Paired Pre-Test vs Post-Test score change (%)</div>
     <svg id="dig-shift-chart-svg" viewBox="0 0 420 190" width="100%" height="190" style="display:block;"></svg>
   </div>
@@ -3153,7 +3325,7 @@
 <details class="concise-drawer">
   <summary>
     <div>
-      <div class="drawer-title">Full Digital Course Table (19 Courses)</div>
+      <div class="drawer-title" id="dig-table-drawer-title">Full Digital Course Table (19 Courses)</div>
       <div class="drawer-meta">Click to expand full course-by-course enrollment, completion, and pre/post table</div>
     </div>
     <span class="drawer-toggle"></span>
@@ -3172,12 +3344,13 @@
 <th style="padding: 10px 14px; text-align: center;">Evaluation Design</th>
 </tr>
 </thead>
-<tbody>
+<tbody id="dig-course-table-body">
+<tr id="dig-table-empty-row" style="display:none;"><td colspan="7" style="padding:14px; text-align:center; font-weight:700; color:#92400E; background:#FFFBEB;">0 Digital Courses in AY 2026-27 (No new DIKSHA course launched)</td></tr>
 <!-- Theme 1: Mission Ankur -->
-<tr style="background: #F8FAFC; font-weight: 700; color: var(--blue-primary); border-top: 1px solid var(--surface-border); border-bottom: 1px solid var(--surface-border);">
+<tr data-theme-group="MA" style="background: #F8FAFC; font-weight: 700; color: var(--blue-primary); border-top: 1px solid var(--surface-border); border-bottom: 1px solid var(--surface-border);">
 <td colspan="7" style="padding: 8px 14px;">Theme 1: Foundational Literacy &amp; Numeracy (Mission Ankur Series)</td>
 </tr>
-<tr style="border-bottom: 1px solid var(--surface-border);">
+<tr data-course-key="MA_C1" data-theme="MA" style="border-bottom: 1px solid var(--surface-border);">
 <td style="padding: 8px 14px; font-weight: 600;">Mission Ankur Course 1: प्रारंभिक कक्षाओं में गणित</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">133,811</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); font-weight: 700; color: #0284C7;">85.6%</td>
@@ -3186,7 +3359,7 @@
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); color: #EF4444; font-weight: 700;">-13.9%</td>
 <td style="padding: 8px 14px; text-align: center;"><span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem;">Paired Pre/Post</span></td>
 </tr>
-<tr style="border-bottom: 1px solid var(--surface-border);">
+<tr data-course-key="MA_C2" data-theme="MA" style="border-bottom: 1px solid var(--surface-border);">
 <td style="padding: 8px 14px; font-weight: 600;">Mission Ankur Course 2: संख्याओं की समझ</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">125,956</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); font-weight: 700; color: #0284C7;">81.0%</td>
@@ -3195,7 +3368,7 @@
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); color: #059669; font-weight: 700;">+16.4%</td>
 <td style="padding: 8px 14px; text-align: center;"><span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem;">Paired Pre/Post</span></td>
 </tr>
-<tr style="border-bottom: 1px solid var(--surface-border);">
+<tr data-course-key="MA_C3" data-theme="MA" style="border-bottom: 1px solid var(--surface-border);">
 <td style="padding: 8px 14px; font-weight: 600;">Mission Ankur Course 3: स्थानीय मान और संक्रियाएं</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">80,051</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); font-weight: 700; color: #0284C7;">78.2%</td>
@@ -3204,7 +3377,7 @@
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); color: #059669; font-weight: 700;">+20.3%</td>
 <td style="padding: 8px 14px; text-align: center;"><span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem;">Paired Pre/Post</span></td>
 </tr>
-<tr style="border-bottom: 1px solid var(--surface-border);">
+<tr data-course-key="MA_C4" data-theme="MA" style="border-bottom: 1px solid var(--surface-border);">
 <td style="padding: 8px 14px; font-weight: 600;">Mission Ankur Course 4: ज्यामिति और आकृतियां</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">30,590</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">21.2%</td>
@@ -3213,7 +3386,7 @@
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); color: #059669; font-weight: 700;">+8.2%</td>
 <td style="padding: 8px 14px; text-align: center;"><span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem;">Paired Pre/Post</span></td>
 </tr>
-<tr style="border-bottom: 1px solid var(--surface-border);">
+<tr data-course-key="MA_C5" data-theme="MA" style="border-bottom: 1px solid var(--surface-border);">
 <td style="padding: 8px 14px; font-weight: 600;">Mission Ankur Course 5: मापन एवं डेटा संधारण</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">30,236</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">57.6%</td>
@@ -3222,7 +3395,7 @@
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); color: #059669; font-weight: 700;">+10.9%</td>
 <td style="padding: 8px 14px; text-align: center;"><span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem;">Paired Pre/Post</span></td>
 </tr>
-<tr style="border-bottom: 1px solid var(--surface-border);">
+<tr data-course-key="MA_C6" data-theme="MA" style="border-bottom: 1px solid var(--surface-border);">
 <td style="padding: 8px 14px; font-weight: 600;">Mission Ankur Course 6: गणितीय तर्क और पैटर्न</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">20,845</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">70.0%</td>
@@ -3232,10 +3405,10 @@
 <td style="padding: 8px 14px; text-align: center;"><span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem;">Paired Pre/Post</span></td>
 </tr>
 <!-- Theme 2: PSP Series -->
-<tr style="background: #F8FAFC; font-weight: 700; color: #8B5CF6; border-top: 1px solid var(--surface-border); border-bottom: 1px solid var(--surface-border);">
+<tr data-theme-group="PSP" style="background: #F8FAFC; font-weight: 700; color: #8B5CF6; border-top: 1px solid var(--surface-border); border-bottom: 1px solid var(--surface-border);">
 <td colspan="7" style="padding: 8px 14px;">Theme 2: Professional Support Program (PSP Courses 1 to 5)</td>
 </tr>
-<tr style="border-bottom: 1px solid var(--surface-border);">
+<tr data-course-key="PSP_1" data-theme="PSP" style="border-bottom: 1px solid var(--surface-border);">
 <td style="padding: 8px 14px; font-weight: 600;">PSP Course 1 (Primary Practice)</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">25,670</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">47.6%</td>
@@ -3244,7 +3417,7 @@
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); color: #EF4444; font-weight: 700;">-16.3%</td>
 <td style="padding: 8px 14px; text-align: center;"><span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem;">Paired Pre/Post</span></td>
 </tr>
-<tr style="border-bottom: 1px solid var(--surface-border);">
+<tr data-course-key="PSP_2" data-theme="PSP" style="border-bottom: 1px solid var(--surface-border);">
 <td style="padding: 8px 14px; font-weight: 600;">PSP Course 2 (Classroom Pedagogy)</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">13,831</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">50.2%</td>
@@ -3253,7 +3426,7 @@
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); color: #059669; font-weight: 700;">+20.9%</td>
 <td style="padding: 8px 14px; text-align: center;"><span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem;">Paired Pre/Post</span></td>
 </tr>
-<tr style="border-bottom: 1px solid var(--surface-border);">
+<tr data-course-key="PSP_3" data-theme="PSP" style="border-bottom: 1px solid var(--surface-border);">
 <td style="padding: 8px 14px; font-weight: 600;">PSP Course 3 (Language &amp; Literacy)</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">13,180</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">45.8%</td>
@@ -3262,7 +3435,7 @@
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); color: #059669; font-weight: 700;">+10.9%</td>
 <td style="padding: 8px 14px; text-align: center;"><span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem;">Paired Pre/Post</span></td>
 </tr>
-<tr style="border-bottom: 1px solid var(--surface-border);">
+<tr data-course-key="PSP_4" data-theme="PSP" style="border-bottom: 1px solid var(--surface-border);">
 <td style="padding: 8px 14px; font-weight: 600;">PSP Course 4 (Advanced Methods)</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">34,736</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">54.4%</td>
@@ -3271,7 +3444,7 @@
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); color: #94A3B8;">N/A</td>
 <td style="padding: 8px 14px; text-align: center;"><span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem;">Exit Quiz Only</span></td>
 </tr>
-<tr style="border-bottom: 1px solid var(--surface-border);">
+<tr data-course-key="PSP_5" data-theme="PSP" style="border-bottom: 1px solid var(--surface-border);">
 <td style="padding: 8px 14px; font-weight: 600;">PSP Course 5 (Consolidation)</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">7,917</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">38.0%</td>
@@ -3281,10 +3454,10 @@
 <td style="padding: 8px 14px; text-align: center;"><span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem;">Exit Quiz Only</span></td>
 </tr>
 <!-- Theme 3: ECE Foundation Series -->
-<tr style="background: #F8FAFC; font-weight: 700; color: #10B981; border-top: 1px solid var(--surface-border); border-bottom: 1px solid var(--surface-border);">
+<tr data-theme-group="ECE" style="background: #F8FAFC; font-weight: 700; color: #10B981; border-top: 1px solid var(--surface-border); border-bottom: 1px solid var(--surface-border);">
 <td colspan="7" style="padding: 8px 14px;">Theme 3: Early Childhood Education (ECE Foundation Series 1 to 6)</td>
 </tr>
-<tr style="border-bottom: 1px solid var(--surface-border);">
+<tr data-course-key="ECE_1" data-theme="ECE" style="border-bottom: 1px solid var(--surface-border);">
 <td style="padding: 8px 14px; font-weight: 600;">ECE Course 1: प्रारंभिक बाल्यावस्था शिक्षा के सिद्धांत</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">7,351</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">66.2%</td>
@@ -3293,7 +3466,7 @@
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); color: #EF4444;">-4.9%</td>
 <td style="padding: 8px 14px; text-align: center;"><span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem;">Paired Pre/Post</span></td>
 </tr>
-<tr style="border-bottom: 1px solid var(--surface-border);">
+<tr data-course-key="ECE_2" data-theme="ECE" style="border-bottom: 1px solid var(--surface-border);">
 <td style="padding: 8px 14px; font-weight: 600;">ECE Course 2: खेल और मॉर्निंग सर्कल</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">5,390</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); font-weight: 700; color: #0284C7;">76.8%</td>
@@ -3302,7 +3475,7 @@
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); color: #059669;">+3.3%</td>
 <td style="padding: 8px 14px; text-align: center;"><span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem;">Paired Pre/Post</span></td>
 </tr>
-<tr style="border-bottom: 1px solid var(--surface-border);">
+<tr data-course-key="ECE_3" data-theme="ECE" style="border-bottom: 1px solid var(--surface-border);">
 <td style="padding: 8px 14px; font-weight: 600;">ECE Course 3: भाषा विकास एवं आरंभिक साक्षरता</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">4,872</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">67.8%</td>
@@ -3311,7 +3484,7 @@
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); color: #059669; font-weight: 700;">+10.4%</td>
 <td style="padding: 8px 14px; text-align: center;"><span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem;">Paired Pre/Post</span></td>
 </tr>
-<tr style="border-bottom: 1px solid var(--surface-border);">
+<tr data-course-key="ECE_4" data-theme="ECE" style="border-bottom: 1px solid var(--surface-border);">
 <td style="padding: 8px 14px; font-weight: 600;">ECE Course 4: संज्ञानात्मक विकास एवं संख्या-पूर्व कौशल</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">6,218</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">42.6%</td>
@@ -3320,7 +3493,7 @@
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); color: #94A3B8;">N/A</td>
 <td style="padding: 8px 14px; text-align: center;"><span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem;">Exit Quiz Only</span></td>
 </tr>
-<tr style="border-bottom: 1px solid var(--surface-border);">
+<tr data-course-key="ECE_5" data-theme="ECE" style="border-bottom: 1px solid var(--surface-border);">
 <td style="padding: 8px 14px; font-weight: 600;">ECE Course 5: थीम आधारित दृष्टिकोण</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">5,716</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">61.8%</td>
@@ -3329,7 +3502,7 @@
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); color: #94A3B8;">N/A</td>
 <td style="padding: 8px 14px; text-align: center;"><span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem;">Exit Quiz Only</span></td>
 </tr>
-<tr style="border-bottom: 1px solid var(--surface-border);">
+<tr data-course-key="ECE_6" data-theme="ECE" style="border-bottom: 1px solid var(--surface-border);">
 <td style="padding: 8px 14px; font-weight: 600;">ECE Course 6: आकलन एवं पालकों के साथ साझेदारी</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">4,924</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">60.8%</td>
@@ -3339,10 +3512,10 @@
 <td style="padding: 8px 14px; text-align: center;"><span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem;">Exit Quiz Only</span></td>
 </tr>
 <!-- Theme 4: Assessment & Communities -->
-<tr style="background: #F8FAFC; font-weight: 700; color: #D97706; border-top: 1px solid var(--surface-border); border-bottom: 1px solid var(--surface-border);">
+<tr data-theme-group="OTHER" style="background: #F8FAFC; font-weight: 700; color: #D97706; border-top: 1px solid var(--surface-border); border-bottom: 1px solid var(--surface-border);">
 <td colspan="7" style="padding: 8px 14px;">Theme 4: Assessment Frameworks &amp; Professional Learning Communities (NAS &amp; PLC)</td>
 </tr>
-<tr style="border-bottom: 1px solid var(--surface-border);">
+<tr data-course-key="NAS" data-theme="OTHER" style="border-bottom: 1px solid var(--surface-border);">
 <td style="padding: 8px 14px; font-weight: 600;">National Achievement Survey (NAS) Competency Course</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">46,405</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); font-weight: 700; color: #0284C7;">77.2%</td>
@@ -3351,7 +3524,7 @@
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono); color: #059669; font-weight: 700;">+6.8%</td>
 <td style="padding: 8px 14px; text-align: center;"><span style="background: #F1F5F9; padding: 2px 8px; border-radius: 4px; font-size: 0.72rem;">Paired Pre/Post</span></td>
 </tr>
-<tr>
+<tr data-course-key="PLC" data-theme="OTHER">
 <td style="padding: 8px 14px; font-weight: 600;">Professional Learning Communities (PLC) Digital Course</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">129,939</td>
 <td style="padding: 8px 14px; text-align: right; font-family: var(--font-mono);">42.2%</td>
@@ -3411,7 +3584,8 @@
           BTT (6,541), Subject Pedagogy (41,883), and CRO SRG (263). Filter by workshop above.
         </p>
       </div>
-      <div class="story-step-header" style="border-left-color: #DC2626;">
+      <div id="inperson-year-notice" class="year-notice-banner"></div>
+      <div class="story-step-header" id="inperson-step2-header" style="border-left-color: #DC2626;">
         <span class="story-step-pill" style="background: #DC2626;">Step 2</span>
         <div>
           <div class="story-step-title">Satisfaction vs Real Subject Impact</div>
@@ -3423,7 +3597,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap;">
               <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #FEF3C7; color: #92400E; padding: 2px 8px; border-radius: 9999px; border: 1px solid #FCD34D;">IPT FORMS &amp; IMPACT AUDIT</span>
-              <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">8 Workbooks Audited (IPT V2, STT 24-25, BTT 23-24, CRO SRG, RF 25-26 &amp; 26-27)</span>
+              <span id="ipt-audit-period-badge" class="data-period-badge">Data Period: AY 2023-24 &amp; AY 2024-25</span>
             </div>
             <div class="panel-title">In-Person Impact vs. Targets &amp; Form Audit</div>
             <div class="panel-desc">Pre-post gains vs targets, satisfaction &amp; batch launch rates, and 9 form upgrades.</div>
@@ -3433,10 +3607,10 @@
         <!-- Two Clean SVG Charts: (a) Pre-to-Post Gain vs Target + (b) STT Satisfaction & BTT Launch -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; margin-top: 0.75rem; margin-bottom: 1rem;">
           <!-- (a) Pre-to-Post Gain vs Target SVG -->
-          <div style="background: #FFFFFF; border: 1px solid var(--surface-border); border-left: 4px solid #DC2626; border-radius: 10px; padding: 1rem;">
+          <div id="ipt-gain-card" style="background: #FFFFFF; border: 1px solid var(--surface-border); border-left: 4px solid #DC2626; border-radius: 10px; padding: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; flex-wrap: wrap;">
               <strong style="font-size: 0.85rem; color: var(--text-main);">Pre-to-Post Gain vs Target (pp)</strong>
-              <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #FEE2E2; color: #991B1B; padding: 2px 7px; border-radius: 9999px;">Targets: MT 10pp | Teacher 15pp</span>
+              <span class="data-period-badge" id="ipt-gain-period-badge">Data Period: AY 2024-25 (STT)</span>
             </div>
             <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.5rem;">Only MT Maths (+12.9pp) beats target; Sci &amp; SSt lag sharply</div>
             <svg id="ipt-gain-target-svg" viewBox="0 0 460 185" width="100%" style="height: auto; display: block;" role="img" aria-label="Pre-to-Post Gain vs Target bar chart for Master Trainers and Teachers">
@@ -3482,10 +3656,10 @@
           </div>
 
           <!-- (b) STT Satisfaction & BTT Launch SVG -->
-          <div style="background: #FFFFFF; border: 1px solid var(--surface-border); border-left: 4px solid #059669; border-radius: 10px; padding: 1rem;">
+          <div id="ipt-sat-card" style="background: #FFFFFF; border: 1px solid var(--surface-border); border-left: 4px solid #059669; border-radius: 10px; padding: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; flex-wrap: wrap;">
               <strong style="font-size: 0.85rem; color: var(--text-main);">STT Satisfaction &amp; BTT Launch (%)</strong>
-              <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #DCFCE7; color: #166534; padding: 2px 7px; border-radius: 9999px;">n=50,864 STT | 217 BTT</span>
+              <span id="ipt-sat-period-badge" class="data-period-badge">Data Period: AY 2023-24 &amp; AY 2024-25</span>
             </div>
             <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.5rem;">High satisfaction when launched; 22.6% of BTT batches never ran</div>
             <svg id="ipt-sat-launch-svg" viewBox="0 0 460 185" width="100%" style="height: auto; display: block;" role="img" aria-label="STT Satisfaction and BTT Launch bar chart: 93.1%, 95.5%, 86.3%, 77.4%">
@@ -3520,13 +3694,19 @@
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
         <div id="inperson-reach-visual" style="background: var(--surface); border: 1px solid var(--surface-border); border-radius: 14px; padding: 1rem; box-shadow: var(--shadow-card);">
-          <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.2rem;">Verified Reach by Workshop Track</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom: 0.2rem;">
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-main);">Verified Reach by Workshop Track</div>
+            <span id="inperson-reach-period-badge" class="data-period-badge">Data Period: All Years</span>
+          </div>
           <div id="inperson-reach-chart-sub" style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.65rem;">Total verified records: 80,035 across BTT, STT &amp; CRO SRG</div>
           <svg id="inperson-reach-chart-svg" viewBox="0 0 420 112" width="100%" height="112" style="display:block;"></svg>
         </div>
 
         <div id="inperson-practice-visual" style="background: var(--surface); border: 1px solid var(--surface-border); border-radius: 14px; padding: 1rem; box-shadow: var(--shadow-card);">
-          <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.2rem;">STT 24-25 Positive Ratings (% Rated C or D, 1 to 4 Scale)</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom: 0.2rem;">
+            <div id="inperson-practice-title" style="font-size: 0.85rem; font-weight: 700; color: var(--text-main);">STT 24-25 Positive Ratings (% Rated C or D, 1 to 4 Scale)</div>
+            <span id="inperson-practice-period-badge" class="data-period-badge">Data Period: AY 2024-25</span>
+          </div>
           <div id="inperson-practice-chart-sub" style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.65rem;">50,864 survey records (corrected from bare A/B/C/D coding)</div>
           <svg id="inperson-practice-chart-svg" viewBox="0 0 420 112" width="100%" height="112" style="display:block;"></svg>
         </div>
@@ -8305,14 +8485,14 @@
   // --- DYNAMIC DIGITAL CHART RENDERERS ---
   // Maps each year/era key to the course keys that belong to it
   const YEAR_TO_COURSES = {
-    'ALL':       ['MA_C1','MA_C2','MA_C3','MA_C6','MA_C7','MA_C8','MA_C5','PSP_2','PSP_3','PSP_1','MA_C4'],
-    'POST_COVID':['MA_C2','MA_C3','MA_C5','MA_C6','MA_C7','MA_C8','PSP_3','PSP_4','PSP_5','ECE_1','ECE_2','ECE_3','ECE_4','ECE_5','ECE_6','NAS','PLC'],
+    'ALL':       ['MA_C1','MA_C2','MA_C3','MA_C4','MA_C5','MA_C6','MA_C7','MA_C8','PSP_1','PSP_2','PSP_3','PSP_4','PSP_5','ECE_1','ECE_2','ECE_3','ECE_4','ECE_5','ECE_6','NAS','PLC'],
+    'POST_COVID':['MA_C2','MA_C3','MA_C4','MA_C5','MA_C6','MA_C7','MA_C8','PSP_3','PSP_4','PSP_5','ECE_1','ECE_2','ECE_3','ECE_4','ECE_5','ECE_6','NAS','PLC'],
     'COVID':     ['MA_C1','PSP_1','PSP_2'],
     'AY 2022-23':['MA_C1','PSP_1','PSP_2'],
     'AY 2023-24':['MA_C2','MA_C3','PSP_3'],
-    'AY 2024-25':['MA_C4','MA_C5','MA_C6','MA_C7','MA_C8','PSP_3','PSP_4','ECE_1','ECE_2','ECE_3','ECE_4','ECE_5','ECE_6'],
+    'AY 2024-25':['MA_C4','MA_C5','MA_C6','MA_C7','MA_C8','PSP_4','PSP_5','NAS','ECE_1','ECE_2','ECE_3','ECE_4','ECE_5','ECE_6'],
     'AY 2025-26':['PLC'],
-    'AY 2026-27':['NAS','PSP_5']
+    'AY 2026-27':[]
   };
 
   function renderDigitalCompletionChart(timeKey) {
@@ -8322,7 +8502,18 @@
     const seqOrder = ['MA_C1', 'MA_C2', 'MA_C3', 'MA_C4', 'MA_C5', 'MA_C6', 'MA_C7', 'MA_C8'];
     let courseKeys = key === 'ALL'
       ? ['MA_C1', 'MA_C2', 'MA_C3', 'MA_C4', 'MA_C5', 'MA_C6']
-      : (YEAR_TO_COURSES[key] || YEAR_TO_COURSES['ALL']).slice();
+      : (YEAR_TO_COURSES[key] !== undefined ? YEAR_TO_COURSES[key] : YEAR_TO_COURSES['ALL']).slice();
+
+    if (courseKeys.length === 0) {
+      svg.setAttribute('viewBox', '0 0 430 90');
+      svg.setAttribute('height', 90);
+      const sub = document.getElementById('dig-completion-chart-sub');
+      if (sub) sub.textContent = `0 Digital Courses in ${key} (No new DIKSHA course launched)`;
+      svg.innerHTML = `<rect x="4" y="10" width="422" height="68" rx="10" fill="#FFFBEB" stroke="#FCD34D"/>
+        <text x="215" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">0 Digital Courses in ${key}</text>
+        <text x="215" y="58" text-anchor="middle" font-size="10.5" fill="#78350F">No new DIKSHA course launched in ${key}</text>`;
+      return;
+    }
 
     if (key !== 'ALL') {
       courseKeys.sort((a, b) => {
@@ -8386,7 +8577,17 @@
     const svg = document.getElementById('dig-shift-chart-svg');
     if (!svg) return;
     const key = timeKey || 'ALL';
-    const courseKeys = YEAR_TO_COURSES[key] || YEAR_TO_COURSES['ALL'];
+    const courseKeys = YEAR_TO_COURSES[key] !== undefined ? YEAR_TO_COURSES[key] : YEAR_TO_COURSES['ALL'];
+    if (courseKeys.length === 0) {
+      svg.setAttribute('viewBox', '0 0 420 90');
+      svg.setAttribute('height', 90);
+      const sub = document.getElementById('dig-shift-chart-sub');
+      if (sub) sub.textContent = `0 Digital Courses in ${key} (No new DIKSHA course launched)`;
+      svg.innerHTML = `<rect x="4" y="10" width="412" height="68" rx="10" fill="#FFFBEB" stroke="#FCD34D"/>
+        <text x="210" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">0 Digital Courses in ${key}</text>
+        <text x="210" y="58" text-anchor="middle" font-size="10.5" fill="#78350F">No paired pre/post DIKSHA evaluation in ${key}</text>`;
+      return;
+    }
     // Build data array: only courses with numeric gain
     const data = courseKeys.map(k => {
       const c = DIGITAL_COURSE_SLICES[k];
@@ -8456,24 +8657,24 @@
   // --- DYNAMIC IN-PERSON CHARTS ---
   const INPERSON_REACH_DATA = {
     'ALL':       { rows: [{ l:'Subject Pedagogy (STT)', v: 41883, c:'#D97706' }, { l:'General Pedagogy (BTT)', v: 6541, c:'#0071E3' }, { l:'CRO SRG Leadership', v: 263, c:'#7C3AED' }], sub: 'All programs: BTT, STT & CRO SRG' },
-    'POST_COVID':{ rows: [{ l:'Subject Pedagogy (STT)', v: 41883, c:'#D97706' }, { l:'CRO SRG Leadership', v: 263, c:'#7C3AED' }], sub: 'Post-Covid in-person workshops' },
-    'AY 2022-23':{ rows: [{ l:'No in-person workshop', v: 0, c:'#94A3B8' }], sub: 'Digital-only era (Covid)' },
-    'COVID':     { rows: [{ l:'No in-person workshop', v: 0, c:'#94A3B8' }], sub: 'Covid era - digital only' },
+    'POST_COVID':{ rows: [{ l:'Subject Pedagogy (STT)', v: 41883, c:'#D97706' }, { l:'General Pedagogy (BTT)', v: 6541, c:'#0071E3' }, { l:'CRO SRG Leadership', v: 263, c:'#7C3AED' }], sub: 'Post-Covid in-person workshops (AY 23-24 & 24-25)' },
+    'AY 2022-23':{ rows: [], sub: '0 In-Person Workshops in AY 2022-23 (Suspended during Covid)' },
+    'COVID':     { rows: [], sub: '0 In-Person Workshops in Covid Era (Suspended during Covid)' },
     'AY 2023-24':{ rows: [{ l:'General Pedagogy (BTT)', v: 6541, c:'#0071E3' }], sub: 'Only BTT active in AY 2023-24' },
     'AY 2024-25':{ rows: [{ l:'Subject Pedagogy (STT)', v: 41883, c:'#D97706' }, { l:'CRO SRG Leadership', v: 263, c:'#7C3AED' }], sub: 'STT & CRO SRG in AY 2024-25' },
-    'AY 2025-26':{ rows: [{ l:'No standalone workshop', v: 0, c:'#94A3B8' }], sub: 'No BTT/STT batch in AY 2025-26' },
-    'AY 2026-27':{ rows: [{ l:'No standalone workshop', v: 0, c:'#94A3B8' }], sub: 'No BTT/STT batch in AY 2026-27' }
+    'AY 2025-26':{ rows: [{ l:'DO Cadre (Orientations)', v: 6840, c:'#5E5CE6' }], sub: 'Only DO Cadre (6,840) in AY 2025-26; BTT/STT not held' },
+    'AY 2026-27':{ rows: [{ l:'DO Cadre (Orientations)', v: 7797, c:'#5E5CE6' }], sub: 'Only DO Cadre (7,797) in AY 2026-27; BTT/STT not held' }
   };
 
   const INPERSON_PRACTICE_DATA = {
     'ALL':       { rows: [{ l:'Full Inclusion (C+D)', v: 95.3, c:'#059669' }, { l:'Material Help (C+D)', v: 94.0, c:'#0071E3' }, { l:'Activities (C+D)', v: 93.5, c:'#0284C7' }, { l:'Venue Quality (C+D)', v: 86.3, c:'#D97706' }], sub: '50,864 STT records (% C+D on 1-4 scale)' },
     'POST_COVID':{ rows: [{ l:'Full Inclusion (C+D)', v: 95.3, c:'#059669' }, { l:'Material Help (C+D)', v: 94.0, c:'#0071E3' }, { l:'Activities (C+D)', v: 93.5, c:'#0284C7' }, { l:'Venue Quality (C+D)', v: 86.3, c:'#D97706' }], sub: 'STT post-Covid positive ratings (% C+D)' },
-    'AY 2023-24':{ rows: [{ l:'BTT Attendance Rate', v: 95.5, c:'#059669' }, { l:'Batches Launched', v: 77.4, c:'#0071E3' }, { l:'15th Cycle Launched', v: 50.0, c:'#DC2626' }], sub: 'BTT 23-24 attendance & launch rate (%)' },
+    'AY 2023-24':{ rows: [{ l:'BTT Attendance Rate', v: 95.5, c:'#059669' }, { l:'BTT Batches Launched', v: 77.4, c:'#0071E3' }, { l:'BTT Unlaunched', v: 22.6, c:'#DC2626' }], sub: 'BTT 23-24 attendance & launch rate (%)' },
     'AY 2024-25':{ rows: [{ l:'Full Inclusion (C+D)', v: 95.3, c:'#059669' }, { l:'Material Help (C+D)', v: 94.0, c:'#0071E3' }, { l:'Activities (C+D)', v: 93.5, c:'#0284C7' }, { l:'Venue Quality (C+D)', v: 86.3, c:'#D97706' }], sub: 'STT 24-25 survey ratings (50,864 records)' },
-    'AY 2022-23':{ rows: [{ l:'No survey data', v: 0, c:'#94A3B8' }], sub: 'No in-person program this year' },
-    'COVID':     { rows: [{ l:'No survey data', v: 0, c:'#94A3B8' }], sub: 'No in-person program (Covid era)' },
-    'AY 2025-26':{ rows: [{ l:'No survey data', v: 0, c:'#94A3B8' }], sub: 'No BTT/STT batch in AY 2025-26' },
-    'AY 2026-27':{ rows: [{ l:'No survey data', v: 0, c:'#94A3B8' }], sub: 'No BTT/STT batch in AY 2026-27' }
+    'AY 2022-23':{ rows: [], sub: '0 In-Person Workshops in AY 2022-23 (Suspended during Covid)' },
+    'COVID':     { rows: [], sub: '0 In-Person Workshops in Covid Era (Suspended during Covid)' },
+    'AY 2025-26':{ rows: [{ l:'DO Facilitator Attendance', v: 95.2, c:'#5E5CE6' }, { l:'DO Design Mastery', v: 76.0, c:'#059669' }], sub: 'DO Cadre only in AY 2025-26 (BTT/STT not held)' },
+    'AY 2026-27':{ rows: [{ l:'DO Facilitator Attendance', v: 95.2, c:'#5E5CE6' }, { l:'DO Design Mastery', v: 76.0, c:'#059669' }], sub: 'DO Cadre only in AY 2026-27 (BTT/STT not held)' }
   };
 
   function renderInPersonReachChart(timeKey) {
@@ -8483,6 +8684,14 @@
     const d = INPERSON_REACH_DATA[key];
     const sub = document.getElementById('inperson-reach-chart-sub');
     if (sub) sub.textContent = d.sub;
+    if (!d.rows || d.rows.length === 0) {
+      svg.setAttribute('viewBox', '0 0 460 80');
+      svg.setAttribute('height', 80);
+      svg.innerHTML = `<rect x="4" y="8" width="452" height="62" rx="8" fill="#FFFBEB" stroke="#FCD34D"/>
+        <text x="230" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400E">0 In-Person Workshops in ${key}</text>
+        <text x="230" y="52" text-anchor="middle" font-size="10" fill="#78350F">Suspended during Covid (Digital DIKSHA courses only)</text>`;
+      return;
+    }
     const maxV = Math.max(...d.rows.map(r => r.v), 1);
     const barX = 160, barW = 190, rowH = 34, startY = 9;
     const totalH = d.rows.length * rowH + 10;
@@ -8507,6 +8716,14 @@
     const d = INPERSON_PRACTICE_DATA[key];
     const sub = document.getElementById('inperson-practice-chart-sub');
     if (sub) sub.textContent = d.sub;
+    if (!d.rows || d.rows.length === 0) {
+      svg.setAttribute('viewBox', '0 0 460 80');
+      svg.setAttribute('height', 80);
+      svg.innerHTML = `<rect x="4" y="8" width="452" height="62" rx="8" fill="#FFFBEB" stroke="#FCD34D"/>
+        <text x="230" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400E">0 In-Person Surveys in ${key}</text>
+        <text x="230" y="52" text-anchor="middle" font-size="10" fill="#78350F">In-person workshops were suspended during Covid</text>`;
+      return;
+    }
     const maxScale = 100.0;
     const barX = 160, barW = 190, rowH = 34, startY = 9;
     const totalH = d.rows.length * rowH + 24;
@@ -9069,6 +9286,9 @@
     if (typeof updateInterventionTabKpis === 'function') {
       updateInterventionTabKpis(selectedYear, selectedEra, selectedVerification);
     }
+    if (typeof syncAllTabsToTime === 'function') {
+      syncAllTabsToTime(activeSliceKey);
+    }
     if (typeof renderStrategyKpiSparklines === "function") { renderStrategyKpiSparklines(); }
     if (typeof renderVennByTime === "function") { renderVennByTime(activeTimeKey); }
 
@@ -9378,9 +9598,9 @@
     'POST_COVID': { l1: 'Post-Covid Digital Learners', v1: '142,300', s1: 'Completed MA C2-C6, PSP 3-5, ECE, NAS & PLC', l2: 'Top FLN Gain (Course 3)', v2: '+20.3%', s2: 'Mission Ankur Course 3 (Pre: 49.2% to Post: 69.4%)', l3: 'Course 6 Mentor Rebound', v3: '69.99%', s3: 'Recovered from 21.21% cliff in Course 4', l4: 'Peak Assessment Mastery', v4: '83.4%', s4: 'National Achievement Survey (NAS Post-Test)' },
     'AY 2022-23': { l1: 'AY 2022-23 Digital Learners', v1: '130,854', s1: 'Months: Dec 2022 to Mar 2023 (MA C1 & PSP 1-2)', l2: 'Course 1 Completion Rate', v2: '85.6%', s2: '114,575 completions in Mission Ankur Course 1', l3: 'PSP Course 2 Gain', v3: '+20.9%', s3: 'Pre: 44.6% to Post: 65.5%', l4: 'Course 1 Post-Test Avg', v4: '44.5%', s4: 'Foundational primary math baseline' },
     'AY 2023-24': { l1: 'AY 2023-24 Digital Learners', v1: '125,100', s1: 'Months: Apr 2023 to Mar 2024 (MA C2, C3 & PSP 3)', l2: 'Course 2 Completion Rate', v2: '81.0%', s2: '102,081 completions in Number Sense', l3: 'Course 3 Learning Gain', v3: '+20.3%', s3: 'Pre: 49.2% to Post: 69.4% (Place Value)', l4: 'Course 3 Post-Test Avg', v4: '69.4%', s4: 'Highest FLN knowledge gain in portfolio' },
-    'AY 2024-25': { l1: 'AY 2024-25 Digital Learners', v1: '98,400', s1: 'Months: Jul 2024 to Feb 2025 (MA C4-C6, PSP 4 & ECE)', l2: 'Course 4 Assessment Cliff', v2: '21.21%', s2: '57-pt completion drop on strict quiz cutoff', l3: 'Course 6 Mentor Rebound', v3: '69.99%', s3: '62.04% post-test score with mentor review', l4: 'ECE Series Learners', v4: '24,700', s4: 'Early Childhood Education Modules 1 to 6' },
+    'AY 2024-25': { l1: 'AY 2024-25 Digital Learners', v1: '76,703', s1: 'MA C4-C6, PSP 4-5, NAS & ECE Series', l2: 'Course 4 Assessment Cliff', v2: '21.2%', s2: '57-pt completion drop on strict quiz cutoff', l3: 'Course 6 Mentor Rebound', v3: '70.0%', s3: '62.0% post-test score with mentor review', l4: 'NAS Post-Test Mastery', v4: '83.4%', s4: 'NAS (46,233) & ECE Modules 1 to 6' },
     'AY 2025-26': { l1: 'AY 2025-26 Digital Learners', v1: '95,604', s1: 'Months: Apr 2025 to Mar 2026 (PLC Digital Course)', l2: 'PLC Total Enrollments', v2: '129,818', s2: 'Professional Learning Communities online', l3: 'PLC Certified Teachers', v3: '54,834', s3: 'Verified completions through Mar 2026', l4: 'PLC Post-Test Avg', v4: '57.2%', s4: 'Statewide peer learning digital module' },
-    'AY 2026-27': { l1: 'AY 2026-27 Digital Learners', v1: '46,233', s1: 'Months: Apr 2026 to Sep 2026 (NAS & PSP 5)', l2: 'NAS Completion Rate', v2: '74.2%', s2: 'National Achievement Survey readiness', l3: 'PSP Course 5 Reach', v3: '7,916', s3: 'Latest subject pedagogy online batch', l4: 'NAS Post-Test Mastery', v4: '83.4%', s4: 'Highest post-test mastery score' },
+    'AY 2026-27': { l1: 'AY 2026-27 Digital Courses', v1: '0', s1: '0 Digital Courses in AY 2026-27 (No new DIKSHA course launched)', l2: 'DIKSHA Completions', v2: '0', s2: 'No new digital course launched in AY 2026-27', l3: 'Pre/Post Evaluations', v3: 'N/A', s3: 'No online assessment in AY 2026-27', l4: 'Active Online Learners', v4: '0', s4: 'Select AY 2022-23 to 2025-26 for DIKSHA courses' },
     'COVID': { l1: 'Covid-Era Digital Learners', v1: '130,854', s1: 'Before Apr 2023: MA C1, PSP 1 & PSP 2', l2: 'Course 1 Completion Rate', v2: '85.6%', s2: '114,575 completions in Mission Ankur C1', l3: 'PSP Course 2 Gain', v3: '+20.9%', s3: 'Pre: 44.6% to Post: 65.5%', l4: 'Course 1 Post-Test Avg', v4: '44.5%', s4: 'Foundational primary math baseline' }
   };
 
@@ -9501,26 +9721,58 @@
         }
       } else if (key === 'AY 2023-24') {
         onInPersonProgramSelect('GEN_PED', true);
+        setTxt('inperson-kpi-penalty-label', 'BTT Unlaunched Batches');
+        setTxt('inperson-kpi-penalty', '22.6%');
+        setTxt('inperson-kpi-penalty-sub', '49 of 217 BTT batches unlaunched (77.4% ran, 95.5% attendance)');
       } else if (key === 'AY 2024-25') {
         onInPersonProgramSelect('SUBJECT_PED', true);
-      } else if (['AY 2022-23', 'COVID', 'AY 2025-26', 'AY 2026-27'].includes(key)) {
-        setTxt('inperson-kpi-label', 'In-Person Workshop Participants');
+        setTxt('inperson-kpi-penalty-label', 'CRO SRG Leadership');
+        setTxt('inperson-kpi-penalty', '263');
+        setTxt('inperson-kpi-penalty-sub', 'Verified leadership trainers in AY 2024-25 (Batches 1-7)');
+      } else if (key === 'AY 2022-23' || key === 'COVID') {
+        setTxt('inperson-kpi-label', 'In-Person Workshops (AY 2022-23)');
         setTxt('inperson-kpi-participants', '0');
-        setTxt('inperson-kpi-sub', 'No standalone state BTT/STT workshop batch in ' + key);
+        setTxt('inperson-kpi-sub', '0 In-Person Workshops in AY 2022-23 (Suspended during Covid)');
         setTxt('inperson-kpi-surveys-label', 'Survey Records');
         setTxt('inperson-kpi-surveys', '0');
-        setTxt('inperson-kpi-surveys-sub', 'Workshops ran in AY 2023-24 (BTT) and AY 2024-25 (STT)');
-        setTxt('inperson-kpi-clarity-label', 'Handbook Clarity');
+        setTxt('inperson-kpi-surveys-sub', 'In-person workshops were suspended during Covid');
+        setTxt('inperson-kpi-clarity-label', 'Activity & Material Rating');
         setTxt('inperson-kpi-clarity', 'N/A');
-        setTxt('inperson-kpi-clarity-sub', 'No BTT/STT batch in ' + key);
-        setTxt('inperson-kpi-practice-label', 'Hands-On Role-Play');
+        setTxt('inperson-kpi-clarity-sub', 'No in-person workshop in ' + key);
+        setTxt('inperson-kpi-practice-label', 'Pre-Post Gain');
         setTxt('inperson-kpi-practice', 'N/A');
-        setTxt('inperson-kpi-practice-sub', 'Select All Years, 2023-24, or 2024-25');
-        setTxt('inperson-ctx-title', 'No In-Person Workshop Batch in ' + key);
+        setTxt('inperson-kpi-practice-sub', 'Digital DIKSHA courses only in ' + key);
+        setTxt('inperson-kpi-penalty-label', 'Workshop Status');
+        setTxt('inperson-kpi-penalty', '0');
+        setTxt('inperson-kpi-penalty-sub', 'Suspended during Covid');
+        setTxt('inperson-ctx-title', '0 In-Person Workshops in AY 2022-23 (Suspended during Covid)');
         setTxt('inperson-ctx-badge', '0 Workshops');
-        setTxt('inperson-ctx-desc', 'Standalone face-to-face pedagogy workshops were conducted in AY 2023-24 (General Pedagogy BTT) and AY 2024-25 (Subject Pedagogy STT & CRO SRG).');
+        setTxt('inperson-ctx-desc', 'In-person workshops were suspended during Covid in AY 2022-23. Training ran on DIKSHA digital courses only.');
+      } else if (key === 'AY 2025-26' || key === 'AY 2026-27') {
+        const doCount = key === 'AY 2025-26' ? '6,840' : '7,797';
+        setTxt('inperson-kpi-label', 'DO Cadre Trainers (' + key + ')');
+        setTxt('inperson-kpi-participants', doCount);
+        setTxt('inperson-kpi-sub', 'Only DO Cadre (' + doCount + ') in ' + key + '; BTT/STT workshops not held');
+        setTxt('inperson-kpi-surveys-label', 'BTT / STT Workshops');
+        setTxt('inperson-kpi-surveys', '0');
+        setTxt('inperson-kpi-surveys-sub', 'BTT (23-24) and STT (24-25) were not held in ' + key);
+        setTxt('inperson-kpi-clarity-label', 'DO Facilitator Attendance');
+        setTxt('inperson-kpi-clarity', '95.2%');
+        setTxt('inperson-kpi-clarity-sub', 'DO orientation attendance across 55 districts');
+        setTxt('inperson-kpi-practice-label', 'DO Design Mastery');
+        setTxt('inperson-kpi-practice', '76.0%');
+        setTxt('inperson-kpi-practice-sub', 'BTT/STT pre-post subject gains not held in ' + key);
+        setTxt('inperson-kpi-penalty-label', 'Standalone BTT/STT');
+        setTxt('inperson-kpi-penalty', 'Not Held');
+        setTxt('inperson-kpi-penalty-sub', 'Only District Orientation (DO) cadre ran in ' + key);
+        setTxt('inperson-ctx-title', key + ': Only DO Cadre (' + doCount + ') | BTT/STT Workshops Not Held');
+        setTxt('inperson-ctx-badge', 'DO Cadre Only (' + doCount + ')');
+        setTxt('inperson-ctx-desc', 'BTT (AY 2023-24) and Subject Pedagogy STT (AY 2024-25) workshops were not held in ' + key + '. Only District Orientation (DO) cadre trainings (' + doCount + ' verified trainers) ran in ' + key + '.');
       } else {
         onInPersonProgramSelect('ALL_INPERSON', true);
+        setTxt('inperson-kpi-penalty-label', 'BTT Unlaunched Batches');
+        setTxt('inperson-kpi-penalty', '22.6%');
+        setTxt('inperson-kpi-penalty-sub', '49 of 217 batches not launched (launched hit 95.5% attendance)');
       }
     }
 
@@ -9542,6 +9794,287 @@
     // Re-render In-Person charts
     if (typeof renderInPersonReachChart === 'function') renderInPersonReachChart(digChartKey);
     if (typeof renderInPersonPracticeChart === 'function') renderInPersonPracticeChart(digChartKey);
+  }
+
+  function syncAllTabsToTime(timeKey) {
+    const key = timeKey || 'ALL';
+    const setShow = (id, show) => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = show ? '' : 'none';
+    };
+    const setTxt = (id, txt) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    };
+    const setBadge = (id, txt, isOutside) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = txt;
+      el.classList.toggle('outside', !!isOutside);
+    };
+    const setOutside = (id, isOutside) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('panel-outside-year', !!isOutside);
+    };
+
+    // 1. Active Scope Banner under Time Slicers
+    const scopeMap = {
+      'ALL': {
+        lbl: 'All Years (AY 2022-23 to 2026-27)',
+        ran: ['Digital (19 courses, 179,878)', 'In-Person (80,035)', 'CLSS (12 rounds, 54,238)', 'DO Cadre (12,648)'],
+        off: []
+      },
+      'POST_COVID': {
+        lbl: 'Post-Covid (AY 2023-24 to 2026-27)',
+        ran: ['Digital (163,063)', 'In-Person (80,035)', 'CLSS (54,238)', 'DO Cadre (12,648)'],
+        off: []
+      },
+      'AY 2022-23': {
+        lbl: 'AY 2022-23 (Covid Era)',
+        ran: ['Digital: MA C1, PSP 1-2 (129,090)'],
+        off: ['CLSS (launched Sep 2024)', 'DO Cadre (0)', 'In-Person Workshops (suspended)']
+      },
+      'COVID': {
+        lbl: 'Covid Era (Before Apr 2023)',
+        ran: ['Digital: MA C1, PSP 1-2 (129,090)'],
+        off: ['CLSS (launched Sep 2024)', 'DO Cadre (0)', 'In-Person Workshops (suspended)']
+      },
+      'AY 2023-24': {
+        lbl: 'AY 2023-24',
+        ran: ['Digital: MA C2-C3, PSP 3 (124,203)', 'In-Person BTT (6,541)'],
+        off: ['CLSS (launched Sep 2024)', 'DO Cadre (0)']
+      },
+      'AY 2024-25': {
+        lbl: 'AY 2024-25',
+        ran: ['Digital: MA C4-C6, PSP 4-5, NAS, ECE (76,703)', 'In-Person STT (41,883) & CRO SRG (263)', 'CLSS (38,210, Sep 24-Jan 25)'],
+        off: ['Standalone DO Cadre Roster (started Aug 2025)']
+      },
+      'AY 2025-26': {
+        lbl: 'AY 2025-26',
+        ran: ['Digital: PLC (129,818 enroll / 95,604 verified)', 'CLSS (42,583, Aug 25-Jan 26)', 'DO Cadre (6,840)'],
+        off: ['BTT/STT In-Person Workshops (not held)']
+      },
+      'AY 2026-27': {
+        lbl: 'AY 2026-27',
+        ran: ['CLSS (39,390, Aug-Nov 26)', 'DO Cadre (7,797)'],
+        off: ['Digital DIKSHA Courses (0 launched)', 'BTT/STT In-Person Workshops (not held)']
+      }
+    };
+    const sc = scopeMap[key] || scopeMap['ALL'];
+    const banner = document.getElementById('active-scope-banner');
+    if (banner) {
+      const ranHtml = sc.ran.map(x => `<span class="active-scope-pill ran">Ran: ${x}</span>`).join(' ');
+      const offHtml = sc.off.map(x => `<span class="active-scope-pill off">Did not run: ${x}</span>`).join(' ');
+      banner.innerHTML = `<div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;"><strong>Active Scope (${sc.lbl}):</strong> ${ranHtml} ${offHtml}</div>`;
+    }
+
+    // 2. Tab 2 (tab-clss) Year-Faithful Sync
+    const clssNotice = document.getElementById('clss-year-notice');
+    const prog2425 = document.getElementById('clss-prog-2425');
+    const prog2526 = document.getElementById('clss-prog-2526');
+    const prog2627 = document.getElementById('clss-prog-2627');
+    if (key === 'AY 2022-23' || key === 'COVID' || key === 'AY 2023-24') {
+      if (clssNotice) {
+        clssNotice.style.display = 'block';
+        clssNotice.textContent = `CLSS did not run in ${key} (launched Sep 2024). Monthly cluster sessions started in AY 2024-25.`;
+      }
+      setShow('clss-step2-header', false);
+      setShow('clss-delivery-grid', false);
+      setShow('clss-step3-header', false);
+      setShow('clss-three-col-charts', false);
+      setShow('clss-separate-research-card', false);
+    } else {
+      setShow('clss-step2-header', true);
+      setShow('clss-delivery-grid', true);
+      setShow('clss-step3-header', true);
+      setShow('clss-three-col-charts', true);
+      setShow('clss-separate-research-card', true);
+
+      if (key === 'AY 2024-25') {
+        if (clssNotice) {
+          clssNotice.style.display = 'block';
+          clssNotice.textContent = 'Showing AY 2024-25 progression (Sep 2024 to Jan 2025), liking-vs-performance (r=0.1835), and 24-25 DO feedback. AY 25-26 retention and AY 26-27 Cascade Map are outside this year.';
+        }
+        if (prog2425) prog2425.setAttribute('opacity', '1');
+        if (prog2526) prog2526.setAttribute('opacity', '0.15');
+        if (prog2627) prog2627.setAttribute('opacity', '0.15');
+        setBadge('clss-12round-period-badge', 'Data Period: AY 2024-25 (Sep 24 to Jan 25)', false);
+        setOutside('cascade-exception-map-panel', true);
+        setBadge('clss-map-period-badge', 'Outside AY 2024-25 (AY 2026-27 Map)', true);
+        setOutside('clss-liking-card', false);
+        setBadge('clss-liking-period-badge', 'Data Period: AY 2024-25 (r = 0.1835)', false);
+        setTxt('clss-liking-sub', 'AY 24-25 liking link (r = 0.1835, n=10,524) and High vs Low liking');
+        setOutside('clss-feedback-card', false);
+        setBadge('clss-feedback-period-badge', 'Data Period: AY 2024-25 (DO Feedback)', false);
+        setOutside('clss-transfer-card', true);
+        setBadge('clss-transfer-period-badge', 'Outside AY 2024-25 (AY 25-26 Retention)', true);
+      } else if (key === 'AY 2025-26') {
+        if (clssNotice) {
+          clssNotice.style.display = 'block';
+          clssNotice.textContent = 'Showing AY 2025-26 progression (Aug 2025 to Jan 2026), 25-26 retention, and 25-26 readiness and challenges. AY 2026-27 Cascade Map is outside this year.';
+        }
+        if (prog2425) prog2425.setAttribute('opacity', '0.15');
+        if (prog2526) prog2526.setAttribute('opacity', '1');
+        if (prog2627) prog2627.setAttribute('opacity', '0.15');
+        setBadge('clss-12round-period-badge', 'Data Period: AY 2025-26 (Aug 25 to Jan 26)', false);
+        setOutside('cascade-exception-map-panel', true);
+        setBadge('clss-map-period-badge', 'Outside AY 2025-26 (AY 2026-27 Map)', true);
+        setOutside('clss-liking-card', false);
+        setBadge('clss-liking-period-badge', 'Data Period: AY 2024-25 & 2026-27', false);
+        setTxt('clss-liking-sub', 'High-liking facilitators score higher with participants (p = 2.49e-80)');
+        setOutside('clss-feedback-card', false);
+        setBadge('clss-feedback-period-badge', 'Data Period: AY 2025-26 (Readiness & Challenges)', false);
+        setOutside('clss-transfer-card', false);
+        setBadge('clss-transfer-period-badge', 'Data Period: AY 2025-26 Retention', false);
+      } else if (key === 'AY 2026-27') {
+        if (clssNotice) {
+          clssNotice.style.display = 'block';
+          clssNotice.textContent = 'Showing AY 2026-27 progression (Aug to Nov 2026), Cascade Map, 26-27 DO clarity (r=0.3592), and 26-27 feedback (50.9% positive, 24.7% Nov AI spike).';
+        }
+        if (prog2425) prog2425.setAttribute('opacity', '0.15');
+        if (prog2526) prog2526.setAttribute('opacity', '0.15');
+        if (prog2627) prog2627.setAttribute('opacity', '1');
+        setBadge('clss-12round-period-badge', 'Data Period: AY 2026-27 (Aug to Nov 2026)', false);
+        setOutside('cascade-exception-map-panel', false);
+        setBadge('clss-map-period-badge', 'Data Period: AY 2026-27 (Aug, Sep & Nov 2026)', false);
+        setOutside('clss-liking-card', false);
+        setBadge('clss-liking-period-badge', 'Data Period: AY 2026-27 (DO Clarity r = 0.3592)', false);
+        setTxt('clss-liking-sub', 'DO Clarity drives design quality (r = 0.3592, n=9,814 in AY 2026-27)');
+        setOutside('clss-feedback-card', false);
+        setBadge('clss-feedback-period-badge', 'Data Period: AY 2026-27 (50.9% Pos, 24.7% Nov AI)', false);
+        setOutside('clss-transfer-card', false);
+        setBadge('clss-transfer-period-badge', 'Data Period: AY 2026-27 Continuity', false);
+      } else {
+        if (clssNotice) clssNotice.style.display = 'none';
+        if (prog2425) prog2425.setAttribute('opacity', '1');
+        if (prog2526) prog2526.setAttribute('opacity', '1');
+        if (prog2627) prog2627.setAttribute('opacity', '1');
+        setBadge('clss-12round-period-badge', 'Data Period: AY 2024-25 to 2026-27 (12 Rounds)', false);
+        setOutside('cascade-exception-map-panel', false);
+        setBadge('clss-map-period-badge', 'Data Period: AY 2026-27 (Aug, Sep & Nov 2026)', false);
+        setOutside('clss-liking-card', false);
+        setBadge('clss-liking-period-badge', 'Data Period: AY 2024-25 & 2026-27', false);
+        setTxt('clss-liking-sub', 'High-liking facilitators score higher with participants (p = 2.49e-80)');
+        setOutside('clss-feedback-card', false);
+        setBadge('clss-feedback-period-badge', 'Data Period: AY 2024-25 to 2026-27', false);
+        setOutside('clss-transfer-card', false);
+        setBadge('clss-transfer-period-badge', 'Data Period: AY 2025-26 to 2026-27', false);
+      }
+    }
+
+    // 3. Tab 3 (tab-digital) Year-Faithful Sync
+    const allowedCourses = YEAR_TO_COURSES[key] !== undefined ? YEAR_TO_COURSES[key] : YEAR_TO_COURSES['ALL'];
+    const digSel = document.getElementById('selectDigitalCourse');
+    if (digSel && digSel.value !== 'ALL_DIGITAL' && !allowedCourses.includes(digSel.value)) {
+      digSel.value = 'ALL_DIGITAL';
+      selectedDigitalCourseKey = 'ALL_DIGITAL';
+      const dInfo = DIGITAL_YEAR_KPI_MAP[key] || DIGITAL_YEAR_KPI_MAP['ALL'];
+      setTxt('dig-kpi-1-label', dInfo.l1); setTxt('dig-kpi-1-val', dInfo.v1); setTxt('dig-kpi-1-sub', dInfo.s1);
+      setTxt('dig-kpi-2-label', dInfo.l2); setTxt('dig-kpi-2-val', dInfo.v2); setTxt('dig-kpi-2-sub', dInfo.s2);
+      setTxt('dig-kpi-3-label', dInfo.l3); setTxt('dig-kpi-3-val', dInfo.v3); setTxt('dig-kpi-3-sub', dInfo.s3);
+      setTxt('dig-kpi-4-label', dInfo.l4); setTxt('dig-kpi-4-val', dInfo.v4); setTxt('dig-kpi-4-sub', dInfo.s4);
+    }
+
+    const digNotice = document.getElementById('digital-year-notice');
+    const digPeriodLabel = key === 'ALL' ? 'All Years (AY 2022-23 to 2025-26)' : (key === 'AY 2026-27' ? 'AY 2026-27 (0 Courses)' : key);
+    setBadge('dig-kpi-period-badge', 'Data Period: ' + digPeriodLabel, key === 'AY 2026-27');
+    setBadge('dig-comp-period-badge', 'Data Period: ' + digPeriodLabel, key === 'AY 2026-27');
+    setBadge('dig-shift-period-badge', 'Data Period: ' + digPeriodLabel, key === 'AY 2026-27');
+    if (digNotice) {
+      if (key === 'AY 2026-27') {
+        digNotice.style.display = 'block';
+        digNotice.textContent = '0 Digital Courses in AY 2026-27 (No new DIKSHA course launched). Select AY 2022-23 to 2025-26 or All Years to inspect DIKSHA courses.';
+      } else {
+        digNotice.style.display = 'none';
+      }
+    }
+
+    // Filter Digital Course Table rows strictly to active year
+    const tbody = document.getElementById('dig-course-table-body');
+    if (tbody) {
+      const visibleThemes = new Set();
+      let visibleCount = 0;
+      tbody.querySelectorAll('tr[data-course-key]').forEach(tr => {
+        const cKey = tr.getAttribute('data-course-key');
+        const show = allowedCourses.includes(cKey);
+        tr.style.display = show ? '' : 'none';
+        if (show) {
+          visibleCount++;
+          const th = tr.getAttribute('data-theme');
+          if (th) visibleThemes.add(th);
+        }
+      });
+      tbody.querySelectorAll('tr[data-theme-group]').forEach(tr => {
+        const th = tr.getAttribute('data-theme-group');
+        tr.style.display = visibleThemes.has(th) ? '' : 'none';
+      });
+      const emptyRow = document.getElementById('dig-table-empty-row');
+      if (emptyRow) emptyRow.style.display = (visibleCount === 0) ? '' : 'none';
+      setTxt('dig-table-drawer-title', `Digital Course Table (${visibleCount} ${visibleCount === 1 ? 'Course' : 'Courses'} in ${key === 'ALL' ? 'All Years' : key})`);
+    }
+
+    // 4. Tab 4 (tab-inperson) Year-Faithful Sync
+    const inpNotice = document.getElementById('inperson-year-notice');
+    if (key === 'AY 2022-23' || key === 'COVID') {
+      if (inpNotice) {
+        inpNotice.style.display = 'block';
+        inpNotice.textContent = '0 In-Person Workshops in AY 2022-23 (Suspended during Covid).';
+      }
+      setShow('inperson-step2-header', false);
+      setShow('ipt-audit-explorer-panel', false);
+      setBadge('inperson-reach-period-badge', 'Data Period: AY 2022-23 (0 Workshops)', true);
+      setBadge('inperson-practice-period-badge', 'Data Period: AY 2022-23 (0 Surveys)', true);
+      setTxt('inperson-practice-title', 'In-Person Survey Ratings (Suspended during Covid)');
+    } else if (key === 'AY 2023-24') {
+      if (inpNotice) {
+        inpNotice.style.display = 'block';
+        inpNotice.textContent = 'Showing General Pedagogy (BTT, 6,541 verified) and BTT launch rate (77.4% launched, 22.6% unlaunched). 2024-25 STT subject gains are hidden.';
+      }
+      setShow('inperson-step2-header', true);
+      setShow('ipt-audit-explorer-panel', true);
+      setShow('ipt-gain-card', false);
+      setShow('ipt-sat-card', true);
+      setBadge('ipt-audit-period-badge', 'Data Period: AY 2023-24 (BTT Launch)', false);
+      setBadge('ipt-sat-period-badge', 'Data Period: AY 2023-24 (217 BTT Batches)', false);
+      setBadge('inperson-reach-period-badge', 'Data Period: AY 2023-24', false);
+      setBadge('inperson-practice-period-badge', 'Data Period: AY 2023-24 (BTT)', false);
+      setTxt('inperson-practice-title', 'BTT 23-24 Attendance & Batch Launch (%)');
+    } else if (key === 'AY 2024-25') {
+      if (inpNotice) inpNotice.style.display = 'none';
+      setShow('inperson-step2-header', true);
+      setShow('ipt-audit-explorer-panel', true);
+      setShow('ipt-gain-card', true);
+      setShow('ipt-sat-card', true);
+      setBadge('ipt-audit-period-badge', 'Data Period: AY 2024-25 (STT & CRO SRG)', false);
+      setBadge('ipt-gain-period-badge', 'Data Period: AY 2024-25 (STT)', false);
+      setBadge('ipt-sat-period-badge', 'Data Period: AY 2024-25 (50,864 STT Forms)', false);
+      setBadge('inperson-reach-period-badge', 'Data Period: AY 2024-25', false);
+      setBadge('inperson-practice-period-badge', 'Data Period: AY 2024-25', false);
+      setTxt('inperson-practice-title', 'STT 24-25 Positive Ratings (% Rated C or D, 1 to 4 Scale)');
+    } else if (key === 'AY 2025-26' || key === 'AY 2026-27') {
+      const doNum = key === 'AY 2025-26' ? '6,840' : '7,797';
+      if (inpNotice) {
+        inpNotice.style.display = 'block';
+        inpNotice.textContent = `Showing DO Cadre only (${doNum} trainers) in ${key}. BTT and STT in-person workshops were not held in ${key}.`;
+      }
+      setShow('inperson-step2-header', false);
+      setShow('ipt-audit-explorer-panel', false);
+      setBadge('inperson-reach-period-badge', `Data Period: ${key} (DO Cadre Only)`, false);
+      setBadge('inperson-practice-period-badge', `Data Period: ${key} (DO Cadre Only)`, false);
+      setTxt('inperson-practice-title', `DO Cadre Attendance & Design Mastery (${key})`);
+    } else {
+      if (inpNotice) inpNotice.style.display = 'none';
+      setShow('inperson-step2-header', true);
+      setShow('ipt-audit-explorer-panel', true);
+      setShow('ipt-gain-card', true);
+      setShow('ipt-sat-card', true);
+      setBadge('ipt-audit-period-badge', 'Data Period: AY 2023-24 & AY 2024-25', false);
+      setBadge('ipt-gain-period-badge', 'Data Period: AY 2024-25 (STT)', false);
+      setBadge('ipt-sat-period-badge', 'Data Period: AY 2023-24 & AY 2024-25', false);
+      setBadge('inperson-reach-period-badge', 'Data Period: All Years (AY 23-24 to 24-25)', false);
+      setBadge('inperson-practice-period-badge', 'Data Period: AY 2023-24 & AY 2024-25', false);
+      setTxt('inperson-practice-title', 'STT 24-25 Positive Ratings (% Rated C or D, 1 to 4 Scale)');
+    }
   }
 
   // --- 100% ACCURATE CLIENT-SIDE EXCEL (.XLSX) GENERATORS (ZERO PII) ---
