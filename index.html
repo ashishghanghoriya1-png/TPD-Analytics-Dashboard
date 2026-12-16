@@ -3781,74 +3781,74 @@
         <div>
           <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap;">
             <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #E0F2FE; color: #0369A1; padding: 2px 8px; border-radius: 9999px; border: 1px solid #BAE6FD;">FACTUAL STATEWIDE REACH</span>
-            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Verified Employee IDs (AA1234 format, AY 2022-23 to AY 2026-27)</span>
+            <span id="venn-scope-note" style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Verified Employee IDs (AA1234 format, All Years: AY 2022-23 to AY 2026-27)</span>
           </div>
           <div class="panel-title">Teacher Overlap: Digital, CLSS, and In-Person</div>
-          <div class="panel-desc">211,546 verified teachers across 3 channels with zero double counting. Click any region.</div>
+          <div id="venn-panel-desc" class="panel-desc">212,396 verified teachers across 3 channels with zero double counting. Click any region.</div>
         </div>
         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-          <span style="font-family: var(--font-mono); font-size: 0.75rem; background: #F1F5F9; color: #0F172A; padding: 4px 10px; border-radius: 8px; font-weight: 700; border: 1px solid #CBD5E1;">Single-Channel: 151,192 (71.47%)</span>
-          <span style="font-family: var(--font-mono); font-size: 0.75rem; background: #DCFCE7; color: #166534; padding: 4px 10px; border-radius: 8px; font-weight: 700; border: 1px solid #86EFAC;">Multi-Channel (2 or 3): 60,354 (28.53%)</span>
+          <span id="venn-single-pill" style="font-family: var(--font-mono); font-size: 0.75rem; background: #F1F5F9; color: #0F172A; padding: 4px 10px; border-radius: 8px; font-weight: 700; border: 1px solid #CBD5E1;">Single-Channel: 150,819 (71.01%)</span>
+          <span id="venn-multi-pill" style="font-family: var(--font-mono); font-size: 0.75rem; background: #DCFCE7; color: #166534; padding: 4px 10px; border-radius: 8px; font-weight: 700; border: 1px solid #86EFAC;">Multi-Channel (2 or 3): 61,577 (28.99%)</span>
         </div>
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-top: 0.75rem;">
         <!-- Clean 3-Circle SVG Venn Diagram -->
         <div style="background: #F8FAFC; border: 1px solid var(--surface-border); border-radius: 12px; padding: 0.75rem; text-align: center;">
-          <svg id="reach-venn-svg" viewBox="0 0 560 400" width="100%" style="max-width: 540px; height: auto; display: block; margin: 0 auto;" role="img" aria-label="Three-way Venn diagram of 211,546 verified teachers across Digital, CLSS, and In-Person training">
+          <svg id="reach-venn-svg" viewBox="0 0 560 400" width="100%" style="max-width: 540px; height: auto; display: block; margin: 0 auto;" role="img" aria-label="Three-way Venn diagram of verified teachers across Digital, CLSS, and In-Person training">
             <!-- Digital Circle (Top) -->
-            <circle cx="280" cy="145" r="115" fill="rgba(2, 132, 199, 0.14)" stroke="#0284C7" stroke-width="2.5" style="cursor:pointer;" onclick="selectVennRegion('digital_only')"/>
+            <circle id="venn-circle-dig" cx="280" cy="145" r="115" fill="rgba(2, 132, 199, 0.14)" stroke="#0284C7" stroke-width="2.5" style="cursor:pointer;" onclick="selectVennRegion('digital_only')"/>
             <!-- CLSS Circle (Bottom Left) -->
-            <circle cx="205" cy="255" r="115" fill="rgba(5, 150, 105, 0.14)" stroke="#059669" stroke-width="2.5" style="cursor:pointer;" onclick="selectVennRegion('clss_only')"/>
+            <circle id="venn-circle-clss" cx="205" cy="255" r="115" fill="rgba(5, 150, 105, 0.14)" stroke="#059669" stroke-width="2.5" style="cursor:pointer;" onclick="selectVennRegion('clss_only')"/>
             <!-- In-Person Circle (Bottom Right) -->
-            <circle cx="355" cy="255" r="115" fill="rgba(217, 119, 6, 0.14)" stroke="#D97706" stroke-width="2.5" style="cursor:pointer;" onclick="selectVennRegion('in_person_only')"/>
+            <circle id="venn-circle-ip" cx="355" cy="255" r="115" fill="rgba(217, 119, 6, 0.14)" stroke="#D97706" stroke-width="2.5" style="cursor:pointer;" onclick="selectVennRegion('in_person_only')"/>
 
             <!-- Channel Titles -->
-            <text x="280" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#0369A1">Digital (DIKSHA): 179,000</text>
-            <text x="105" y="388" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">CLSS (12 Rounds): 68,841</text>
-            <text x="445" y="388" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309">In-Person &amp; DO: 49,608</text>
+            <text id="venn-title-dig" x="280" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#0369A1">Digital (DIKSHA): 179,000</text>
+            <text id="venn-title-clss" x="105" y="388" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">CLSS (All Rounds): 71,241</text>
+            <text id="venn-title-ip" x="445" y="388" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309">In-Person &amp; DO: 50,251</text>
 
             <!-- Digital Only -->
             <g style="cursor:pointer;" onclick="selectVennRegion('digital_only')">
-              <text x="280" y="102" text-anchor="middle" font-size="18" font-weight="800" fill="#0F172A" font-family="monospace">132,846</text>
-              <text x="280" y="119" text-anchor="middle" font-size="11" font-weight="700" fill="#0369A1">Digital Only (62.80%)</text>
+              <text id="venn-val-digital_only" x="280" y="102" text-anchor="middle" font-size="18" font-weight="800" fill="#0F172A" font-family="monospace">132,235</text>
+              <text id="venn-pct-digital_only" x="280" y="119" text-anchor="middle" font-size="11" font-weight="700" fill="#0369A1">Digital Only (62.26%)</text>
             </g>
 
             <!-- CLSS Only -->
             <g style="cursor:pointer;" onclick="selectVennRegion('clss_only')">
-              <text x="155" y="280" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A" font-family="monospace">12,809</text>
-              <text x="155" y="296" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">CLSS Only (6.05%)</text>
+              <text id="venn-val-clss_only" x="155" y="280" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A" font-family="monospace">13,396</text>
+              <text id="venn-pct-clss_only" x="155" y="296" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">CLSS Only (6.31%)</text>
             </g>
 
             <!-- In-Person Only -->
             <g style="cursor:pointer;" onclick="selectVennRegion('in_person_only')">
-              <text x="405" y="280" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A" font-family="monospace">5,537</text>
-              <text x="405" y="296" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">In-Person Only (2.62%)</text>
+              <text id="venn-val-in_person_only" x="405" y="280" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A" font-family="monospace">5,188</text>
+              <text id="venn-pct-in_person_only" x="405" y="296" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">In-Person Only (2.44%)</text>
             </g>
 
             <!-- Digital + CLSS Only -->
             <g style="cursor:pointer;" onclick="selectVennRegion('digital_clss')">
-              <text x="200" y="192" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A" font-family="monospace">16,283</text>
-              <text x="200" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Digital + CLSS (7.70%)</text>
+              <text id="venn-val-digital_clss" x="200" y="192" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A" font-family="monospace">16,514</text>
+              <text id="venn-pct-digital_clss" x="200" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Digital + CLSS (7.78%)</text>
             </g>
 
             <!-- Digital + In-Person Only -->
             <g style="cursor:pointer;" onclick="selectVennRegion('digital_inperson')">
-              <text x="360" y="192" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A" font-family="monospace">4,322</text>
-              <text x="360" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Digital + IP (2.04%)</text>
+              <text id="venn-val-digital_inperson" x="360" y="192" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A" font-family="monospace">3,732</text>
+              <text id="venn-pct-digital_inperson" x="360" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Digital + IP (1.76%)</text>
             </g>
 
             <!-- CLSS + In-Person Only -->
             <g style="cursor:pointer;" onclick="selectVennRegion('clss_inperson')">
-              <text x="280" y="295" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A" font-family="monospace">14,200</text>
-              <text x="280" y="309" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">CLSS + IP (6.71%)</text>
+              <text id="venn-val-clss_inperson" x="280" y="295" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A" font-family="monospace">14,812</text>
+              <text id="venn-pct-clss_inperson" x="280" y="309" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">CLSS + IP (6.97%)</text>
             </g>
 
             <!-- All 3 Channels (Center) -->
             <g style="cursor:pointer;" onclick="selectVennRegion('all_three')">
               <rect x="236" y="209" width="88" height="44" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
-              <text x="280" y="229" text-anchor="middle" font-size="15" font-weight="800" fill="#0F172A" font-family="monospace">25,549</text>
-              <text x="280" y="244" text-anchor="middle" font-size="9.5" font-weight="800" fill="#059669">All 3 (12.08%)</text>
+              <text id="venn-val-all_three" x="280" y="229" text-anchor="middle" font-size="15" font-weight="800" fill="#0F172A" font-family="monospace">26,519</text>
+              <text id="venn-pct-all_three" x="280" y="244" text-anchor="middle" font-size="9.5" font-weight="800" fill="#059669">All 3 (12.49%)</text>
             </g>
           </svg>
         </div>
@@ -3857,14 +3857,14 @@
         <div>
           <div id="venn-detail-box" style="background: #F0F9FF; border: 1px solid #BAE6FD; border-left: 4px solid #0284C7; border-radius: 10px; padding: 0.9rem 1rem; margin-bottom: 0.85rem;">
             <div style="font-size: 0.72rem; font-family: var(--font-mono); font-weight: 800; color: #0369A1; text-transform: uppercase;">Selected Group</div>
-            <div id="venn-detail-title" style="font-size: 1rem; font-weight: 800; color: #0F172A; margin: 2px 0;">All 3 Channels Combined: 25,549 teachers (12.08%)</div>
+            <div id="venn-detail-title" style="font-size: 1rem; font-weight: 800; color: #0F172A; margin: 2px 0;">All 3 Channels Combined: 26,519 teachers (12.49%)</div>
             <div id="venn-detail-desc" style="font-size: 0.8rem; color: #334155; line-height: 1.45;">These teachers completed Digital DIKSHA courses, attended CLSS cluster meetings, and joined In-Person workshops or District Orientation.</div>
           </div>
 
           <details class="concise-drawer">
             <summary>
               <div>
-                <div class="drawer-title">7-Group Overlap Table (211,546 Teachers)</div>
+                <div id="venn-table-drawer-title" class="drawer-title">7-Group Overlap Table (212,396 Teachers)</div>
                 <div class="drawer-meta">Click to expand exact counts and shares</div>
               </div>
               <span class="drawer-toggle"></span>
@@ -3878,46 +3878,11 @@
                     <th style="padding: 7px 10px; font-weight: 800; color: var(--text-main); text-align: right;">Share</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody id="venn-overlap-tbody">
                   <tr onclick="selectVennRegion('digital_only')" style="cursor:pointer; border-bottom: 1px solid var(--surface-border);">
                     <td style="padding: 6px 10px; font-weight: 600;">Digital (DIKSHA) only</td>
-                    <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700;">132,846</td>
-                    <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono);">62.80%</td>
-                  </tr>
-                  <tr onclick="selectVennRegion('all_three')" style="cursor:pointer; border-bottom: 1px solid var(--surface-border); background: #F0FDF4;">
-                    <td style="padding: 6px 10px; font-weight: 700; color: #166534;">All 3 channels (Digital + CLSS + In-Person)</td>
-                    <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono); font-weight: 800; color: #166534;">25,549</td>
-                    <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700; color: #166534;">12.08%</td>
-                  </tr>
-                  <tr onclick="selectVennRegion('digital_clss')" style="cursor:pointer; border-bottom: 1px solid var(--surface-border);">
-                    <td style="padding: 6px 10px; font-weight: 600;">Digital and CLSS only</td>
-                    <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700;">16,283</td>
-                    <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono);">7.70%</td>
-                  </tr>
-                  <tr onclick="selectVennRegion('clss_inperson')" style="cursor:pointer; border-bottom: 1px solid var(--surface-border);">
-                    <td style="padding: 6px 10px; font-weight: 600;">CLSS and In-Person only</td>
-                    <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700;">14,200</td>
-                    <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono);">6.71%</td>
-                  </tr>
-                  <tr onclick="selectVennRegion('clss_only')" style="cursor:pointer; border-bottom: 1px solid var(--surface-border);">
-                    <td style="padding: 6px 10px; font-weight: 600;">CLSS only</td>
-                    <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700;">12,809</td>
-                    <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono);">6.05%</td>
-                  </tr>
-                  <tr onclick="selectVennRegion('in_person_only')" style="cursor:pointer; border-bottom: 1px solid var(--surface-border);">
-                    <td style="padding: 6px 10px; font-weight: 600;">In-Person (Workshops + DO) only</td>
-                    <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700;">5,537</td>
-                    <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono);">2.62%</td>
-                  </tr>
-                  <tr onclick="selectVennRegion('digital_inperson')" style="cursor:pointer; border-bottom: 2px solid var(--surface-border);">
-                    <td style="padding: 6px 10px; font-weight: 600;">Digital and In-Person only</td>
-                    <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700;">4,322</td>
-                    <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono);">2.04%</td>
-                  </tr>
-                  <tr style="background: #F8FAFC;">
-                    <td style="padding: 7px 10px; font-weight: 800;">Total Unique Verified Teachers</td>
-                    <td style="padding: 7px 10px; text-align: right; font-family: var(--font-mono); font-weight: 800;">211,546</td>
-                    <td style="padding: 7px 10px; text-align: right; font-family: var(--font-mono); font-weight: 800;">100.00%</td>
+                    <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700;">132,235</td>
+                    <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono);">62.26%</td>
                   </tr>
                 </tbody>
               </table>
@@ -9105,6 +9070,7 @@
       updateInterventionTabKpis(selectedYear, selectedEra, selectedVerification);
     }
     if (typeof renderStrategyKpiSparklines === "function") { renderStrategyKpiSparklines(); }
+    if (typeof renderVennByTime === "function") { renderVennByTime(activeTimeKey); }
 
     // 10. Update bottom drilldown & narrative
     if (typeof renderDrilldown === 'function') {
@@ -11216,39 +11182,125 @@ function scrollToSection(sectionId) {
 
   
 
-  const VENN_REGIONS = {
-    digital_only: {
-      title: 'Digital (DIKSHA) Only: 132,846 teachers (62.80%)',
-      desc: 'Completed online courses on DIKSHA but have no record in CLSS cluster meetings or In-Person workshops. Priority group to invite into monthly school clusters.'
-    },
-    clss_only: {
-      title: 'CLSS Cluster Meetings Only: 12,809 teachers (6.05%)',
-      desc: 'Attended monthly Shaikshik Samwaad cluster sessions without online DIKSHA or In-Person workshop records.'
-    },
-    in_person_only: {
-      title: 'In-Person Workshops & DO Only: 5,537 teachers (2.62%)',
-      desc: 'Attended BTT, STT, CRO SRG, or District Orientation without DIKSHA or CLSS cluster attendance.'
-    },
-    digital_clss: {
-      title: 'Digital + CLSS Only: 16,283 teachers (7.70%)',
-      desc: 'Combined online DIKSHA courses with monthly Shaikshik Samwaad cluster meetings.'
-    },
-    digital_inperson: {
-      title: 'Digital + In-Person Only: 4,322 teachers (2.04%)',
-      desc: 'Completed online DIKSHA modules and attended In-Person workshops or DO, without CLSS cluster records.'
-    },
-    clss_inperson: {
-      title: 'CLSS + In-Person Only: 14,200 teachers (6.71%)',
-      desc: 'Active in both face-to-face workshops/DO and monthly CLSS cluster meetings, without DIKSHA records.'
-    },
-    all_three: {
-      title: 'All 3 Channels Combined: 25,549 teachers (12.08%)',
-      desc: 'These teachers completed Digital DIKSHA courses, attended CLSS cluster meetings, and joined In-Person workshops or District Orientation.'
-    }
+  const VENN_BY_YEAR = {
+    'ALL': { label: 'All Years (AY 2022-23 to AY 2026-27)', total: 212396, digital_total: 179000, clss_total: 71241, inperson_total: 50251, digital_only: 132235, clss_only: 13396, in_person_only: 5188, digital_clss: 16514, digital_inperson: 3732, clss_inperson: 14812, all_three: 26519, single_channel: 150819, multi_channel: 61577 },
+    'AY 2022-23': { label: 'AY 2022-23 (Covid Digital Era)', total: 123287, digital_total: 123287, clss_total: 0, inperson_total: 0, digital_only: 123287, clss_only: 0, in_person_only: 0, digital_clss: 0, digital_inperson: 0, clss_inperson: 0, all_three: 0, single_channel: 123287, multi_channel: 0 },
+    'AY 2023-24': { label: 'AY 2023-24 (Digital + BTT GenPed)', total: 127058, digital_total: 121960, clss_total: 0, inperson_total: 6541, digital_only: 120517, clss_only: 0, in_person_only: 5098, digital_clss: 0, digital_inperson: 1443, clss_inperson: 0, all_three: 0, single_channel: 125615, multi_channel: 1443 },
+    'AY 2024-25': { label: 'AY 2024-25 (All 3 Channels Active)', total: 116821, digital_total: 63513, clss_total: 52778, inperson_total: 41988, digital_only: 49948, clss_only: 19600, in_person_only: 12108, digital_clss: 5285, digital_inperson: 1987, clss_inperson: 21600, all_three: 6293, single_channel: 81656, multi_channel: 35165 },
+    'AY 2025-26': { label: 'AY 2025-26 (PLC + CLSS 1-5 + DO)', total: 125289, digital_total: 101214, clss_total: 44695, inperson_total: 10814, digital_only: 75648, clss_only: 19850, in_person_only: 1762, digital_clss: 18977, digital_inperson: 3184, clss_inperson: 2463, all_three: 3405, single_channel: 97260, multi_channel: 28029 },
+    'AY 2026-27': { label: 'AY 2026-27 (CLSS 6-8 + DO 6-8)', total: 51187, digital_total: 0, clss_total: 48762, inperson_total: 11856, digital_only: 0, clss_only: 39331, in_person_only: 2425, digital_clss: 0, digital_inperson: 0, clss_inperson: 9431, all_three: 0, single_channel: 41756, multi_channel: 9431 },
+    'POST_COVID': { label: 'Post-Covid (AY 2023-24 to AY 2026-27)', total: 202464, digital_total: 165656, clss_total: 71241, inperson_total: 50251, digital_only: 122303, clss_only: 14766, in_person_only: 5665, digital_clss: 15144, digital_inperson: 3255, clss_inperson: 16377, all_three: 24954, single_channel: 142734, multi_channel: 59730 }
   };
 
+  let currentVennTimeKey = 'ALL';
+  let currentVennRegionKey = 'all_three';
+
+  function getVennRegionText(data, key) {
+    const t = data.total || 1;
+    const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+    const pct = (n) => ((Number(n || 0) / t) * 100).toFixed(2) + '%';
+    const meta = {
+      digital_only: { name: 'Digital (DIKSHA) Only', desc: 'Completed online DIKSHA courses without CLSS cluster or In-Person workshop records in ' + data.label + '.' },
+      clss_only: { name: 'CLSS Cluster Meetings Only', desc: 'Attended monthly Shaikshik Samwaad cluster sessions without online DIKSHA or In-Person workshop records in ' + data.label + '.' },
+      in_person_only: { name: 'In-Person Workshops & DO Only', desc: 'Attended BTT, STT, CRO SRG, or District Orientation without DIKSHA or CLSS cluster attendance in ' + data.label + '.' },
+      digital_clss: { name: 'Digital + CLSS Only', desc: 'Combined online DIKSHA courses with monthly Shaikshik Samwaad cluster meetings in ' + data.label + '.' },
+      digital_inperson: { name: 'Digital + In-Person Only', desc: 'Completed online DIKSHA modules and attended In-Person workshops or DO, without CLSS cluster records in ' + data.label + '.' },
+      clss_inperson: { name: 'CLSS + In-Person Only', desc: 'Active in both face-to-face workshops/DO and monthly CLSS cluster meetings, without DIKSHA records in ' + data.label + '.' },
+      all_three: { name: 'All 3 Channels Combined', desc: 'Completed Digital DIKSHA courses, attended CLSS cluster meetings, and joined In-Person workshops or District Orientation in ' + data.label + '.' }
+    };
+    const m = meta[key] || meta.all_three;
+    const count = data[key] || 0;
+    return {
+      title: `${m.name}: ${fmt(count)} teachers (${pct(count)})`,
+      desc: m.desc
+    };
+  }
+
+  function renderVennByTime(timeKey) {
+    currentVennTimeKey = VENN_BY_YEAR[timeKey] ? timeKey : 'ALL';
+    const d = VENN_BY_YEAR[currentVennTimeKey];
+    const t = d.total || 1;
+    const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+    const pct = (n) => ((Number(n || 0) / t) * 100).toFixed(2) + '%';
+
+    const scopeEl = document.getElementById('venn-scope-note');
+    if (scopeEl) scopeEl.textContent = 'Verified Employee IDs (AA1234 format, ' + d.label + ')';
+    const descEl = document.getElementById('venn-panel-desc');
+    if (descEl) descEl.textContent = fmt(d.total) + ' verified teachers across 3 channels with zero double counting. Click any region.';
+    const singleEl = document.getElementById('venn-single-pill');
+    if (singleEl) singleEl.textContent = 'Single-Channel: ' + fmt(d.single_channel) + ' (' + pct(d.single_channel) + ')';
+    const multiEl = document.getElementById('venn-multi-pill');
+    if (multiEl) multiEl.textContent = 'Multi-Channel (2 or 3): ' + fmt(d.multi_channel) + ' (' + pct(d.multi_channel) + ')';
+
+    const tDig = document.getElementById('venn-title-dig');
+    const tClss = document.getElementById('venn-title-clss');
+    const tIp = document.getElementById('venn-title-ip');
+    if (tDig) tDig.textContent = 'Digital (DIKSHA): ' + fmt(d.digital_total);
+    if (tClss) tClss.textContent = 'CLSS: ' + fmt(d.clss_total);
+    if (tIp) tIp.textContent = 'In-Person & DO: ' + fmt(d.inperson_total);
+
+    const cDig = document.getElementById('venn-circle-dig');
+    const cClss = document.getElementById('venn-circle-clss');
+    const cIp = document.getElementById('venn-circle-ip');
+    if (cDig) cDig.style.opacity = d.digital_total > 0 ? '1' : '0.22';
+    if (cClss) cClss.style.opacity = d.clss_total > 0 ? '1' : '0.22';
+    if (cIp) cIp.style.opacity = d.inperson_total > 0 ? '1' : '0.22';
+
+    const regionLabels = {
+      digital_only: 'Digital Only',
+      clss_only: 'CLSS Only',
+      in_person_only: 'In-Person Only',
+      digital_clss: 'Digital + CLSS',
+      digital_inperson: 'Digital + IP',
+      clss_inperson: 'CLSS + IP',
+      all_three: 'All 3'
+    };
+    Object.keys(regionLabels).forEach(function(k) {
+      const vEl = document.getElementById('venn-val-' + k);
+      const pEl = document.getElementById('venn-pct-' + k);
+      if (vEl) vEl.textContent = fmt(d[k]);
+      if (pEl) pEl.textContent = regionLabels[k] + ' (' + pct(d[k]) + ')';
+    });
+
+    const tblTitle = document.getElementById('venn-table-drawer-title');
+    if (tblTitle) tblTitle.textContent = '7-Group Overlap Table (' + fmt(d.total) + ' Teachers)';
+
+    const tbody = document.getElementById('venn-overlap-tbody');
+    if (tbody) {
+      const rowsOrder = [
+        ['digital_only', 'Digital (DIKSHA) only'],
+        ['all_three', 'All 3 channels (Digital + CLSS + In-Person)'],
+        ['digital_clss', 'Digital and CLSS only'],
+        ['clss_inperson', 'CLSS and In-Person only'],
+        ['clss_only', 'CLSS only'],
+        ['in_person_only', 'In-Person (Workshops + DO) only'],
+        ['digital_inperson', 'Digital and In-Person only']
+      ];
+      let htmlRows = rowsOrder.map(function(item) {
+        const key = item[0], name = item[1], cnt = d[key] || 0;
+        const hl = key === 'all_three' ? 'background: #F0FDF4;' : '';
+        const col = key === 'all_three' ? 'color: #166534; font-weight: 700;' : 'font-weight: 600;';
+        return '<tr onclick="selectVennRegion(\'' + key + '\')" style="cursor:pointer; border-bottom: 1px solid var(--surface-border); ' + hl + '">' +
+          '<td style="padding: 6px 10px; ' + col + '">' + name + '</td>' +
+          '<td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700;">' + fmt(cnt) + '</td>' +
+          '<td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono);">' + pct(cnt) + '</td></tr>';
+      }).join('');
+      htmlRows += '<tr style="background: #F8FAFC;"><td style="padding: 7px 10px; font-weight: 800;">Total Unique Verified Teachers</td>' +
+        '<td style="padding: 7px 10px; text-align: right; font-family: var(--font-mono); font-weight: 800;">' + fmt(d.total) + '</td>' +
+        '<td style="padding: 7px 10px; text-align: right; font-family: var(--font-mono); font-weight: 800;">100.00%</td></tr>';
+      tbody.innerHTML = htmlRows;
+    }
+
+    if ((d[currentVennRegionKey] || 0) === 0) {
+      currentVennRegionKey = d.all_three > 0 ? 'all_three' : (d.digital_only > 0 ? 'digital_only' : 'clss_only');
+    }
+    selectVennRegion(currentVennRegionKey);
+  }
+
   function selectVennRegion(key) {
-    const info = VENN_REGIONS[key] || VENN_REGIONS.all_three;
+    currentVennRegionKey = key;
+    const d = VENN_BY_YEAR[currentVennTimeKey] || VENN_BY_YEAR.ALL;
+    const info = getVennRegionText(d, key);
     const tEl = document.getElementById('venn-detail-title');
     const dEl = document.getElementById('venn-detail-desc');
     if (tEl) tEl.textContent = info.title;
