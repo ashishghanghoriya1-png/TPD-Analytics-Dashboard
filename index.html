@@ -2171,6 +2171,89 @@
     padding: 0 !important;
   }
 
+
+  /* Executive Visual-First Layout & Compact Header Overrides */
+  header {
+    margin-bottom: 0.55rem !important;
+  }
+  header .badge-bar {
+    margin-bottom: 0.2rem !important;
+  }
+  header h1 {
+    font-size: 1.55rem !important;
+    margin-bottom: 0.1rem !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.025em !important;
+  }
+  header p.subtitle {
+    font-size: 0.83rem !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+  }
+  .top-dl-btn {
+    font-size: 0.72rem !important;
+    padding: 5px 12px !important;
+    border-radius: 9999px !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+  }
+  .master-control-bar {
+    padding: 0.42rem 0.85rem !important;
+    margin-bottom: 0.85rem !important;
+  }
+  .master-control-bar .slicer-pill,
+  #btnVerifiedToggle {
+    width: auto !important;
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+    flex: 0 0 auto !important;
+  }
+  .hero-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+    align-items: stretch;
+  }
+  .hero-two-col > .panel {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    display: flex;
+    flex-direction: column;
+  }
+  .three-col-charts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  @media (max-width: 1080px) {
+    .hero-two-col,
+    .three-col-charts {
+      grid-template-columns: 1fr;
+    }
+  }
+  .kpi-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+  @media (max-width: 1024px) {
+    .kpi-grid-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .kpi-grid-4 {
+      grid-template-columns: 1fr;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -2226,14 +2309,14 @@
 <span style="color: var(--text-dim); font-size: 0.75rem;">·</span>
 <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Teacher Professional Development (AY 2022-23 to AY 2026-27)</span>
 </div>
-<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
-<div>
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+<div style="min-width: 280px; flex: 1;">
 <h1>Teacher Training in Madhya Pradesh</h1>
 <p class="subtitle">
           Tracking 228,143 verified government teachers across online courses, monthly cluster meetings, and classroom teaching.
         </p>
 </div>
-<div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+<div style="display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center;">
 <button type="button" class="top-dl-btn" id="dlMasterRegistryXlsxBtn" onclick="downloadMasterRegistryXlsx()">
           Download Master Summary (Excel)
         </button>
@@ -2264,7 +2347,7 @@
       </div>
 
       <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
-        <button type="button" class="slicer-pill active" id="btnVerifiedToggle" onclick="toggleVerifiedStatus()" title="Toggle Verified Government Teachers vs All Records" style="font-size: 0.74rem; padding: 5px 11px;">Verified Only</button>
+        <button type="button" class="slicer-pill active" id="btnVerifiedToggle" onclick="toggleVerifiedStatus()" title="Toggle Verified Government Teachers vs All Records" style="width: auto; display: inline-flex; font-size: 0.74rem; padding: 5px 12px;">Verified Only</button>
         <button type="button" class="slicer-reset-btn" onclick="openSourceModal()" style="font-size: 0.74rem; padding: 5px 11px; border-radius: 9999px; border-color: var(--blue-border); color: var(--blue-primary); font-weight: 700;">Inspect Sources</button>
         <button type="button" class="slicer-reset-btn" onclick="resetAllSlicers()" style="font-size: 0.74rem; padding: 5px 11px; border-radius: 9999px;" title="Reset filters to defaults">Reset</button>
       </div>
@@ -2372,8 +2455,280 @@
           <div class="kpi-mini-sub" id="clss-kpi-climate-sub">Observed in N=60 EDS study vs 75.0% target (4.80/5.00 comfort trap)</div>
         </div>
       </div>
-      
-    <!-- EDS Contextual Timeline Milestone Strip -->
+
+      <!-- Hero Row: Cascade Map + 12-Round CLSS Progression -->
+      <div class="hero-two-col" style="margin-top: 1rem;">
+        <!-- MONTHLY DO-TO-CLUSTER CASCADE EXCEPTION MAP -->
+    <div class="panel" id="cascade-exception-map-panel" style="margin-top: 1.25rem; border-top: 4px solid #DC2626;">
+      <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: flex-start;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
+            <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #FEE2E2; color: #B91C1C; padding: 2px 7px; border-radius: 4px; border: 1px solid #FECACA;">MONTHLY CASCADE EXCEPTION MAP</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Independent District vs Cluster Rosters (Aug, Sep &amp; Nov 2026)</span>
+          </div>
+          <div class="panel-title">Where DO Trainers Did Not Lead vs. Uncertified Cluster Sessions</div>
+          <div class="panel-desc">Switch month and indicator to highlight districts with idle DO-trained educators or clusters led without same-month District Orientation. Click any district to inspect block-level gaps.</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+          <select id="cascadeMapMonthSelect" onchange="renderCascadeExceptionMap()" style="padding: 5px 10px; border-radius: 6px; border: 1px solid var(--surface-border); font-size: 0.78rem; font-weight: 700; color: var(--text-main); background: #FFFFFF; cursor: pointer;">
+            <option value="Nov 2026">Month: November 2026 (55 Districts)</option>
+            <option value="Sep 2026">Month: September 2026 (52 Districts)</option>
+            <option value="Aug 2026">Month: August 2026 (50 Districts)</option>
+          </select>
+          <select id="cascadeMapModeSelect" onchange="renderCascadeExceptionMap()" style="padding: 5px 10px; border-radius: 6px; border: 1px solid var(--surface-border); font-size: 0.78rem; font-weight: 700; color: var(--text-main); background: #FFFFFF; cursor: pointer;">
+            <option value="combined">View: Combined Cascade Status</option>
+            <option value="idle_do">View: DO-Trained Did Not Lead Cluster</option>
+            <option value="uncert_clss">View: Cluster Led Without DO Orientation</option>
+          </select>
+          <button type="button" class="dl-btn" onclick="downloadCascadeExceptionXlsx()" style="font-size: 0.76rem; padding: 5px 11px;">
+            Download Month Exceptions (.xlsx)
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Cards for Selected Month -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; margin: 0.85rem 0 1rem;">
+        <div style="background: #FFF7ED; padding: 0.8rem 0.95rem; border-radius: 8px; border-left: 4px solid #EA580C;">
+          <div style="font-size: 0.7rem; font-weight: 700; color: #9A3412; text-transform: uppercase;">DO-Trained Did Not Lead Cluster</div>
+          <div id="cascSumIdleVal" style="font-size: 1.35rem; font-weight: 800; color: #C2410C; font-family: var(--font-mono); margin: 2px 0;">1,378 (30.2%)</div>
+          <div id="cascSumIdleSub" style="font-size: 0.72rem; color: #7C2D12;">Out of 4,564 DO-trained educators in Nov 2026.</div>
+        </div>
+        <div style="background: #F5F3FF; padding: 0.8rem 0.95rem; border-radius: 8px; border-left: 4px solid #7C3AED;">
+          <div style="font-size: 0.7rem; font-weight: 700; color: #5B21B6; text-transform: uppercase;">Clusters Led Without DO Orientation</div>
+          <div id="cascSumUncertVal" style="font-size: 1.35rem; font-weight: 800; color: #6D28D9; font-family: var(--font-mono); margin: 2px 0;">1,429 (31.0%)</div>
+          <div id="cascSumUncertSub" style="font-size: 0.72rem; color: #4C1D95;">Out of 4,615 cluster facilitators in Nov 2026.</div>
+        </div>
+        <div style="background: #ECFDF5; padding: 0.8rem 0.95rem; border-radius: 8px; border-left: 4px solid #059669;">
+          <div style="font-size: 0.7rem; font-weight: 700; color: #065F46; text-transform: uppercase;">Verified Same-Month Certified</div>
+          <div id="cascSumOvVal" style="font-size: 1.35rem; font-weight: 800; color: #047857; font-family: var(--font-mono); margin: 2px 0;">3,186</div>
+          <div id="cascSumOvSub" style="font-size: 0.72rem; color: #064E3B;">Attended that month's DO and led a cluster session.</div>
+        </div>
+      </div>
+
+      <!-- Map + Inspector Grid -->
+      <div style="display: grid; grid-template-columns: 1fr; gap: 0.85rem; align-items: start;">
+        <div style="position: relative; background: #F8FAFC; border: 1px solid var(--surface-border); border-radius: 10px; padding: 0.75rem;">
+          <div id="cascadeMapTooltip" style="position: absolute; display: none; background: rgba(15, 23, 42, 0.95); color: #FFFFFF; padding: 7px 10px; border-radius: 6px; font-size: 0.74rem; font-family: var(--font-mono); pointer-events: none; z-index: 40; box-shadow: 0 4px 12px rgba(0,0,0,0.2);"></div>
+          <svg id="cascadeExceptionMapSvg" viewBox="0 0 800 580" style="width: 100%; height: auto; max-height: 460px; display: block;"></svg>
+          <div id="cascadeMapLegend" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px dashed var(--surface-border); font-size: 0.72rem; color: var(--text-muted);"></div>
+          <div style="font-size: 0.68rem; color: var(--text-muted); margin-top: 0.35rem;">Note: On the 52-boundary SVG map, Maihar, Mauganj, and Pandhurna appear inside Satna, Rewa, and Chhindwara. Select any of the 55 districts in the inspector dropdown on the right to see standalone district &amp; block counts.</div>
+        </div>
+
+        <!-- District + Block Exception Inspector -->
+        <div style="background: var(--surface); border: 1px solid var(--surface-border); border-radius: 10px; padding: 1rem; box-shadow: var(--shadow-card);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--surface-border); padding-bottom: 0.6rem; margin-bottom: 0.75rem;">
+            <div style="flex: 1;">
+              <div style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; color: var(--blue-primary); text-transform: uppercase;">DISTRICT &amp; BLOCK INSPECTOR</div>
+              <select id="cascadeInspectorSelect" onchange="selectCascadeDistrict(this.value)" style="margin-top: 4px; width: 100%; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--surface-border); font-size: 0.85rem; font-weight: 800; color: var(--text-main); background: #FFFFFF; cursor: pointer;"></select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.85rem;">
+            <div style="background: var(--surface-subtle); padding: 0.55rem; border-radius: 6px;">
+              <div style="font-size: 0.66rem; color: var(--text-muted); font-weight: 700;">DO Trained</div>
+              <div id="cascInspDo" style="font-family: var(--font-mono); font-size: 1.05rem; font-weight: 800; color: var(--text-main);">--</div>
+            </div>
+            <div style="background: #FFF7ED; padding: 0.55rem; border-radius: 6px;">
+              <div style="font-size: 0.66rem; color: #9A3412; font-weight: 700;">DO Did Not Lead</div>
+              <div id="cascInspIdle" style="font-family: var(--font-mono); font-size: 1.05rem; font-weight: 800; color: #C2410C;">--</div>
+            </div>
+            <div style="background: var(--surface-subtle); padding: 0.55rem; border-radius: 6px;">
+              <div style="font-size: 0.66rem; color: var(--text-muted); font-weight: 700;">Cluster Facilitators</div>
+              <div id="cascInspFac" style="font-family: var(--font-mono); font-size: 1.05rem; font-weight: 800; color: var(--text-main);">--</div>
+            </div>
+            <div style="background: #F5F3FF; padding: 0.55rem; border-radius: 6px;">
+              <div style="font-size: 0.66rem; color: #5B21B6; font-weight: 700;">Led Without DO</div>
+              <div id="cascInspUnc" style="font-family: var(--font-mono); font-size: 1.05rem; font-weight: 800; color: #6D28D9;">--</div>
+            </div>
+          </div>
+
+          <div style="font-size: 0.72rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.4rem;">Blocks With Uncertified Cluster Sessions</div>
+          <div style="max-height: 220px; overflow-y: auto; border: 1px solid var(--surface-border); border-radius: 6px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.73rem; text-align: left;">
+              <thead>
+                <tr style="background: var(--surface-subtle); border-bottom: 1px solid var(--surface-border); font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted);">
+                  <th style="padding: 6px 8px;">Block</th>
+                  <th style="padding: 6px 8px; text-align: right;">Total</th>
+                  <th style="padding: 6px 8px; text-align: right;">No DO</th>
+                </tr>
+              </thead>
+              <tbody id="cascadeBlockTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+        <div class="panel" id="clss-12round-panel" style="border-top: 4px solid #059669;">
+      <div class="panel-header" style="margin-bottom: 0.5rem;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; flex-wrap: wrap;">
+            <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #DCFCE7; color: #166534; padding: 2px 8px; border-radius: 9999px; border: 1px solid #86EFAC;">FACTUAL CLSS RECORDS (12 ROUNDS)</span>
+            <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 600;">Sep 2024 to Nov 2026</span>
+          </div>
+          <div class="panel-title">12-Round CLSS Score Progression</div>
+          <div class="panel-desc">Participant rating progression and attendance across 3 academic years.</div>
+        </div>
+      </div>
+      <!-- 12-Round Score Progression Chart (SVG) -->
+      <div style="background: #F8FAFC; border: 1px solid var(--surface-border); border-radius: 10px; padding: 1rem; margin-top: 0.75rem; margin-bottom: 1.25rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem;">
+          <strong style="font-size: 0.85rem; color: var(--text-main);">12-Round Participant Score Progression (% of Max Rating)</strong>
+          <span style="font-size: 0.72rem; color: var(--text-muted);">Note: AY 24-25 uses 1-5 rating; AY 25-26 uses 0-5 (Q136); AY 26-27 uses 0-5 Trust (Q91) due to shifted raw columns in Q92/Q93.</span>
+        </div>
+        <svg id="clss-12round-svg" viewBox="0 0 820 210" width="100%" style="max-width: 100%; height: auto; display: block;" role="img" aria-label="12-round CLSS score progression from Sep 2024 to Nov 2026">
+          <!-- Grid lines -->
+          <line x1="55" y1="25" x2="800" y2="25" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+          <line x1="55" y1="65" x2="800" y2="65" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+          <line x1="55" y1="105" x2="800" y2="105" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+          <line x1="55" y1="145" x2="800" y2="145" stroke="#CBD5E1"/>
+          <text x="46" y="29" text-anchor="end" font-size="10" fill="#64748B" font-family="monospace">100%</text>
+          <text x="46" y="69" text-anchor="end" font-size="10" fill="#64748B" font-family="monospace">90%</text>
+          <text x="46" y="109" text-anchor="end" font-size="10" fill="#64748B" font-family="monospace">80%</text>
+          <text x="46" y="149" text-anchor="end" font-size="10" fill="#64748B" font-family="monospace">70%</text>
+
+          <!-- AY Dividers -->
+          <line x1="292" y1="15" x2="292" y2="155" stroke="#94A3B8" stroke-dasharray="4,3"/>
+          <line x1="604" y1="15" x2="604" y2="155" stroke="#94A3B8" stroke-dasharray="4,3"/>
+          <text x="170" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#0369A1">AY 2024-25 (1-5 Scale)</text>
+          <text x="448" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">AY 2025-26 (0-5 Q136)</text>
+          <text x="702" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#6D28D9">AY 2026-27 (0-5 Q91)</text>
+
+          <!-- Polylines per AY (y = 145 - (pct - 70)*4) -->
+          <!-- AY 24-25: Sep24(73.59->130.6), Oct24(74.00->129.0), Dec24(74.70->126.2), Jan25(74.92->125.3) -->
+          <polyline fill="none" stroke="#0284C7" stroke-width="2.5" points="85,131 147,129 209,126 271,125"/>
+          <!-- AY 25-26: Aug25(93.29->51.8), Sep25(93.52->50.9), Nov25(92.97->53.1), Dec25(93.79->49.8), Jan26(93.79->49.8) -->
+          <polyline fill="none" stroke="#059669" stroke-width="2.5" points="325,52 387,51 449,53 511,50 573,50"/>
+          <!-- AY 26-27: Aug26(96.33->39.7), Sep26(96.08->40.7), Nov26(92.98->53.1) -->
+          <polyline fill="none" stroke="#7C3AED" stroke-width="2.5" points="635,40 697,41 759,53"/>
+
+          <!-- Data Points & Labels -->
+          <g font-size="9.5" font-family="monospace" font-weight="700" text-anchor="middle">
+            <circle cx="85" cy="131" r="4" fill="#0284C7"/><text x="85" y="122" fill="#0369A1">73.6%</text><text x="85" y="168" fill="#475569">Sep 24</text>
+            <circle cx="147" cy="129" r="4" fill="#0284C7"/><text x="147" y="120" fill="#0369A1">74.0%</text><text x="147" y="168" fill="#475569">Oct 24</text>
+            <circle cx="209" cy="126" r="4" fill="#0284C7"/><text x="209" y="117" fill="#0369A1">74.7%</text><text x="209" y="168" fill="#475569">Dec 24</text>
+            <circle cx="271" cy="125" r="4" fill="#0284C7"/><text x="271" y="116" fill="#0369A1">74.9%</text><text x="271" y="168" fill="#475569">Jan 25</text>
+
+            <circle cx="325" cy="52" r="4" fill="#059669"/><text x="325" y="43" fill="#047857">93.3%</text><text x="325" y="168" fill="#475569">Aug 25</text>
+            <circle cx="387" cy="51" r="4" fill="#059669"/><text x="387" y="42" fill="#047857">93.5%</text><text x="387" y="168" fill="#475569">Sep 25</text>
+            <circle cx="449" cy="53" r="4" fill="#DC2626"/><text x="449" y="68" fill="#DC2626">93.0% (Dip)</text><text x="449" y="168" fill="#DC2626">Nov 25</text>
+            <circle cx="511" cy="50" r="4" fill="#059669"/><text x="511" y="41" fill="#047857">93.8%</text><text x="511" y="168" fill="#475569">Dec 25</text>
+            <circle cx="573" cy="50" r="4" fill="#059669"/><text x="573" y="41" fill="#047857">93.8%</text><text x="573" y="168" fill="#475569">Jan 26</text>
+
+            <circle cx="635" cy="40" r="4" fill="#7C3AED"/><text x="635" y="31" fill="#6D28D9">96.3%</text><text x="635" y="168" fill="#475569">Aug 26</text>
+            <circle cx="697" cy="41" r="4" fill="#7C3AED"/><text x="697" y="32" fill="#6D28D9">96.1%</text><text x="697" y="168" fill="#475569">Sep 26</text>
+            <circle cx="759" cy="53" r="4" fill="#D97706"/><text x="759" y="68" fill="#B45309">93.0%</text><text x="759" y="168" fill="#475569">Nov 26</text>
+          </g>
+
+          <!-- Attendance counts footer inside SVG -->
+          <g font-size="8.5" font-family="monospace" fill="#64748B" text-anchor="middle">
+            <text x="85" y="184">25,083</text><text x="147" y="184">26,814</text><text x="209" y="184">24,320</text><text x="271" y="184">26,576</text>
+            <text x="325" y="184">25,512</text><text x="387" y="184">22,139</text><text x="449" y="184">13,658</text><text x="511" y="184">17,737</text><text x="573" y="184">18,221</text>
+            <text x="635" y="184">23,785</text><text x="697" y="184">23,169</text><text x="759" y="184">22,154</text>
+          </g>
+          <text x="46" y="184" text-anchor="end" font-size="8.5" fill="#64748B" font-family="monospace">n=</text>
+        </svg>
+      </div>
+    </div>
+      </div>
+
+      <!-- 3-Chart Visual Row: Liking vs Performance, Feedback Mix, Return Rate -->
+      <div class="three-col-charts">
+        <!-- Left SVG: Facilitator Liking vs Performance -->
+        <div style="background: #FFFFFF; border: 1px solid var(--surface-border); border-left: 4px solid #0284C7; border-radius: 10px; padding: 1rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; flex-wrap: wrap;">
+            <strong style="font-size: 0.85rem; color: #0369A1;">Facilitator Liking vs Session Score</strong>
+            <span style="font-size: 0.7rem; font-family: var(--font-mono); font-weight: 800; background: #E0F2FE; color: #0369A1; padding: 2px 7px; border-radius: 9999px;">DO Clarity r = 0.36 (n=9,814)</span>
+          </div>
+          <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.5rem;">High-liking facilitators score higher with participants (p = 2.49e-80)</div>
+          <svg id="clss-liking-perf-svg" viewBox="0 0 400 165" width="100%" style="height: auto; display: block;" role="img" aria-label="Grouped bar chart comparing High Liking 3.74 vs Low Liking 3.58 and DO Clarity correlation r=0.36">
+            <!-- Baseline & Grid (scale 3.40 to 3.85 -> y 125 to 30) -->
+            <line x1="55" y1="30" x2="235" y2="30" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+            <line x1="55" y1="77" x2="235" y2="77" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+            <line x1="55" y1="125" x2="235" y2="125" stroke="#CBD5E1"/>
+            <text x="48" y="34" text-anchor="end" font-size="9.5" fill="#64748B" font-family="monospace">3.85</text>
+            <text x="48" y="81" text-anchor="end" font-size="9.5" fill="#64748B" font-family="monospace">3.62</text>
+            <text x="48" y="129" text-anchor="end" font-size="9.5" fill="#64748B" font-family="monospace">3.40</text>
+
+            <!-- High Liking Bar: 3.74 -> y = 125 - ((3.74-3.40)/0.45)*95 = 53 -->
+            <rect x="78" y="53" width="52" height="72" rx="6" fill="#059669"/>
+            <text x="104" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857" font-family="monospace">3.74</text>
+            <text x="104" y="141" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">High (&gt;=4)</text>
+            <text x="104" y="153" text-anchor="middle" font-size="8.5" fill="#64748B" font-family="monospace">n=7,620</text>
+
+            <!-- Low Liking Bar: 3.58 -> y = 125 - ((3.58-3.40)/0.45)*95 = 87 -->
+            <rect x="158" y="87" width="52" height="38" rx="6" fill="#94A3B8"/>
+            <text x="184" y="80" text-anchor="middle" font-size="11.5" font-weight="800" fill="#475569" font-family="monospace">3.58</text>
+            <text x="184" y="141" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">Low (&lt;=3)</text>
+            <text x="184" y="153" text-anchor="middle" font-size="8.5" fill="#64748B" font-family="monospace">n=1,224</text>
+
+            <!-- Divider -->
+            <line x1="250" y1="20" x2="250" y2="150" stroke="#E2E8F0"/>
+
+            <!-- DO Clarity Correlation Callout -->
+            <rect x="264" y="25" width="126" height="58" rx="8" fill="#F0F9FF" stroke="#BAE6FD"/>
+            <text x="327" y="43" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369A1">DO Clarity -> Design</text>
+            <text x="327" y="64" text-anchor="middle" font-size="16" font-weight="800" fill="#0284C7" font-family="monospace">r = 0.36</text>
+            <text x="327" y="77" text-anchor="middle" font-size="8.5" fill="#475569" font-family="monospace">AY 26-27 (n=9,814)</text>
+
+            <rect x="264" y="92" width="126" height="48" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+            <text x="327" y="110" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">AY 24-25 Liking Link</text>
+            <text x="327" y="128" text-anchor="middle" font-size="13" font-weight="800" fill="#059669" font-family="monospace">r = 0.18 (10,524)</text>
+          </svg>
+        </div>
+        <!-- Right SVG: Facilitator Feedback Mix -->
+        <div style="background: #FFFFFF; border: 1px solid var(--surface-border); border-left: 4px solid #D97706; border-radius: 10px; padding: 1rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; flex-wrap: wrap;">
+            <strong style="font-size: 0.85rem; color: #B45309;">Facilitator Feedback Mix</strong>
+            <span style="font-size: 0.7rem; font-family: var(--font-mono); font-weight: 800; background: #FEF3C7; color: #92400E; padding: 2px 7px; border-radius: 9999px;">AY 24-25 to 26-27</span>
+          </div>
+          <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.5rem;">Top themes in facilitator open comments and challenge logs</div>
+          <svg id="clss-feedback-mix-svg" viewBox="0 0 400 165" width="100%" style="height: auto; display: block;" role="img" aria-label="Horizontal ranked bars of facilitator feedback: Positive 50.9%, Digital/AI 24.7%, Attendance 19.0%, Guidebooks 15.5%">
+            <!-- Bar 1: Positive 50.9% -->
+            <text x="0" y="28" font-size="11" font-weight="700" fill="#0F172A">Positive Appreciation</text>
+            <rect x="145" y="15" width="195" height="18" rx="6" fill="#E2E8F0"/>
+            <rect x="145" y="15" width="166" height="18" rx="6" fill="#059669"/>
+            <text x="348" y="28" font-size="11" font-weight="800" fill="#047857" font-family="monospace">50.9%</text>
+
+            <!-- Bar 2: Digital / AI 24.7% -->
+            <text x="0" y="66" font-size="11" font-weight="700" fill="#0F172A">Digital &amp; AI Issues</text>
+            <rect x="145" y="53" width="195" height="18" rx="6" fill="#E2E8F0"/>
+            <rect x="145" y="53" width="80" height="18" rx="6" fill="#DC2626"/>
+            <text x="348" y="66" font-size="11" font-weight="800" fill="#DC2626" font-family="monospace">24.7%</text>
+
+            <!-- Bar 3: Attendance 19.0% -->
+            <text x="0" y="104" font-size="11" font-weight="700" fill="#0F172A">Low Attendance (Nov)</text>
+            <rect x="145" y="91" width="195" height="18" rx="6" fill="#E2E8F0"/>
+            <rect x="145" y="91" width="62" height="18" rx="6" fill="#D97706"/>
+            <text x="348" y="104" font-size="11" font-weight="800" fill="#B45309" font-family="monospace">19.0%</text>
+
+            <!-- Bar 4: Guidebooks 15.5% -->
+            <text x="0" y="142" font-size="11" font-weight="700" fill="#0F172A">Guidebook / Info Need</text>
+            <rect x="145" y="129" width="195" height="18" rx="6" fill="#E2E8F0"/>
+            <rect x="145" y="129" width="50" height="18" rx="6" fill="#0284C7"/>
+            <text x="348" y="142" font-size="11" font-weight="800" fill="#0369A1" font-family="monospace">15.5%</text>
+          </svg>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid var(--surface-border); border-left: 4px solid #7C3AED; border-radius: 10px; padding: 1rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; flex-wrap: wrap;">
+            <strong style="font-size: 0.85rem; color: #6D28D9;">CLSS Return Rate by Cycle</strong>
+            <span style="font-size: 0.7rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; padding: 2px 7px; border-radius: 9999px;">85.5% 3-Round Continuity</span>
+          </div>
+          <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.5rem;">Verified month-to-month teacher return rates (%)</div>
+          <svg id="clss-transfer-chart-svg" viewBox="0 0 760 112" width="100%" height="112" style="display:block; max-width:100%;"></svg>
+        </div>
+      </div>
+
+      <!-- Collapsed Drawers for Dense Tables & Diagnostics -->
+      <details class="concise-drawer">
+  <summary>
+    <div>
+      <div class="drawer-title">Timeline Context, Regularity Audit & DO-to-CLSS Cascade Table</div>
+      <div class="drawer-meta">CLSS Qualitative Study (N=183), 4 regularity metrics, Dual-Track model & 3-month cascade table</div>
+    </div>
+    <span class="drawer-toggle"></span>
+  </summary>
+  <div class="drawer-body" style="padding-top: 0.85rem;">
+<!-- EDS Contextual Timeline Milestone Strip -->
     <div style="background: var(--surface); border: 1px solid var(--surface-border); border-radius: 10px; padding: 0.85rem 1.15rem; margin-top: 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
       <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #FEF3C7; color: #D97706; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.05em;">TIMELINE OPERATIONAL CONTEXT</span>
       <span style="font-size: 0.76rem; color: var(--text-body);"><strong>Oct &amp; Nov Dips:</strong> Assembly Elections &amp; BLO Voter Surveys (<span class="eds-badge" style="font-size:0.62rem;font-family:var(--font-mono);font-weight:800;background:#F3E8FF;color:#6B21A8;border:1px solid #C084FC;padding:1px 5px;border-radius:9999px;">CLSS Qualitative Study, N=183</span> 43.7% admin displacement) + Kharif Harvest.</span>
@@ -2414,7 +2769,7 @@
           <div style="font-size: 0.72rem; color: var(--text-body);">3-round regulars active in Dec or Jan.</div>
         </div>
       </div>
-    <!-- CADRE CASCADE FIDELITY PANEL: DISTRICT ORIENTATION TO CLUSTER SHAIKSHIK SAMWAAD -->
+    </div>\n<!-- CADRE CASCADE FIDELITY PANEL: DISTRICT ORIENTATION TO CLUSTER SHAIKSHIK SAMWAAD -->
     <div class="panel" style="margin-top: 1.25rem; border-top: 4px solid #0284C7;">
       <div class="panel-header">
         <div>
@@ -2498,117 +2853,7 @@
           </tbody>
         </table>
       </div>
-    </div>
-
-    <!-- MONTHLY DO-TO-CLUSTER CASCADE EXCEPTION MAP -->
-    <div class="panel" id="cascade-exception-map-panel" style="margin-top: 1.25rem; border-top: 4px solid #DC2626;">
-      <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: flex-start;">
-        <div>
-          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
-            <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #FEE2E2; color: #B91C1C; padding: 2px 7px; border-radius: 4px; border: 1px solid #FECACA;">MONTHLY CASCADE EXCEPTION MAP</span>
-            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Independent District vs Cluster Rosters (Aug, Sep &amp; Nov 2026)</span>
-          </div>
-          <div class="panel-title">Where DO Trainers Did Not Lead vs. Uncertified Cluster Sessions</div>
-          <div class="panel-desc">Switch month and indicator to highlight districts with idle DO-trained educators or clusters led without same-month District Orientation. Click any district to inspect block-level gaps.</div>
-        </div>
-        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-          <select id="cascadeMapMonthSelect" onchange="renderCascadeExceptionMap()" style="padding: 5px 10px; border-radius: 6px; border: 1px solid var(--surface-border); font-size: 0.78rem; font-weight: 700; color: var(--text-main); background: #FFFFFF; cursor: pointer;">
-            <option value="Nov 2026">Month: November 2026 (55 Districts)</option>
-            <option value="Sep 2026">Month: September 2026 (52 Districts)</option>
-            <option value="Aug 2026">Month: August 2026 (50 Districts)</option>
-          </select>
-          <select id="cascadeMapModeSelect" onchange="renderCascadeExceptionMap()" style="padding: 5px 10px; border-radius: 6px; border: 1px solid var(--surface-border); font-size: 0.78rem; font-weight: 700; color: var(--text-main); background: #FFFFFF; cursor: pointer;">
-            <option value="combined">View: Combined Cascade Status</option>
-            <option value="idle_do">View: DO-Trained Did Not Lead Cluster</option>
-            <option value="uncert_clss">View: Cluster Led Without DO Orientation</option>
-          </select>
-          <button type="button" class="dl-btn" onclick="downloadCascadeExceptionXlsx()" style="font-size: 0.76rem; padding: 5px 11px;">
-            Download Month Exceptions (.xlsx)
-          </button>
-        </div>
-      </div>
-
-      <!-- Summary Cards for Selected Month -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; margin: 0.85rem 0 1rem;">
-        <div style="background: #FFF7ED; padding: 0.8rem 0.95rem; border-radius: 8px; border-left: 4px solid #EA580C;">
-          <div style="font-size: 0.7rem; font-weight: 700; color: #9A3412; text-transform: uppercase;">DO-Trained Did Not Lead Cluster</div>
-          <div id="cascSumIdleVal" style="font-size: 1.35rem; font-weight: 800; color: #C2410C; font-family: var(--font-mono); margin: 2px 0;">1,378 (30.2%)</div>
-          <div id="cascSumIdleSub" style="font-size: 0.72rem; color: #7C2D12;">Out of 4,564 DO-trained educators in Nov 2026.</div>
-        </div>
-        <div style="background: #F5F3FF; padding: 0.8rem 0.95rem; border-radius: 8px; border-left: 4px solid #7C3AED;">
-          <div style="font-size: 0.7rem; font-weight: 700; color: #5B21B6; text-transform: uppercase;">Clusters Led Without DO Orientation</div>
-          <div id="cascSumUncertVal" style="font-size: 1.35rem; font-weight: 800; color: #6D28D9; font-family: var(--font-mono); margin: 2px 0;">1,429 (31.0%)</div>
-          <div id="cascSumUncertSub" style="font-size: 0.72rem; color: #4C1D95;">Out of 4,615 cluster facilitators in Nov 2026.</div>
-        </div>
-        <div style="background: #ECFDF5; padding: 0.8rem 0.95rem; border-radius: 8px; border-left: 4px solid #059669;">
-          <div style="font-size: 0.7rem; font-weight: 700; color: #065F46; text-transform: uppercase;">Verified Same-Month Certified</div>
-          <div id="cascSumOvVal" style="font-size: 1.35rem; font-weight: 800; color: #047857; font-family: var(--font-mono); margin: 2px 0;">3,186</div>
-          <div id="cascSumOvSub" style="font-size: 0.72rem; color: #064E3B;">Attended that month's DO and led a cluster session.</div>
-        </div>
-      </div>
-
-      <!-- Map + Inspector Grid -->
-      <div style="display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 1.25rem; align-items: start;">
-        <div style="position: relative; background: #F8FAFC; border: 1px solid var(--surface-border); border-radius: 10px; padding: 0.75rem;">
-          <div id="cascadeMapTooltip" style="position: absolute; display: none; background: rgba(15, 23, 42, 0.95); color: #FFFFFF; padding: 7px 10px; border-radius: 6px; font-size: 0.74rem; font-family: var(--font-mono); pointer-events: none; z-index: 40; box-shadow: 0 4px 12px rgba(0,0,0,0.2);"></div>
-          <svg id="cascadeExceptionMapSvg" viewBox="0 0 800 580" style="width: 100%; height: auto; max-height: 460px; display: block;"></svg>
-          <div id="cascadeMapLegend" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px dashed var(--surface-border); font-size: 0.72rem; color: var(--text-muted);"></div>
-          <div style="font-size: 0.68rem; color: var(--text-muted); margin-top: 0.35rem;">Note: On the 52-boundary SVG map, Maihar, Mauganj, and Pandhurna appear inside Satna, Rewa, and Chhindwara. Select any of the 55 districts in the inspector dropdown on the right to see standalone district &amp; block counts.</div>
-        </div>
-
-        <!-- District + Block Exception Inspector -->
-        <div style="background: var(--surface); border: 1px solid var(--surface-border); border-radius: 10px; padding: 1rem; box-shadow: var(--shadow-card);">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--surface-border); padding-bottom: 0.6rem; margin-bottom: 0.75rem;">
-            <div style="flex: 1;">
-              <div style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; color: var(--blue-primary); text-transform: uppercase;">DISTRICT &amp; BLOCK INSPECTOR</div>
-              <select id="cascadeInspectorSelect" onchange="selectCascadeDistrict(this.value)" style="margin-top: 4px; width: 100%; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--surface-border); font-size: 0.85rem; font-weight: 800; color: var(--text-main); background: #FFFFFF; cursor: pointer;"></select>
-            </div>
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.85rem;">
-            <div style="background: var(--surface-subtle); padding: 0.55rem; border-radius: 6px;">
-              <div style="font-size: 0.66rem; color: var(--text-muted); font-weight: 700;">DO Trained</div>
-              <div id="cascInspDo" style="font-family: var(--font-mono); font-size: 1.05rem; font-weight: 800; color: var(--text-main);">--</div>
-            </div>
-            <div style="background: #FFF7ED; padding: 0.55rem; border-radius: 6px;">
-              <div style="font-size: 0.66rem; color: #9A3412; font-weight: 700;">DO Did Not Lead</div>
-              <div id="cascInspIdle" style="font-family: var(--font-mono); font-size: 1.05rem; font-weight: 800; color: #C2410C;">--</div>
-            </div>
-            <div style="background: var(--surface-subtle); padding: 0.55rem; border-radius: 6px;">
-              <div style="font-size: 0.66rem; color: var(--text-muted); font-weight: 700;">Cluster Facilitators</div>
-              <div id="cascInspFac" style="font-family: var(--font-mono); font-size: 1.05rem; font-weight: 800; color: var(--text-main);">--</div>
-            </div>
-            <div style="background: #F5F3FF; padding: 0.55rem; border-radius: 6px;">
-              <div style="font-size: 0.66rem; color: #5B21B6; font-weight: 700;">Led Without DO</div>
-              <div id="cascInspUnc" style="font-family: var(--font-mono); font-size: 1.05rem; font-weight: 800; color: #6D28D9;">--</div>
-            </div>
-          </div>
-
-          <div style="font-size: 0.72rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.4rem;">Blocks With Uncertified Cluster Sessions</div>
-          <div style="max-height: 220px; overflow-y: auto; border: 1px solid var(--surface-border); border-radius: 6px;">
-            <table style="width: 100%; border-collapse: collapse; font-size: 0.73rem; text-align: left;">
-              <thead>
-                <tr style="background: var(--surface-subtle); border-bottom: 1px solid var(--surface-border); font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted);">
-                  <th style="padding: 6px 8px;">Block</th>
-                  <th style="padding: 6px 8px; text-align: right;">Total</th>
-                  <th style="padding: 6px 8px; text-align: right;">No DO</th>
-                </tr>
-              </thead>
-              <tbody id="cascadeBlockTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-
-      <div id="clss-transfer-visual" style="margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--surface-border);">
-        <div style="font-size: 0.74rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.5rem;">Visual Snapshot: Verified Month-to-Month CLSS Return Rates (%)</div>
-        <svg id="clss-transfer-chart-svg" viewBox="0 0 760 112" width="100%" height="112" style="display:block; max-width:100%;"></svg>
-      </div>
-
-      <!-- Dual-Track Delivery Architecture & Blended Cadre Bridge -->
+    </div>\n<!-- Dual-Track Delivery Architecture & Blended Cadre Bridge -->
       <div style="margin-top: 1rem; padding: 1.1rem; background: #F8FAFC; border: 1px solid var(--surface-border); border-radius: 10px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
           <div style="font-size: 0.82rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.02em;">Statewide TPD Delivery Architecture: Parallel Pathways &amp; Blended Cadre (2022 to 2026)</div>
@@ -2617,9 +2862,18 @@
         <div style="font-size: 0.72rem; color: var(--text-body); margin-bottom: 0.75rem;">Separating self-paced online modules from mandatory in-person cluster meetings, linked by verified empirical teacher cross-over.</div>
         <svg id="leakage-funnel-svg" viewBox="0 0 760 288" width="100%" height="288" style="display:block;"></svg>
       </div>
+  </div>
+</details>
+      <details class="concise-drawer">
+  <summary>
+    <div>
+      <div class="drawer-title">Cycle-Adjusted CLSS Reach & District Pedagogy Trend</div>
+      <div class="drawer-meta">Multi-year unique reach and 55-district pedagogy trend chart</div>
     </div>
-
-    <!-- CLSS Multi-Year Unique Reach & Cycle-Adjusted Trend -->
+    <span class="drawer-toggle"></span>
+  </summary>
+  <div class="drawer-body" style="padding-top: 0.85rem;">
+<!-- CLSS Multi-Year Unique Reach & Cycle-Adjusted Trend -->
     <div class="panel" id="clss-yoy-decline-panel" style="margin-bottom: 1.5rem; border-left: 4px solid var(--blue-primary);">
       <div class="panel-header" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem;">
         <div>
@@ -2681,163 +2935,197 @@
           </div>
         </div>
       </div>
+    </div>\n<div class="panel" id="pedagogy-panel">
+<div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: flex-start;">
+  <div>
+    <div class="panel-title">District Teaching Scores and Feedback</div>
+    <div class="panel-desc">
+      Compare how the same question category or score developed across sessions over the year.
     </div>
-
-    <!-- CLSS 12-ROUND PROGRESSION, FACILITATOR SENTIMENT & CORRELATION -->
-    <div class="panel" id="clss-facilitator-progression-panel" style="margin-bottom: 1.5rem; border-top: 4px solid #059669;">
-      <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: flex-start;">
-        <div>
-          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap;">
-            <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #DCFCE7; color: #166534; padding: 2px 8px; border-radius: 9999px; border: 1px solid #86EFAC;">FACTUAL CLSS RECORDS (12 ROUNDS)</span>
-            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Sep 2024 to Nov 2026 Across 3 Academic Years</span>
-          </div>
-          <div class="panel-title">CLSS Score Progression, Facilitator Liking, and Feedback Mix</div>
-          <div class="panel-desc">12-round score trend, facilitator liking vs session scores, and top comment themes.</div>
-        </div>
-      </div>
-
-      <!-- 12-Round Score Progression Chart (SVG) -->
-      <div style="background: #F8FAFC; border: 1px solid var(--surface-border); border-radius: 10px; padding: 1rem; margin-top: 0.75rem; margin-bottom: 1.25rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem;">
-          <strong style="font-size: 0.85rem; color: var(--text-main);">12-Round Participant Score Progression (% of Max Rating)</strong>
-          <span style="font-size: 0.72rem; color: var(--text-muted);">Note: AY 24-25 uses 1-5 rating; AY 25-26 uses 0-5 (Q136); AY 26-27 uses 0-5 Trust (Q91) due to shifted raw columns in Q92/Q93.</span>
-        </div>
-        <svg id="clss-12round-svg" viewBox="0 0 820 210" width="100%" style="max-width: 100%; height: auto; display: block;" role="img" aria-label="12-round CLSS score progression from Sep 2024 to Nov 2026">
-          <!-- Grid lines -->
-          <line x1="55" y1="25" x2="800" y2="25" stroke="#E2E8F0" stroke-dasharray="3,3"/>
-          <line x1="55" y1="65" x2="800" y2="65" stroke="#E2E8F0" stroke-dasharray="3,3"/>
-          <line x1="55" y1="105" x2="800" y2="105" stroke="#E2E8F0" stroke-dasharray="3,3"/>
-          <line x1="55" y1="145" x2="800" y2="145" stroke="#CBD5E1"/>
-          <text x="46" y="29" text-anchor="end" font-size="10" fill="#64748B" font-family="monospace">100%</text>
-          <text x="46" y="69" text-anchor="end" font-size="10" fill="#64748B" font-family="monospace">90%</text>
-          <text x="46" y="109" text-anchor="end" font-size="10" fill="#64748B" font-family="monospace">80%</text>
-          <text x="46" y="149" text-anchor="end" font-size="10" fill="#64748B" font-family="monospace">70%</text>
-
-          <!-- AY Dividers -->
-          <line x1="292" y1="15" x2="292" y2="155" stroke="#94A3B8" stroke-dasharray="4,3"/>
-          <line x1="604" y1="15" x2="604" y2="155" stroke="#94A3B8" stroke-dasharray="4,3"/>
-          <text x="170" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#0369A1">AY 2024-25 (1-5 Scale)</text>
-          <text x="448" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">AY 2025-26 (0-5 Q136)</text>
-          <text x="702" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#6D28D9">AY 2026-27 (0-5 Q91)</text>
-
-          <!-- Polylines per AY (y = 145 - (pct - 70)*4) -->
-          <!-- AY 24-25: Sep24(73.59->130.6), Oct24(74.00->129.0), Dec24(74.70->126.2), Jan25(74.92->125.3) -->
-          <polyline fill="none" stroke="#0284C7" stroke-width="2.5" points="85,131 147,129 209,126 271,125"/>
-          <!-- AY 25-26: Aug25(93.29->51.8), Sep25(93.52->50.9), Nov25(92.97->53.1), Dec25(93.79->49.8), Jan26(93.79->49.8) -->
-          <polyline fill="none" stroke="#059669" stroke-width="2.5" points="325,52 387,51 449,53 511,50 573,50"/>
-          <!-- AY 26-27: Aug26(96.33->39.7), Sep26(96.08->40.7), Nov26(92.98->53.1) -->
-          <polyline fill="none" stroke="#7C3AED" stroke-width="2.5" points="635,40 697,41 759,53"/>
-
-          <!-- Data Points & Labels -->
-          <g font-size="9.5" font-family="monospace" font-weight="700" text-anchor="middle">
-            <circle cx="85" cy="131" r="4" fill="#0284C7"/><text x="85" y="122" fill="#0369A1">73.6%</text><text x="85" y="168" fill="#475569">Sep 24</text>
-            <circle cx="147" cy="129" r="4" fill="#0284C7"/><text x="147" y="120" fill="#0369A1">74.0%</text><text x="147" y="168" fill="#475569">Oct 24</text>
-            <circle cx="209" cy="126" r="4" fill="#0284C7"/><text x="209" y="117" fill="#0369A1">74.7%</text><text x="209" y="168" fill="#475569">Dec 24</text>
-            <circle cx="271" cy="125" r="4" fill="#0284C7"/><text x="271" y="116" fill="#0369A1">74.9%</text><text x="271" y="168" fill="#475569">Jan 25</text>
-
-            <circle cx="325" cy="52" r="4" fill="#059669"/><text x="325" y="43" fill="#047857">93.3%</text><text x="325" y="168" fill="#475569">Aug 25</text>
-            <circle cx="387" cy="51" r="4" fill="#059669"/><text x="387" y="42" fill="#047857">93.5%</text><text x="387" y="168" fill="#475569">Sep 25</text>
-            <circle cx="449" cy="53" r="4" fill="#DC2626"/><text x="449" y="68" fill="#DC2626">93.0% (Dip)</text><text x="449" y="168" fill="#DC2626">Nov 25</text>
-            <circle cx="511" cy="50" r="4" fill="#059669"/><text x="511" y="41" fill="#047857">93.8%</text><text x="511" y="168" fill="#475569">Dec 25</text>
-            <circle cx="573" cy="50" r="4" fill="#059669"/><text x="573" y="41" fill="#047857">93.8%</text><text x="573" y="168" fill="#475569">Jan 26</text>
-
-            <circle cx="635" cy="40" r="4" fill="#7C3AED"/><text x="635" y="31" fill="#6D28D9">96.3%</text><text x="635" y="168" fill="#475569">Aug 26</text>
-            <circle cx="697" cy="41" r="4" fill="#7C3AED"/><text x="697" y="32" fill="#6D28D9">96.1%</text><text x="697" y="168" fill="#475569">Sep 26</text>
-            <circle cx="759" cy="53" r="4" fill="#D97706"/><text x="759" y="68" fill="#B45309">93.0%</text><text x="759" y="168" fill="#475569">Nov 26</text>
-          </g>
-
-          <!-- Attendance counts footer inside SVG -->
-          <g font-size="8.5" font-family="monospace" fill="#64748B" text-anchor="middle">
-            <text x="85" y="184">25,083</text><text x="147" y="184">26,814</text><text x="209" y="184">24,320</text><text x="271" y="184">26,576</text>
-            <text x="325" y="184">25,512</text><text x="387" y="184">22,139</text><text x="449" y="184">13,658</text><text x="511" y="184">17,737</text><text x="573" y="184">18,221</text>
-            <text x="635" y="184">23,785</text><text x="697" y="184">23,169</text><text x="759" y="184">22,154</text>
-          </g>
-          <text x="46" y="184" text-anchor="end" font-size="8.5" fill="#64748B" font-family="monospace">n=</text>
-        </svg>
-      </div>
-
-      <!-- Two Side-by-Side SVG Charts: Facilitator Liking vs Performance + Feedback Mix -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem;">
-        <!-- Left SVG: Facilitator Liking vs Performance -->
-        <div style="background: #FFFFFF; border: 1px solid var(--surface-border); border-left: 4px solid #0284C7; border-radius: 10px; padding: 1rem;">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; flex-wrap: wrap;">
-            <strong style="font-size: 0.85rem; color: #0369A1;">Facilitator Liking vs Session Score</strong>
-            <span style="font-size: 0.7rem; font-family: var(--font-mono); font-weight: 800; background: #E0F2FE; color: #0369A1; padding: 2px 7px; border-radius: 9999px;">DO Clarity r = 0.36 (n=9,814)</span>
-          </div>
-          <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.5rem;">High-liking facilitators score higher with participants (p = 2.49e-80)</div>
-          <svg id="clss-liking-perf-svg" viewBox="0 0 400 165" width="100%" style="height: auto; display: block;" role="img" aria-label="Grouped bar chart comparing High Liking 3.74 vs Low Liking 3.58 and DO Clarity correlation r=0.36">
-            <!-- Baseline & Grid (scale 3.40 to 3.85 -> y 125 to 30) -->
-            <line x1="55" y1="30" x2="235" y2="30" stroke="#E2E8F0" stroke-dasharray="3,3"/>
-            <line x1="55" y1="77" x2="235" y2="77" stroke="#E2E8F0" stroke-dasharray="3,3"/>
-            <line x1="55" y1="125" x2="235" y2="125" stroke="#CBD5E1"/>
-            <text x="48" y="34" text-anchor="end" font-size="9.5" fill="#64748B" font-family="monospace">3.85</text>
-            <text x="48" y="81" text-anchor="end" font-size="9.5" fill="#64748B" font-family="monospace">3.62</text>
-            <text x="48" y="129" text-anchor="end" font-size="9.5" fill="#64748B" font-family="monospace">3.40</text>
-
-            <!-- High Liking Bar: 3.74 -> y = 125 - ((3.74-3.40)/0.45)*95 = 53 -->
-            <rect x="78" y="53" width="52" height="72" rx="6" fill="#059669"/>
-            <text x="104" y="46" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857" font-family="monospace">3.74</text>
-            <text x="104" y="141" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">High (&gt;=4)</text>
-            <text x="104" y="153" text-anchor="middle" font-size="8.5" fill="#64748B" font-family="monospace">n=7,620</text>
-
-            <!-- Low Liking Bar: 3.58 -> y = 125 - ((3.58-3.40)/0.45)*95 = 87 -->
-            <rect x="158" y="87" width="52" height="38" rx="6" fill="#94A3B8"/>
-            <text x="184" y="80" text-anchor="middle" font-size="11.5" font-weight="800" fill="#475569" font-family="monospace">3.58</text>
-            <text x="184" y="141" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">Low (&lt;=3)</text>
-            <text x="184" y="153" text-anchor="middle" font-size="8.5" fill="#64748B" font-family="monospace">n=1,224</text>
-
-            <!-- Divider -->
-            <line x1="250" y1="20" x2="250" y2="150" stroke="#E2E8F0"/>
-
-            <!-- DO Clarity Correlation Callout -->
-            <rect x="264" y="25" width="126" height="58" rx="8" fill="#F0F9FF" stroke="#BAE6FD"/>
-            <text x="327" y="43" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369A1">DO Clarity -> Design</text>
-            <text x="327" y="64" text-anchor="middle" font-size="16" font-weight="800" fill="#0284C7" font-family="monospace">r = 0.36</text>
-            <text x="327" y="77" text-anchor="middle" font-size="8.5" fill="#475569" font-family="monospace">AY 26-27 (n=9,814)</text>
-
-            <rect x="264" y="92" width="126" height="48" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
-            <text x="327" y="110" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">AY 24-25 Liking Link</text>
-            <text x="327" y="128" text-anchor="middle" font-size="13" font-weight="800" fill="#059669" font-family="monospace">r = 0.18 (10,524)</text>
-          </svg>
-        </div>
-
-        <!-- Right SVG: Facilitator Feedback Mix -->
-        <div style="background: #FFFFFF; border: 1px solid var(--surface-border); border-left: 4px solid #D97706; border-radius: 10px; padding: 1rem;">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; flex-wrap: wrap;">
-            <strong style="font-size: 0.85rem; color: #B45309;">Facilitator Feedback Mix</strong>
-            <span style="font-size: 0.7rem; font-family: var(--font-mono); font-weight: 800; background: #FEF3C7; color: #92400E; padding: 2px 7px; border-radius: 9999px;">AY 24-25 to 26-27</span>
-          </div>
-          <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.5rem;">Top themes in facilitator open comments and challenge logs</div>
-          <svg id="clss-feedback-mix-svg" viewBox="0 0 400 165" width="100%" style="height: auto; display: block;" role="img" aria-label="Horizontal ranked bars of facilitator feedback: Positive 50.9%, Digital/AI 24.7%, Attendance 19.0%, Guidebooks 15.5%">
-            <!-- Bar 1: Positive 50.9% -->
-            <text x="0" y="28" font-size="11" font-weight="700" fill="#0F172A">Positive Appreciation</text>
-            <rect x="145" y="15" width="195" height="18" rx="6" fill="#E2E8F0"/>
-            <rect x="145" y="15" width="166" height="18" rx="6" fill="#059669"/>
-            <text x="348" y="28" font-size="11" font-weight="800" fill="#047857" font-family="monospace">50.9%</text>
-
-            <!-- Bar 2: Digital / AI 24.7% -->
-            <text x="0" y="66" font-size="11" font-weight="700" fill="#0F172A">Digital &amp; AI Issues</text>
-            <rect x="145" y="53" width="195" height="18" rx="6" fill="#E2E8F0"/>
-            <rect x="145" y="53" width="80" height="18" rx="6" fill="#DC2626"/>
-            <text x="348" y="66" font-size="11" font-weight="800" fill="#DC2626" font-family="monospace">24.7%</text>
-
-            <!-- Bar 3: Attendance 19.0% -->
-            <text x="0" y="104" font-size="11" font-weight="700" fill="#0F172A">Low Attendance (Nov)</text>
-            <rect x="145" y="91" width="195" height="18" rx="6" fill="#E2E8F0"/>
-            <rect x="145" y="91" width="62" height="18" rx="6" fill="#D97706"/>
-            <text x="348" y="104" font-size="11" font-weight="800" fill="#B45309" font-family="monospace">19.0%</text>
-
-            <!-- Bar 4: Guidebooks 15.5% -->
-            <text x="0" y="142" font-size="11" font-weight="700" fill="#0F172A">Guidebook / Info Need</text>
-            <rect x="145" y="129" width="195" height="18" rx="6" fill="#E2E8F0"/>
-            <rect x="145" y="129" width="50" height="18" rx="6" fill="#0284C7"/>
-            <text x="348" y="142" font-size="11" font-weight="800" fill="#0369A1" font-family="monospace">15.5%</text>
-          </svg>
-        </div>
-      </div>
+  </div>
+  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+    <div id="pedModeToggle" style="display: inline-flex; gap: 0.25rem; background: var(--surface-subtle); padding: 3px; border-radius: 9999px; border: 1px solid var(--surface-border);">
+      <button type="button" id="btnPedModeTopic" class="shift-pill active" onclick="setPedAnalysisMode('topic', this)" style="padding: 4px 10px; font-size: 0.73rem;">Monthly Topic Scores</button>
+      <button type="button" id="btnPedModeSameQuestion" class="shift-pill" onclick="setPedAnalysisMode('same_question', this)" style="padding: 4px 10px; font-size: 0.73rem;">Same Question Across Sessions</button>
     </div>
+    <select id="pedCadreSelect" onchange="renderPedagogyTrend()" style="padding: 5px 12px; border-radius: 9999px; border: 1px solid var(--surface-border); font-size: 0.76rem; font-weight: 600; color: var(--text-main); background: #FFFFFF; cursor: pointer;">
+      <option value="CLSS">Cadre: CLSS Teachers (12 Rounds)</option>
+      <option value="DO">Cadre: DO District Trainers (8 Rounds)</option>
+    </select>
+    <select id="pedMetricSelect" onchange="renderPedagogyTrend()" style="padding: 5px 12px; border-radius: 9999px; border: 1px solid var(--blue-border); font-size: 0.76rem; font-weight: 600; color: var(--text-main); background: #FFFFFF; cursor: pointer;">
+      <option value="score">Category: Composite Teaching Score (0 to 100)</option>
+      <option value="ped_align">Category: Classroom Practice Alignment (%)</option>
+      <option value="relevance_pct">Category: Practical Relevance (%)</option>
+      <option value="relevance_rating">Category: Relevance Rating (out of 5.00)</option>
+      <option value="teachers">Category: Session Turnout (Participants)</option>
+    </select>
+    <select id="pedRoleSelect" onchange="onPedRoleChange()" style="display: none; padding: 5px 12px; border-radius: 9999px; border: 1px solid var(--surface-border); font-size: 0.76rem; font-weight: 600; color: var(--text-main); background: #FFFFFF; cursor: pointer;">
+      <option value="ALL">Role: All Recurring Questions</option>
+      <option value="PARTICIPANT">Role: Participant (Teachers)</option>
+      <option value="FACILITATOR">Role: Facilitator (DO Cadre)</option>
+      <option value="MONITOR">Role: Monitor (Observers)</option>
+    </select>
+    <select id="pedSameQuestionSelect" onchange="renderPedagogyTrend()" style="display: none; padding: 5px 12px; border-radius: 9999px; border: 1px solid var(--purple-border); font-size: 0.76rem; font-weight: 600; color: var(--text-main); background: #FFFFFF; cursor: pointer; max-width: 320px;">
+      <option value="q92_relevance">Q92 / Q131: Classroom Relevance Rating (1 to 5)</option>
+      <option value="q93_satisfaction">Q93: Overall Session Satisfaction (1 to 5)</option>
+      <option value="high_agreement">Core Questions: High Agreement % (4-5 Rating)</option>
+      <option value="participants">Participant Teachers Count (Monthly Turnout)</option>
+      <option value="facilitators">Active Facilitators Count (Jan Shikshak / DO)</option>
+      <option value="monitors">Active Monitors / Observers Count</option>
+    </select>
+    <button type="button" class="dl-btn" onclick="downloadDistrictPedagogyXlsx()" style="padding: 5px 12px; font-size: 0.75rem;">
+      Download Excel
+    </button>
+    <button type="button" class="dl-btn" onclick="downloadClssQualitativeSummaryXlsx()" style="padding: 5px 12px; font-size: 0.75rem;">
+      Download Qualitative Summary
+    </button>
+  </div>
+</div>
 
-    <details class="concise-drawer">
+<!-- Year Filter Pills + Trend Verdict -->
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+  <div id="pedYearFilterPills" style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+    <button type="button" class="shift-pill active" data-ped-year="ALL" onclick="setPedYearFilter('ALL', this)">All Rounds</button>
+    <button type="button" class="shift-pill" data-ped-year="AY 2024-25" onclick="setPedYearFilter('AY 2024-25', this)">AY 2024-25</button>
+    <button type="button" class="shift-pill" data-ped-year="AY 2025-26" onclick="setPedYearFilter('AY 2025-26', this)">AY 2025-26</button>
+    <button type="button" class="shift-pill" data-ped-year="AY 2026-27" onclick="setPedYearFilter('AY 2026-27', this)">AY 2026-27</button>
+  </div>
+  <div id="pedTrendVerdict" style="font-size: 0.78rem; font-weight: 700; font-family: var(--font-mono); background: var(--surface-subtle); border: 1px solid var(--surface-border); padding: 4px 12px; border-radius: 9999px; color: var(--text-main);">
+    Loading trend...
+  </div>
+</div>
+
+<!-- Exact Recurring Question Prompt Box (visible in Same Question mode) -->
+<div id="pedQuestionPromptBox" style="display: none; background: var(--purple-subtle); border: 1px solid var(--purple-border); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 0.85rem;">
+  <div style="font-size: 0.7rem; font-family: var(--font-mono); font-weight: 800; color: var(--purple-primary); text-transform: uppercase;" id="pedQuestionIdLabel">RECURRING QUESTION: Q92 / Q131</div>
+  <div style="font-size: 0.84rem; font-weight: 700; color: var(--text-main); margin-top: 2px;" id="pedQuestionTextLabel">How relevant did you find today's Shaikshik Samwaad topic to your current classroom needs?</div>
+</div>
+
+<!-- Session-by-Session SVG Trend Graph -->
+<div style="position: relative; width: 100%; background: var(--surface-subtle); border: 1px solid var(--surface-border); border-radius: 14px; padding: 0.75rem; margin-bottom: 1rem;">
+  <div id="pedTrendTooltip" style="position: absolute; display: none; background: rgba(29, 29, 31, 0.94); color: #FFFFFF; padding: 6px 10px; border-radius: 8px; font-size: 0.74rem; font-family: var(--font-mono); pointer-events: none; z-index: 40;"></div>
+  <svg id="pedagogyTrendSvg" viewBox="0 0 920 220" style="width: 100%; height: 220px; display: block;"></svg>
+</div>
+
+<!-- Synchronized Cycle Cards Grid -->
+<div class="ped-grid" id="pedCardsGrid" style="grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));">
+  <!-- Rendered dynamically by renderPedagogyTrend() -->
+</div>
+
+<!-- Thematic & Qualitative Details -->
+<div class="ped-detail-grid">
+<!-- 5 Core Themes -->
+<div>
+<div style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.85rem;">
+          Five Core Pedagogical Themes Evaluated Across Cycles
+        </div>
+<div class="theme-list">
+<div class="theme-row">
+<div class="theme-header">
+<span class="theme-title">1. Classroom Layout &amp; Seating (U-Shape)</span>
+<span class="theme-score">78.3% Alignment</span>
+</div>
+<div class="theme-desc">
+              Teachers evaluate visibility, active circulation, and shared classroom norms. 73.5% chose U-shape seating to ensure every learner can hear the teacher and see the blackboard clearly.
+            </div>
+</div>
+<div class="theme-row">
+<div class="theme-header">
+<span class="theme-title">2. Collaborative Learning &amp; Prior Knowledge</span>
+<span class="theme-score">73.1% Alignment</span>
+</div>
+<div class="theme-desc">
+              81.7% of teachers identified collaborative group work as providing learners opportunities to listen, articulate ideas, and support peers.
+            </div>
+</div>
+<div class="theme-row">
+<div class="theme-header">
+<span class="theme-title">3. Concrete Teaching Materials (TLM)</span>
+<span class="theme-score">61.2% Alignment</span>
+</div>
+<div class="theme-desc">
+              Teachers identified the complete instructional cycle: Hands-on Experience to Reflection to Consolidation. 76.3% affirmed that consolidating learning through student reflections is essential.
+            </div>
+</div>
+<div class="theme-row">
+<div class="theme-header">
+<span class="theme-title">4. Real-Life Connected Homework</span>
+<span class="theme-score">71.2% Alignment</span>
+</div>
+<div class="theme-desc">
+              85.3% of teachers agreed that effective homework must encourage children to think, observe, and connect curriculum concepts with their home environment.
+            </div>
+</div>
+<div class="theme-row">
+<div class="theme-header">
+<span class="theme-title">5. Formative Review &amp; Synthesis (समेकन)</span>
+<span class="theme-score">89.2% Alignment</span>
+</div>
+<div class="theme-desc">
+              90.5% recognized that lesson consolidation requires actively synthesizing concepts, activities, and discussions rather than passive repetition.
+            </div>
+</div>
+</div>
+</div>
+<!-- Qualitative Feedback Categorization -->
+<div>
+<div style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.85rem;">
+          Teacher Classroom Feedback (68,295 Substantive Open-Ended Entries Across 3 Years)
+        </div>
+<div style="display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem;">
+<div class="qual-category-item">
+<span class="qual-cat-name">General Practice Affirmation</span>
+<span class="qual-cat-count">36,105</span>
+</div>
+<div class="qual-category-item">
+<span class="qual-cat-name">Classroom Practice Innovation</span>
+<span class="qual-cat-count">30,712</span>
+</div>
+<div class="qual-category-item">
+<span class="qual-cat-name">Concrete TLM &amp; Activity Learning</span>
+<span class="qual-cat-count">2,439</span>
+</div>
+<div class="qual-category-item">
+<span class="qual-cat-name">Classroom Seating &amp; Physical Setup</span>
+<span class="qual-cat-count">1,974</span>
+</div>
+<div class="qual-category-item">
+<span class="qual-cat-name">Purposeful &amp; Joyful Homework</span>
+<span class="qual-cat-count">991</span>
+</div>
+<div class="qual-category-item">
+<span class="qual-cat-name">Collaborative Group Work</span>
+<span class="qual-cat-count">847</span>
+</div>
+<div class="qual-category-item">
+<span class="qual-cat-name">Remediation &amp; Individual Attention</span>
+<span class="qual-cat-count">588</span>
+</div>
+<div class="qual-category-item">
+<span class="qual-cat-name">Review, Consolidation &amp; Retention</span>
+<span class="qual-cat-count">482</span>
+</div>
+</div>
+<div style="background: var(--surface-subtle); border: 1px solid var(--surface-border); border-radius: 8px; padding: 1rem;">
+<div style="font-size: 0.76rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.4rem;">
+            Direct Teacher Feedback Samples
+          </div>
+<p style="font-size: 0.82rem; color: var(--text-body); font-style: italic; margin-bottom: 0.5rem;">
+            "बच्चों को समूह में बिठाकर विद्या अध्ययन करवाना और कमजोर बच्चों को अतिरिक्त समय देकर समझाना शुरू किया।"
+          </p>
+<p style="font-size: 0.82rem; color: var(--text-body); font-style: italic; margin-bottom: 0.5rem;">
+            "U आकार की बैठक व्यवस्था अपनाई जिससे सभी बच्चे श्यामपट्ट और शिक्षक को स्पष्ट देख पा रहे हैं।"
+          </p>
+<p style="font-size: 0.82rem; color: var(--text-body); font-style: italic;">
+            "आनंददायक गृह कार्य देकर बच्चों की सीख को उनके परिवेश से जोड़ा गया।"
+          </p>
+</div>
+</div>
+</div>
+</div>
+  </div>
+</details>
+      <details class="concise-drawer">
   <summary>
     <div>
       <div class="drawer-title">Theory of Change & Results Framework Audit (CLSS)</div>
@@ -2959,7 +3247,16 @@
 
 
     <!-- Indicator Shift Tracker: What Rose and What Fell Across Questions -->
-    <div class="panel" style="margin-bottom: 1.5rem;" id="indicator-shift-tracker">
+      <details class="concise-drawer">
+  <summary>
+    <div>
+      <div class="drawer-title">Indicator Shift Tracker (CLSS)</div>
+      <div class="drawer-meta">Monthly indicator-by-indicator tracking across 12 rounds</div>
+    </div>
+    <span class="drawer-toggle"></span>
+  </summary>
+  <div class="drawer-body" style="padding-top: 0.85rem;">
+<div class="panel" style="margin-bottom: 1.5rem;" id="indicator-shift-tracker">
       <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between;">
         <div>
           <div class="panel-title" style="display: flex; align-items: center; gap: 0.5rem;">
@@ -3252,197 +3549,9 @@
     </div>
 
     <!-- ALL-55 DISTRICT OVERALL SCORECARD (LIVE 2022-2026 + AY 2026-27 CASCADE) -->
-
-    <div class="panel" id="pedagogy-panel">
-<div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: flex-start;">
-  <div>
-    <div class="panel-title">District Teaching Scores and Feedback</div>
-    <div class="panel-desc">
-      Compare how the same question category or score developed across sessions over the year.
-    </div>
   </div>
-  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
-    <div id="pedModeToggle" style="display: inline-flex; gap: 0.25rem; background: var(--surface-subtle); padding: 3px; border-radius: 9999px; border: 1px solid var(--surface-border);">
-      <button type="button" id="btnPedModeTopic" class="shift-pill active" onclick="setPedAnalysisMode('topic', this)" style="padding: 4px 10px; font-size: 0.73rem;">Monthly Topic Scores</button>
-      <button type="button" id="btnPedModeSameQuestion" class="shift-pill" onclick="setPedAnalysisMode('same_question', this)" style="padding: 4px 10px; font-size: 0.73rem;">Same Question Across Sessions</button>
-    </div>
-    <select id="pedCadreSelect" onchange="renderPedagogyTrend()" style="padding: 5px 12px; border-radius: 9999px; border: 1px solid var(--surface-border); font-size: 0.76rem; font-weight: 600; color: var(--text-main); background: #FFFFFF; cursor: pointer;">
-      <option value="CLSS">Cadre: CLSS Teachers (12 Rounds)</option>
-      <option value="DO">Cadre: DO District Trainers (8 Rounds)</option>
-    </select>
-    <select id="pedMetricSelect" onchange="renderPedagogyTrend()" style="padding: 5px 12px; border-radius: 9999px; border: 1px solid var(--blue-border); font-size: 0.76rem; font-weight: 600; color: var(--text-main); background: #FFFFFF; cursor: pointer;">
-      <option value="score">Category: Composite Teaching Score (0 to 100)</option>
-      <option value="ped_align">Category: Classroom Practice Alignment (%)</option>
-      <option value="relevance_pct">Category: Practical Relevance (%)</option>
-      <option value="relevance_rating">Category: Relevance Rating (out of 5.00)</option>
-      <option value="teachers">Category: Session Turnout (Participants)</option>
-    </select>
-    <select id="pedRoleSelect" onchange="onPedRoleChange()" style="display: none; padding: 5px 12px; border-radius: 9999px; border: 1px solid var(--surface-border); font-size: 0.76rem; font-weight: 600; color: var(--text-main); background: #FFFFFF; cursor: pointer;">
-      <option value="ALL">Role: All Recurring Questions</option>
-      <option value="PARTICIPANT">Role: Participant (Teachers)</option>
-      <option value="FACILITATOR">Role: Facilitator (DO Cadre)</option>
-      <option value="MONITOR">Role: Monitor (Observers)</option>
-    </select>
-    <select id="pedSameQuestionSelect" onchange="renderPedagogyTrend()" style="display: none; padding: 5px 12px; border-radius: 9999px; border: 1px solid var(--purple-border); font-size: 0.76rem; font-weight: 600; color: var(--text-main); background: #FFFFFF; cursor: pointer; max-width: 320px;">
-      <option value="q92_relevance">Q92 / Q131: Classroom Relevance Rating (1 to 5)</option>
-      <option value="q93_satisfaction">Q93: Overall Session Satisfaction (1 to 5)</option>
-      <option value="high_agreement">Core Questions: High Agreement % (4-5 Rating)</option>
-      <option value="participants">Participant Teachers Count (Monthly Turnout)</option>
-      <option value="facilitators">Active Facilitators Count (Jan Shikshak / DO)</option>
-      <option value="monitors">Active Monitors / Observers Count</option>
-    </select>
-    <button type="button" class="dl-btn" onclick="downloadDistrictPedagogyXlsx()" style="padding: 5px 12px; font-size: 0.75rem;">
-      Download Excel
-    </button>
-    <button type="button" class="dl-btn" onclick="downloadClssQualitativeSummaryXlsx()" style="padding: 5px 12px; font-size: 0.75rem;">
-      Download Qualitative Summary
-    </button>
-  </div>
-</div>
-
-<!-- Year Filter Pills + Trend Verdict -->
-<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
-  <div id="pedYearFilterPills" style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
-    <button type="button" class="shift-pill active" data-ped-year="ALL" onclick="setPedYearFilter('ALL', this)">All Rounds</button>
-    <button type="button" class="shift-pill" data-ped-year="AY 2024-25" onclick="setPedYearFilter('AY 2024-25', this)">AY 2024-25</button>
-    <button type="button" class="shift-pill" data-ped-year="AY 2025-26" onclick="setPedYearFilter('AY 2025-26', this)">AY 2025-26</button>
-    <button type="button" class="shift-pill" data-ped-year="AY 2026-27" onclick="setPedYearFilter('AY 2026-27', this)">AY 2026-27</button>
-  </div>
-  <div id="pedTrendVerdict" style="font-size: 0.78rem; font-weight: 700; font-family: var(--font-mono); background: var(--surface-subtle); border: 1px solid var(--surface-border); padding: 4px 12px; border-radius: 9999px; color: var(--text-main);">
-    Loading trend...
-  </div>
-</div>
-
-<!-- Exact Recurring Question Prompt Box (visible in Same Question mode) -->
-<div id="pedQuestionPromptBox" style="display: none; background: var(--purple-subtle); border: 1px solid var(--purple-border); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 0.85rem;">
-  <div style="font-size: 0.7rem; font-family: var(--font-mono); font-weight: 800; color: var(--purple-primary); text-transform: uppercase;" id="pedQuestionIdLabel">RECURRING QUESTION: Q92 / Q131</div>
-  <div style="font-size: 0.84rem; font-weight: 700; color: var(--text-main); margin-top: 2px;" id="pedQuestionTextLabel">How relevant did you find today's Shaikshik Samwaad topic to your current classroom needs?</div>
-</div>
-
-<!-- Session-by-Session SVG Trend Graph -->
-<div style="position: relative; width: 100%; background: var(--surface-subtle); border: 1px solid var(--surface-border); border-radius: 14px; padding: 0.75rem; margin-bottom: 1rem;">
-  <div id="pedTrendTooltip" style="position: absolute; display: none; background: rgba(29, 29, 31, 0.94); color: #FFFFFF; padding: 6px 10px; border-radius: 8px; font-size: 0.74rem; font-family: var(--font-mono); pointer-events: none; z-index: 40;"></div>
-  <svg id="pedagogyTrendSvg" viewBox="0 0 920 220" style="width: 100%; height: 220px; display: block;"></svg>
-</div>
-
-<!-- Synchronized Cycle Cards Grid -->
-<div class="ped-grid" id="pedCardsGrid" style="grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));">
-  <!-- Rendered dynamically by renderPedagogyTrend() -->
-</div>
-
-<!-- Thematic & Qualitative Details -->
-<div class="ped-detail-grid">
-<!-- 5 Core Themes -->
-<div>
-<div style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.85rem;">
-          Five Core Pedagogical Themes Evaluated Across Cycles
-        </div>
-<div class="theme-list">
-<div class="theme-row">
-<div class="theme-header">
-<span class="theme-title">1. Classroom Layout &amp; Seating (U-Shape)</span>
-<span class="theme-score">78.3% Alignment</span>
-</div>
-<div class="theme-desc">
-              Teachers evaluate visibility, active circulation, and shared classroom norms. 73.5% chose U-shape seating to ensure every learner can hear the teacher and see the blackboard clearly.
-            </div>
-</div>
-<div class="theme-row">
-<div class="theme-header">
-<span class="theme-title">2. Collaborative Learning &amp; Prior Knowledge</span>
-<span class="theme-score">73.1% Alignment</span>
-</div>
-<div class="theme-desc">
-              81.7% of teachers identified collaborative group work as providing learners opportunities to listen, articulate ideas, and support peers.
-            </div>
-</div>
-<div class="theme-row">
-<div class="theme-header">
-<span class="theme-title">3. Concrete Teaching Materials (TLM)</span>
-<span class="theme-score">61.2% Alignment</span>
-</div>
-<div class="theme-desc">
-              Teachers identified the complete instructional cycle: Hands-on Experience to Reflection to Consolidation. 76.3% affirmed that consolidating learning through student reflections is essential.
-            </div>
-</div>
-<div class="theme-row">
-<div class="theme-header">
-<span class="theme-title">4. Real-Life Connected Homework</span>
-<span class="theme-score">71.2% Alignment</span>
-</div>
-<div class="theme-desc">
-              85.3% of teachers agreed that effective homework must encourage children to think, observe, and connect curriculum concepts with their home environment.
-            </div>
-</div>
-<div class="theme-row">
-<div class="theme-header">
-<span class="theme-title">5. Formative Review &amp; Synthesis (समेकन)</span>
-<span class="theme-score">89.2% Alignment</span>
-</div>
-<div class="theme-desc">
-              90.5% recognized that lesson consolidation requires actively synthesizing concepts, activities, and discussions rather than passive repetition.
-            </div>
-</div>
-</div>
-</div>
-<!-- Qualitative Feedback Categorization -->
-<div>
-<div style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.85rem;">
-          Teacher Classroom Feedback (68,295 Substantive Open-Ended Entries Across 3 Years)
-        </div>
-<div style="display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem;">
-<div class="qual-category-item">
-<span class="qual-cat-name">General Practice Affirmation</span>
-<span class="qual-cat-count">36,105</span>
-</div>
-<div class="qual-category-item">
-<span class="qual-cat-name">Classroom Practice Innovation</span>
-<span class="qual-cat-count">30,712</span>
-</div>
-<div class="qual-category-item">
-<span class="qual-cat-name">Concrete TLM &amp; Activity Learning</span>
-<span class="qual-cat-count">2,439</span>
-</div>
-<div class="qual-category-item">
-<span class="qual-cat-name">Classroom Seating &amp; Physical Setup</span>
-<span class="qual-cat-count">1,974</span>
-</div>
-<div class="qual-category-item">
-<span class="qual-cat-name">Purposeful &amp; Joyful Homework</span>
-<span class="qual-cat-count">991</span>
-</div>
-<div class="qual-category-item">
-<span class="qual-cat-name">Collaborative Group Work</span>
-<span class="qual-cat-count">847</span>
-</div>
-<div class="qual-category-item">
-<span class="qual-cat-name">Remediation &amp; Individual Attention</span>
-<span class="qual-cat-count">588</span>
-</div>
-<div class="qual-category-item">
-<span class="qual-cat-name">Review, Consolidation &amp; Retention</span>
-<span class="qual-cat-count">482</span>
-</div>
-</div>
-<div style="background: var(--surface-subtle); border: 1px solid var(--surface-border); border-radius: 8px; padding: 1rem;">
-<div style="font-size: 0.76rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.4rem;">
-            Direct Teacher Feedback Samples
-          </div>
-<p style="font-size: 0.82rem; color: var(--text-body); font-style: italic; margin-bottom: 0.5rem;">
-            "बच्चों को समूह में बिठाकर विद्या अध्ययन करवाना और कमजोर बच्चों को अतिरिक्त समय देकर समझाना शुरू किया।"
-          </p>
-<p style="font-size: 0.82rem; color: var(--text-body); font-style: italic; margin-bottom: 0.5rem;">
-            "U आकार की बैठक व्यवस्था अपनाई जिससे सभी बच्चे श्यामपट्ट और शिक्षक को स्पष्ट देख पा रहे हैं।"
-          </p>
-<p style="font-size: 0.82rem; color: var(--text-body); font-style: italic;">
-            "आनंददायक गृह कार्य देकर बच्चों की सीख को उनके परिवेश से जोड़ा गया।"
-          </p>
-</div>
-</div>
-</div>
-</div>
-
-    <details class="concise-drawer">
+</details>
+      <details class="concise-drawer">
   <summary>
     <div>
       <div class="drawer-title">Ecosystem Diagnostic: Why Field Practices Diverged</div>
@@ -3696,7 +3805,7 @@
     </div>
 
     <!-- TAB 2: DIGITAL TEACHER TRAINING (DIKSHA) -->
-    <div id="tab-digital" class="tab-content">
+<div id="tab-digital" class="tab-content">
       <div class="panel" id="digital-kpi-panel" style="margin-top: 1.5rem;">
 <div class="panel-header" style="flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: flex-end;">
 <div>
@@ -4278,20 +4387,6 @@
           BTT (6,541), Subject Pedagogy (41,883), and CRO SRG (263). Filter by workshop above.
         </p>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
-        <div id="inperson-reach-visual" style="background: var(--surface); border: 1px solid var(--surface-border); border-radius: 14px; padding: 1rem; box-shadow: var(--shadow-card);">
-          <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.2rem;">Verified Reach by Workshop Track</div>
-          <div id="inperson-reach-chart-sub" style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.65rem;">Total verified records: 80,035 across BTT, STT &amp; CRO SRG</div>
-          <svg id="inperson-reach-chart-svg" viewBox="0 0 420 112" width="100%" height="112" style="display:block;"></svg>
-        </div>
-
-        <div id="inperson-practice-visual" style="background: var(--surface); border: 1px solid var(--surface-border); border-radius: 14px; padding: 1rem; box-shadow: var(--shadow-card);">
-          <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.2rem;">STT 24-25 Positive Ratings (% Rated C or D, 1 to 4 Scale)</div>
-          <div id="inperson-practice-chart-sub" style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.65rem;">50,864 survey records (corrected from bare A/B/C/D coding)</div>
-          <svg id="inperson-practice-chart-svg" viewBox="0 0 420 112" width="100%" height="112" style="display:block;"></svg>
-        </div>
-      </div>
-      
 
       <!-- IPT IMPACT VS GAPS + FORM COLUMNS EXPLORER + MISSING COLUMN RECOMMENDATIONS -->
       <div class="panel" id="ipt-audit-explorer-panel" style="margin-bottom: 1.5rem; border-top: 4px solid #D97706;">
@@ -4315,7 +4410,7 @@
               <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #FEE2E2; color: #991B1B; padding: 2px 7px; border-radius: 9999px;">Targets: MT 10pp | Teacher 15pp</span>
             </div>
             <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.5rem;">Only MT Maths (+12.9pp) beats target; Sci &amp; SSt lag sharply</div>
-            <svg id="ipt-gain-target-svg" viewBox="0 0 420 185" width="100%" style="height: auto; display: block;" role="img" aria-label="Pre-to-Post Gain vs Target bar chart for Master Trainers and Teachers">
+            <svg id="ipt-gain-target-svg" viewBox="0 0 460 185" width="100%" style="height: auto; display: block;" role="img" aria-label="Pre-to-Post Gain vs Target bar chart for Master Trainers and Teachers">
               <!-- Vertical grid & Target lines (0 to 16 pp -> x = 115 to 365, scale = 15.625 px/pp) -->
               <line x1="115" y1="12" x2="115" y2="162" stroke="#CBD5E1"/>
               <!-- 10pp MT Target line: 115 + 10*15.625 = 271 -->
@@ -4364,37 +4459,52 @@
               <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #DCFCE7; color: #166534; padding: 2px 7px; border-radius: 9999px;">n=50,864 STT | 217 BTT</span>
             </div>
             <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.5rem;">High satisfaction when launched; 22.6% of BTT batches never ran</div>
-            <svg id="ipt-sat-launch-svg" viewBox="0 0 420 185" width="100%" style="height: auto; display: block;" role="img" aria-label="STT Satisfaction and BTT Launch bar chart: 93.1%, 95.5%, 86.3%, 77.4%">
+            <svg id="ipt-sat-launch-svg" viewBox="0 0 460 185" width="100%" style="height: auto; display: block;" role="img" aria-label="STT Satisfaction and BTT Launch bar chart: 93.1%, 95.5%, 86.3%, 77.4%">
               <!-- Horizontal bars (0 to 100% -> x = 145 to 360, barW = 215) -->
               <!-- STT Satisfaction 93.1% -->
               <text x="0" y="34" font-size="11" font-weight="700" fill="#0F172A">STT Satisfaction</text>
               <rect x="145" y="21" width="215" height="18" rx="6" fill="#E2E8F0"/>
               <rect x="145" y="21" width="200" height="18" rx="6" fill="#059669"/>
-              <text x="368" y="34" font-size="11" font-weight="800" fill="#047857" font-family="monospace">93.1%</text>
+              <text x="365" y="34" font-size="11" font-weight="800" fill="#047857" font-family="monospace">93.1%</text>
 
               <!-- BTT Attendance 95.5% -->
               <text x="0" y="74" font-size="11" font-weight="700" fill="#0F172A">BTT Attendance</text>
               <rect x="145" y="61" width="215" height="18" rx="6" fill="#E2E8F0"/>
               <rect x="145" y="61" width="205" height="18" rx="6" fill="#0284C7"/>
-              <text x="368" y="74" font-size="11" font-weight="800" fill="#0369A1" font-family="monospace">95.5%</text>
+              <text x="365" y="74" font-size="11" font-weight="800" fill="#0369A1" font-family="monospace">95.5%</text>
 
               <!-- STT Venue Quality 86.3% -->
               <text x="0" y="114" font-size="11" font-weight="700" fill="#0F172A">STT Venue Rating</text>
               <rect x="145" y="101" width="215" height="18" rx="6" fill="#E2E8F0"/>
               <rect x="145" y="101" width="186" height="18" rx="6" fill="#0284C7"/>
-              <text x="368" y="114" font-size="11" font-weight="800" fill="#0369A1" font-family="monospace">86.3%</text>
+              <text x="365" y="114" font-size="11" font-weight="800" fill="#0369A1" font-family="monospace">86.3%</text>
 
               <!-- BTT Batches Launched 77.4% -->
               <text x="0" y="154" font-size="11" font-weight="700" fill="#991B1B">BTT Batches Ran</text>
               <rect x="145" y="141" width="215" height="18" rx="6" fill="#FEE2E2"/>
               <rect x="145" y="141" width="166" height="18" rx="6" fill="#D97706"/>
-              <text x="368" y="154" font-size="11" font-weight="800" fill="#B45309" font-family="monospace">77.4%</text>
+              <text x="365" y="154" font-size="11" font-weight="800" fill="#B45309" font-family="monospace">77.4%</text>
               <text x="145" y="175" font-size="9.5" font-weight="700" fill="#DC2626">Gap: 49 of 217 batches (22.6%) unlaunched; CRO SRG test 89.4%</text>
             </svg>
           </div>
         </div>
+      </div>
 
-        <!-- Collapsible Drawer: IPT Form Columns Explorer + 9 Recommended New Columns -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
+        <div id="inperson-reach-visual" style="background: var(--surface); border: 1px solid var(--surface-border); border-radius: 14px; padding: 1rem; box-shadow: var(--shadow-card);">
+          <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.2rem;">Verified Reach by Workshop Track</div>
+          <div id="inperson-reach-chart-sub" style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.65rem;">Total verified records: 80,035 across BTT, STT &amp; CRO SRG</div>
+          <svg id="inperson-reach-chart-svg" viewBox="0 0 420 112" width="100%" height="112" style="display:block;"></svg>
+        </div>
+
+        <div id="inperson-practice-visual" style="background: var(--surface); border: 1px solid var(--surface-border); border-radius: 14px; padding: 1rem; box-shadow: var(--shadow-card);">
+          <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.2rem;">STT 24-25 Positive Ratings (% Rated C or D, 1 to 4 Scale)</div>
+          <div id="inperson-practice-chart-sub" style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.65rem;">50,864 survey records (corrected from bare A/B/C/D coding)</div>
+          <svg id="inperson-practice-chart-svg" viewBox="0 0 420 112" width="100%" height="112" style="display:block;"></svg>
+        </div>
+      </div>
+
+      <!-- Collapsible Drawer: IPT Form Columns Explorer + 9 Recommended New Columns -->
         <details class="concise-drawer">
           <summary>
             <div>
@@ -4506,7 +4616,7 @@
         </div>
           </div>
         </details>
-      </div>
+      
 
     <details class="concise-drawer">
   <summary>
@@ -4593,7 +4703,15 @@
     </div>
   </div>
 </details>
-
+      <details class="concise-drawer">
+  <summary>
+    <div>
+      <div class="drawer-title">3-Year Teacher Feedback Themes & District Quadrant Analysis</div>
+      <div class="drawer-meta">Qualitative themes (EDS Study N=60) and 55-district quadrant scatter</div>
+    </div>
+    <span class="drawer-toggle"></span>
+  </summary>
+  <div class="drawer-body" style="padding-top: 0.85rem;">
 <div class="panel" id="qualitative-prediction-panel" style="margin-top: 1.5rem;">
 <div class="panel-header" style="flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: flex-start;">
 <div>
@@ -4801,8 +4919,7 @@ Predicts next-cycle teacher return from attendance and comment tags.
 </div>
 </div>
 
-<!-- District Fidelity vs Scale Quadrant Matrix (Expert Panel Addition) -->
-<div class="panel" style="margin-bottom: 1.5rem; border-left: 4px solid var(--blue-primary); background: var(--surface);">
+<!-- District Fidelity vs Scale Quadrant Matrix (Expert Panel Addition) -->\n<div class="panel" style="margin-bottom: 1.5rem; border-left: 4px solid var(--blue-primary); background: var(--surface);">
   <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
     <div>
       <div style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: var(--blue-subtle); color: var(--blue-primary); padding: 2px 7px; border-radius: 4px; display: inline-block; text-transform: uppercase;">EXPERT DIAGNOSTIC</div>
@@ -4851,8 +4968,9 @@ Action Steps for Peepul and Rajya Shiksha Kendra
 </div>
 </div>
 </div>
-
-    <details class="concise-drawer">
+  </div>
+</details>
+      <details class="concise-drawer">
   <summary>
     <div>
       <div class="drawer-title">Ecosystem Diagnostic: The Lecture Hall Trap</div>
@@ -5013,403 +5131,37 @@ Action Steps for Peepul and Rajya Shiksha Kendra
     </div>
 
     <!-- TAB 4: EXECUTIVE STRATEGY, RETENTION & STATE REPLICATION -->
-    <div id="tab-strategy" class="tab-content active">
-      
-    <!-- SECTION 1: STATEWIDE MACRO REACH -->
-    <div class="kpi-section">
-<!-- Group 1: Overall Reach & Teacher Retention -->
-<div class="kpi-group">
-<div class="kpi-group-header">
-<div class="kpi-group-title">
-<span class="kpi-group-badge badge-blue">Overall Reach</span>
-          Total Teachers Reached (AY 2022-23 to AY 2026-27)
-        </div>
-</div>
-<div class="kpi-grid">
-<div class="kpi-card" style="border-color: rgba(2, 132, 199, 0.4); background: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%);">
-<div class="kpi-label" style="color: var(--blue-primary); font-weight: 700;">Verified Government Teachers</div>
-<div class="kpi-value" id="kpi-total" style="color: var(--text-main);">228,143</div>
-<div class="kpi-meta" id="kpi-total-meta">Official government teachers with verified employee IDs</div>
-<div class="kpi-sparkline-wrap"><svg class="kpi-sparkline-svg" id="spark-kpi-total" viewBox="0 0 220 46"></svg></div>
-<div class="kpi-source-note" id="kpi-total-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: State HRMS Verified Database (AA1234 format)</div>
-</div>
-<div class="kpi-card">
-<div class="kpi-label" id="kpi-retained-label">Teachers in Multiple Years</div>
-<div class="kpi-value" id="kpi-retained" style="color: var(--blue-primary);">162,955</div>
-<div class="kpi-meta" id="kpi-retained-meta">79.2% of teachers participated in 2 or more school years.</div>
-<div class="kpi-sparkline-wrap"><svg class="kpi-sparkline-svg" id="spark-kpi-retained" viewBox="0 0 220 46"></svg></div>
-<div class="kpi-source-note" id="kpi-retained-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: 2022-2026 Academic Calendar Registry (79.2% multi-year retention)</div>
-</div>
-<div class="kpi-card">
-<div class="kpi-label" id="kpi-active-label">Active Teachers in Latest Full AY (2025-26)</div>
-<div class="kpi-value" id="kpi-active2026" style="color: var(--emerald-primary);">71,593</div>
-<div class="kpi-meta" id="kpi-active2026-meta">Teachers actively participating in the current school year.</div>
-<div class="kpi-sparkline-wrap"><svg class="kpi-sparkline-svg" id="spark-kpi-active2026" viewBox="0 0 220 46"></svg></div>
-<div class="kpi-source-note" id="kpi-active2026-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: 2025-2026 Active Training Logs &amp; Session Rosters</div>
-</div>
-<div class="kpi-card">
-<div class="kpi-label" id="kpi-districts-label">Districts Reached</div>
-<div class="kpi-value" id="kpi-districts">55 / 55</div>
-<div class="kpi-meta" id="kpi-districts-meta">All 55 districts in Madhya Pradesh have active teachers.</div>
-<div class="kpi-source-note" id="kpi-districts-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: 55 District Education Office (DEO) Administrative Boundaries</div>
-</div>
-</div>
-</div>
-<!-- Group 2: Online Courses vs In-Person Training -->
-<div class="kpi-group">
-<div class="kpi-group-header">
-<div class="kpi-group-title">
-<span class="kpi-group-badge badge-amber">Training Formats</span>
-          Online Courses and In-Person Training
-        </div>
-</div>
-<div class="kpi-grid">
-<div class="kpi-card">
-<div class="kpi-label" id="kpi-digital-label">Online Course Learners</div>
-<div class="kpi-value" id="kpi-digital" style="color: var(--blue-primary);">179,878</div>
-<div class="kpi-meta" id="kpi-digital-meta">Completed courses on DIKSHA like Mission Ankur, PSP, PLC.</div>
-<div class="kpi-sparkline-wrap"><svg class="kpi-sparkline-svg" id="spark-kpi-digital" viewBox="0 0 220 46"></svg></div>
-<div class="kpi-source-note" id="kpi-digital-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: DIKSHA Online Records Progress Exports (19 Courses)</div>
-</div>
-<div class="kpi-card">
-<div class="kpi-label" id="kpi-inperson-label">In-Person Workshop Attendees</div>
-<div class="kpi-value" id="kpi-inperson" style="color: var(--amber-primary);">80,035</div>
-<div class="kpi-meta" id="kpi-inperson-meta">Attended face-to-face training and cluster meetings.</div>
-<div class="kpi-sparkline-wrap"><svg class="kpi-sparkline-svg" id="spark-kpi-inperson" viewBox="0 0 220 46"></svg></div>
-<div class="kpi-source-note" id="kpi-inperson-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: RSK Face-to-Face Cluster &amp; State Workshop Records</div>
-</div>
-<div class="kpi-card">
-<div class="kpi-label" id="kpi-clss-label">Shaikshik Samwaad Attendees (CLSS)</div>
-<div class="kpi-value" id="kpi-clss" style="color: var(--emerald-primary);">54,238</div>
-<div class="kpi-meta" id="kpi-clss-meta">Teachers meeting monthly in school clusters.</div>
-<div class="kpi-sparkline-wrap"><svg class="kpi-sparkline-svg" id="spark-kpi-clss" viewBox="0 0 220 46"></svg></div>
-<div class="kpi-source-note" id="kpi-clss-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: 7 CLSS Monthly School Cluster Rounds (2025-2026)</div>
-</div>
-<div class="kpi-card">
-<div class="kpi-label" id="kpi-do-label">District Master Trainers (DO)</div>
-<div class="kpi-value" id="kpi-do" style="color: var(--purple-primary);">12,648</div>
-<div class="kpi-meta" id="kpi-do-meta">Unique verified master trainers across all 8 DO rounds (7,797 in AY 2026-27)</div>
-<div class="kpi-sparkline-wrap"><svg class="kpi-sparkline-svg" id="spark-kpi-do" viewBox="0 0 220 46"></svg></div>
-<div class="kpi-source-note" id="kpi-do-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: District Orientation (DO) Master Trainer Cadre Rosters</div>
-</div>
-</div>
-</div>
-<!-- Group 3: Teaching Quality & Teacher Feedback -->
-<div class="kpi-group">
-<div class="kpi-group-header">
-<div class="kpi-group-title">
-<span class="kpi-group-badge badge-emerald">Classroom Quality</span>
-          Teaching Quality and Teacher Feedback
-        </div>
-</div>
-<div class="kpi-grid">
-<div class="kpi-card">
-<div class="kpi-label" id="kpi-pedagogy-label">Pedagogy Quiz Score</div>
-<div class="kpi-value" id="kpi-pedagogy" style="color: var(--emerald-primary);">78.0%</div>
-<div class="kpi-meta" id="kpi-pedagogy-meta">Average score on classroom teaching questions.</div>
-<div class="kpi-source-note" id="kpi-pedagogy-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: 7 CLSS Monthly Cycle Pedagogy Evaluations (Avg: 78.0%)</div>
-</div>
-<div class="kpi-card" style="border: 1.5px solid #C084FC; background: #FAF5FF;">
-<span class="eds-badge" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.65rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; border: 1px solid #C084FC; padding: 2px 7px; border-radius: 9999px; margin-bottom: 4px; width: fit-content;">EDS Study (Separate Research, N=60)</span>
-<div class="kpi-label" id="kpi-feedback-label">Classroom Practice Observed</div>
-<div class="kpi-value" id="kpi-feedback" style="color: var(--purple-primary);">48.0%</div>
-<div class="kpi-meta" id="kpi-feedback-meta">Observed classroom teaching score from separate EDS study (N=60 teachers, 35 districts)</div>
-<div class="kpi-source-note" id="kpi-feedback-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #6B21A8; background: #F3E8FF; padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: Separate EDS Classroom Study (N=60 teachers, 103 items)</div>
-</div>
-<div class="kpi-card" style="border: 1.5px solid #C084FC; background: #FAF5FF;">
-<span class="eds-badge" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.65rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; border: 1px solid #C084FC; padding: 2px 7px; border-radius: 9999px; margin-bottom: 4px; width: fit-content;">EDS Study (Separate Research, N=60)</span>
-<div class="kpi-label" id="kpi-relevance-label">Practice Implementation Gap</div>
-<div class="kpi-value" id="kpi-relevance" style="color: var(--rose-primary);">-43.0%</div>
-<div class="kpi-meta" id="kpi-relevance-meta">91% self-reported utility vs 48.0% observed classroom practice in EDS study</div>
-<div class="kpi-source-note" id="kpi-relevance-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #6B21A8; background: #F3E8FF; padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: RSK Exit Survey (91%) vs Separate EDS Study (48.0%, N=60)</div>
-</div>
-<div class="kpi-card">
-<div class="kpi-label" id="kpi-multiprog-label">Teachers in 2 or More Programs</div>
-<div class="kpi-value" id="kpi-multiprog" style="color: var(--amber-primary);">169,852</div>
-<div class="kpi-meta" id="kpi-multiprog-meta">82.6% of teachers joined multiple programs.</div>
-<div class="kpi-source-note" id="kpi-multiprog-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: Cross-Intervention Deduped Participation Matrix (169k)</div>
-</div>
-</div>
-</div>
-
-<!-- Corrective Action Diagnostic: Bridging the Implementation Gap -->
-<div class="panel" style="margin-top: 1rem; margin-bottom: 0.5rem; background: #FFFBEB; border: 1px solid #FDE68A; border-left: 4px solid #D97706; border-radius: 10px; padding: 0.9rem 1.15rem;">
-  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.65rem;">
-    <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-      <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #FEF3C7; color: #92400E; padding: 2px 7px; border-radius: 9999px; border: 1px solid #FCD34D;">CORRECTIVE ACTION</span>
-      <span class="eds-badge" style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; border: 1px solid #C084FC; padding: 2px 8px; border-radius: 9999px;">EDS Study (Separate Research, N=60)</span>
-      <h3 style="margin: 0; font-size: 0.92rem; font-weight: 800; color: #78350F;">Closing the -43.0% Classroom Practice Gap (91% vs 48.0%)</h3>
-    </div>
-    <span style="font-size: 0.72rem; font-family: var(--font-mono); font-weight: 700; color: #92400E;">Target: 48.0% -> 75.0%</span>
-  </div>
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem;">
-    <div style="background: #FFFFFF; border: 1px solid #FDE68A; border-radius: 8px; padding: 0.65rem 0.85rem;">
-      <div style="font-size: 0.74rem; font-weight: 800; color: #B45309; margin-bottom: 0.15rem;">1. Cap Batches at 30 to 35</div>
-      <div style="font-size: 0.75rem; color: #451A03;">45 min peer rehearsal to lift Sci (+2.6pp) and SSt (+1.6pp).</div>
-    </div>
-    <div style="background: #FFFFFF; border: 1px solid #FDE68A; border-radius: 8px; padding: 0.65rem 0.85rem;">
-      <div style="font-size: 0.74rem; font-weight: 800; color: #B45309; margin-bottom: 0.15rem;">2. Monthly CLSS Refresh</div>
-      <div style="font-size: 0.75rem; color: #451A03;">Practice decays 50% in 18 days without cluster coaching.</div>
-    </div>
-    <div style="background: #FFFFFF; border: 1px solid #FDE68A; border-radius: 8px; padding: 0.65rem 0.85rem;">
-      <div style="font-size: 0.74rem; font-weight: 800; color: #B45309; margin-bottom: 0.15rem;">3. Observe Classrooms</div>
-      <div style="font-size: 0.75rem; color: #451A03;">Verify safe climate and TLM use with the 103-item rubric.</div>
-    </div>
-  </div>
-</div>
-</div>
-      <div class="panel" id="macro-panel">
-<div class="panel-header" style="flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: flex-end;">
-<div>
-<div class="panel-title" id="progressTitle">Teachers Trained Each Academic Year (AY 2022-23 to AY 2026-27)</div>
-<div class="panel-desc" id="progressSubtitle">Active teachers each year and total teachers reached so far across the state.</div>
-</div>
-<div class="chart-filter-nav" id="chartFilterNav">
-<button class="filter-tab active" data-filter="ALL" onclick="setChartFilter('ALL')">All Interventions</button>
-<button class="filter-tab" data-filter="DIGITAL" onclick="setChartFilter('DIGITAL')">Digital Courses (2022-2026)</button>
-<button class="filter-tab" data-filter="CLSS" onclick="setChartFilter('CLSS')">CLSS Sessions (12 Rounds)</button>
-<button class="filter-tab" data-filter="DO" onclick="setChartFilter('DO')">DO Orientations (12 Rounds)</button>
-</div>
-</div>
-<div class="macro-wrap" style="position: relative;">
-<div id="chartTooltip"></div>
-<svg class="macro-svg" id="macroSvg" preserveaspectratio="none" viewbox="0 0 1200 300">
-<defs>
-<filter height="140%" id="curveGlow" width="140%" x="-20%" y="-20%">
-<fedropshadow dx="0" dy="4" flood-color="#0284C7" flood-opacity="0.25" stddeviation="4"></fedropshadow>
-</filter>
-<lineargradient id="lightAreaGrad" x1="0" x2="0" y1="0" y2="1">
-<stop offset="0%" stop-color="#0284C7" stop-opacity="0.4"></stop>
-<stop offset="100%" stop-color="#0284C7" stop-opacity="0.0"></stop>
-</lineargradient>
-</defs>
-<!-- Y Axis Guidelines -->
-<line stroke="#E2E8F0" stroke-dasharray="4" stroke-width="1" x1="80" x2="1140" y1="30" y2="30"></line>
-<line stroke="#E2E8F0" stroke-dasharray="4" stroke-width="1" x1="80" x2="1140" y1="103" y2="103"></line>
-<line stroke="#E2E8F0" stroke-dasharray="4" stroke-width="1" x1="80" x2="1140" y1="176" y2="176"></line>
-<line stroke="#CBD5E1" stroke-width="1.5" x1="80" x2="1140" y1="250" y2="250"></line>
-<!-- Y Axis Labels -->
-<text fill="#94A3B8" font-family="JetBrains Mono" font-size="11" text-anchor="end" x="65" y="34">400k</text>
-<text fill="#94A3B8" font-family="JetBrains Mono" font-size="11" text-anchor="end" x="65" y="107">260k</text>
-<text fill="#94A3B8" font-family="JetBrains Mono" font-size="11" text-anchor="end" x="65" y="180">130k</text>
-<text fill="#94A3B8" font-family="JetBrains Mono" font-size="11" text-anchor="end" x="65" y="254">0</text>
-<!-- Cumulative Area & Line -->
-<path class="macro-area" d="" id="cumArea"></path>
-<path class="macro-line" d="" filter="url(#curveGlow)" id="cumPath"></path>
-<!-- Bars & Nodes Groups -->
-<g id="barsGroup"></g>
-<g id="nodesGroup"></g>
-</svg>
-</div>
-</div>
-
-      <div class="panel" id="monthly-timeline-panel" style="margin-top: 1.5rem;">
-<div class="panel-header" style="flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: flex-end;">
-<div>
-<div class="panel-title">Monthly Participation Trends Across Interventions (AY 2022-23 to AY 2026-27)</div>
-<div class="panel-desc">Month-by-month teacher participation across online courses, cluster meetings, and teacher workshops.</div>
-</div>
-<div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
-<!-- Mode Switch: Monthly vs Cumulative -->
-<div class="segmented-control" style="background: var(--surface-subtle); padding: 3px; border-radius: 9999px; border: 1px solid var(--surface-border); display: inline-flex;">
-<button class="seg-btn active" id="btnModeMonthly" onclick="setMonthlyViewMode('monthly')">Monthly Count</button>
-<button class="seg-btn" id="btnModeCumulative" onclick="setMonthlyViewMode('cumulative')">Cumulative Reach</button>
-</div>
-</div>
-</div>
-<!-- Dynamic Legend with Click-to-Toggle -->
-<div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem; font-size: 0.8rem; font-family: var(--font-mono);">
-<div class="timeline-legend-item" id="leg-digital" onclick="toggleTimelineSeries('digital')" style="display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; padding: 4px 10px; border-radius: 6px; border: 1px solid #BAE6FD; background: #F0F9FF; transition: all 0.2s;">
-<span style="width: 10px; height: 10px; border-radius: 50%; background: #0284C7; display: inline-block;"></span>
-<span style="font-weight: 700; color: #0369A1;">Digital Courses</span>
-<span id="badge-count-digital" style="font-size: 0.72rem; color: #0284C7;">(727.6k total)</span>
-</div>
-<div class="timeline-legend-item" id="leg-clss" onclick="toggleTimelineSeries('clss')" style="display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; padding: 4px 10px; border-radius: 6px; border: 1px solid #DDD6FE; background: #F5F3FF; transition: all 0.2s;">
-<span style="width: 10px; height: 10px; border-radius: 50%; background: #8B5CF6; display: inline-block;"></span>
-<span style="font-weight: 700; color: #6D28D9;">Shaikshik Samwaad (CLSS)</span>
-<span id="badge-count-clss" style="font-size: 0.72rem; color: #8B5CF6;">(252.2k total)</span>
-</div>
-<div class="timeline-legend-item" id="leg-pedagogy" onclick="toggleTimelineSeries('pedagogy')" style="display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; padding: 4px 10px; border-radius: 6px; border: 1px solid #A7F3D0; background: #ECFDF5; transition: all 0.2s;">
-<span style="width: 10px; height: 10px; border-radius: 50%; background: #10B981; display: inline-block;"></span>
-<span style="font-weight: 700; color: #047857;">General &amp; Subject Pedagogy</span>
-<span id="badge-count-pedagogy" style="font-size: 0.72rem; color: #10B981;">(48.4k total)</span>
-</div>
-<div class="timeline-legend-item" id="leg-srg" onclick="toggleTimelineSeries('srg')" style="display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; padding: 4px 10px; border-radius: 6px; border: 1px solid #FDE68A; background: #FFFBEB; transition: all 0.2s;">
-<span style="width: 10px; height: 10px; border-radius: 50%; background: #F59E0B; display: inline-block;"></span>
-<span style="font-weight: 700; color: #B45309;">CRO SRG Trainers</span>
-<span id="badge-count-srg" style="font-size: 0.72rem; color: #F59E0B;">(263 total)</span>
-</div>
-</div>
-<!-- Responsive SVG Multi-Line Chart Canvas -->
-<div style="position: relative; width: 100%; height: 360px; background: #FFFFFF; border-radius: 10px; border: 1px solid var(--surface-border); padding: 10px; box-sizing: border-box; overflow: visible;">
-<div id="monthlyChartTooltip" style="position: absolute; display: none; background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(8px); color: #FFFFFF; padding: 8px 12px; border-radius: 8px; font-size: 0.78rem; font-family: var(--font-mono); pointer-events: none; z-index: 50; box-shadow: 0 4px 16px rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.15); min-width: 170px;"></div>
-<svg id="monthlyTimelineSvg" preserveaspectratio="none" style="width: 100%; height: 100%; display: block;" viewbox="0 0 1100 320">
-<defs>
-<filter height="140%" id="lineGlow" width="140%" x="-20%" y="-20%">
-<fedropshadow dx="0" dy="2" flood-opacity="0.25" stddeviation="3"></fedropshadow>
-</filter>
-<lineargradient id="digitalAreaGrad" x1="0" x2="0" y1="0" y2="1">
-<stop offset="0%" stop-color="#0284C7" stop-opacity="0.18"></stop>
-<stop offset="100%" stop-color="#0284C7" stop-opacity="0.0"></stop>
-</lineargradient>
-</defs>
-<!-- Grid & Axes rendered by JS -->
-<g id="monthlyGridGroup"></g>
-<!-- Paths rendered by JS -->
-<path d="" fill="url(#digitalAreaGrad)" id="pathAreaDigital"></path>
-<path d="" fill="none" filter="url(#lineGlow)" id="pathLineDigital" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-<path d="" fill="none" filter="url(#lineGlow)" id="pathLineClss" stroke="#8B5CF6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-<path d="" fill="none" filter="url(#lineGlow)" id="pathLinePedagogy" stroke="#10B981" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-<path d="" fill="none" filter="url(#lineGlow)" id="pathLineSrg" stroke="#F59E0B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-<!-- Nodes rendered by JS -->
-<g id="monthlyNodesGroup"></g>
-<!-- Vertical Tracking Line -->
-<line id="monthlyTrackingLine" stroke="#94A3B8" stroke-dasharray="3 3" stroke-width="1.2" style="display: none;" x1="0" x2="0" y1="25" y2="275"></line>
-<rect fill="transparent" height="250" id="monthlyOverlayRect" style="cursor: crosshair;" width="1005" x="65" y="25"></rect>
-</svg>
-</div>
-<!-- Milestone Notes Bar below chart -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-top: 1rem; font-size: 0.75rem; color: var(--text-body);">
-<div style="background: var(--surface-subtle); padding: 8px 12px; border-radius: 6px; border-left: 3px solid #0284C7;">
-<strong>Dec 2022 to Mar 2023:</strong> Peak foundational online training with 259,537 completions in Mission Ankur Course 1.
+<div id="tab-strategy" class="tab-content active">
+      <div class="kpi-grid-4">
+      <div class="kpi-card" style="border-color: rgba(2, 132, 199, 0.35); background: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%);">
+        <div class="kpi-label" style="color: var(--blue-primary); font-weight: 700;">Verified Government Teachers</div>
+        <div class="kpi-value" id="kpi-total" style="color: var(--text-main);">228,143</div>
+        <div class="kpi-meta" id="kpi-total-meta">Official government teachers with verified employee IDs</div>
+        <div class="kpi-sparkline-wrap"><svg class="kpi-sparkline-svg" id="spark-kpi-total" viewBox="0 0 220 46"></svg></div>
       </div>
-<div style="background: var(--surface-subtle); padding: 8px 12px; border-radius: 6px; border-left: 3px solid #10B981;">
-<strong>Nov 2023 &amp; Jul 2024:</strong> State pedagogy workshops conducted face-to-face across 48,437 verified teachers.
+      <div class="kpi-card">
+        <div class="kpi-label" id="kpi-retained-label">Teachers in Multiple Years</div>
+        <div class="kpi-value" id="kpi-retained" style="color: var(--blue-primary);">162,955</div>
+        <div class="kpi-meta" id="kpi-retained-meta">79.2% participated in 2 or more school years</div>
+        <div class="kpi-sparkline-wrap"><svg class="kpi-sparkline-svg" id="spark-kpi-retained" viewBox="0 0 220 46"></svg></div>
       </div>
-<div style="background: var(--surface-subtle); padding: 8px 12px; border-radius: 6px; border-left: 3px solid #8B5CF6;">
-<strong>Sep 2024 to Nov 2026:</strong> 12 cluster dialogue cycles deployed statewide (4 rounds in AY 2024-25, 5 in AY 2025-26, and 2 in AY 2026-27), engaging 252,226 total session attendees.
+      <div class="kpi-card">
+        <div class="kpi-label" id="kpi-digital-label">Online Course Learners</div>
+        <div class="kpi-value" id="kpi-digital" style="color: var(--blue-primary);">179,878</div>
+        <div class="kpi-meta" id="kpi-digital-meta">Completed DIKSHA courses (Mission Ankur, PSP, PLC)</div>
+        <div class="kpi-sparkline-wrap"><svg class="kpi-sparkline-svg" id="spark-kpi-digital" viewBox="0 0 220 46"></svg></div>
       </div>
-<div style="background: var(--surface-subtle); padding: 8px 12px; border-radius: 6px; border-left: 3px solid #F59E0B;">
-<strong>Aug 2024:</strong> 263 CRO SRG master trainers certified across Batches 1 to 7 to facilitate cluster dialogues.
-      </div>
-</div>
-</div>
-
-    <div class="panel" id="district-55-scorecard-panel" style="margin-bottom: 1.5rem; border-top: 4px solid #0284C7;">
-      <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: flex-start;">
-        <div>
-          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
-            <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #E0F2FE; color: #0284C7; padding: 2px 7px; border-radius: 4px; border: 1px solid #BAE6FD;">ALL 55 DISTRICTS LIVE</span>
-            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Observed Attendance, Retention &amp; DO-to-CLSS Cascade Fidelity</span>
-          </div>
-          <div class="panel-title">All 55 Districts: Overall Training &amp; Cascade Scorecard (2022 to Nov 2026)</div>
-          <div class="panel-desc">Live verified counts across all 55 administrative districts combining multi-year online completion rates with August, September, and November 2026 cluster and district orientation data.</div>
-        </div>
-        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-          <input type="text" id="dist55SearchInput" oninput="render55DistrictScorecard()" placeholder="Search district..." style="padding: 5px 10px; border-radius: 6px; border: 1px solid var(--surface-border); font-size: 0.78rem; width: 165px; outline: none; background: #FFFFFF;">
-          <select id="dist55SortSelect" onchange="render55DistrictScorecard()" style="padding: 5px 10px; border-radius: 6px; border: 1px solid var(--surface-border); font-size: 0.78rem; font-weight: 700; color: var(--text-main); background: #FFFFFF; cursor: pointer;">
-            <option value="ay26_clss">Sort: AY 26-27 CLSS Reach</option>
-            <option value="nov26_clss">Sort: Nov 2026 Attendance</option>
-            <option value="sep_nov_ret">Sort: Sep-to-Nov Return %</option>
-            <option value="dep_fidelity">Sort: Nov DO Deployment Fidelity %</option>
-            <option value="dig_comp_rate">Sort: Digital Completion %</option>
-            <option value="district">Sort: District Name (A-Z)</option>
-          </select>
-          <button type="button" class="dl-btn" onclick="download55DistrictScorecardXlsx()" style="font-size: 0.76rem; padding: 5px 11px;">
-            Download 55 Districts (.xlsx)
-          </button>
-        </div>
-      </div>
-
-      <!-- Summary Strip -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin: 0.85rem 0 1rem;">
-        <div style="background: var(--surface-subtle); padding: 0.8rem 0.95rem; border-radius: 8px; border-left: 4px solid #0284C7;">
-          <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">District Reporting Coverage</div>
-          <div style="font-size: 1.35rem; font-weight: 800; color: #0284C7; font-family: var(--font-mono); margin: 2px 0;">55 / 55</div>
-          <div style="font-size: 0.72rem; color: var(--text-body);">Every administrative district (including Mauganj, Maihar, Pandhurna, Niwari) active in Nov 2026.</div>
-        </div>
-        <div style="background: var(--surface-subtle); padding: 0.8rem 0.95rem; border-radius: 8px; border-left: 4px solid #059669;">
-          <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Top Nov Deployment Fidelity</div>
-          <div id="dist55TopFidelityVal" style="font-size: 1.35rem; font-weight: 800; color: #059669; font-family: var(--font-mono); margin: 2px 0;">--</div>
-          <div id="dist55TopFidelitySub" style="font-size: 0.72rem; color: var(--text-body);">Highest district share of DO trainers leading Nov clusters.</div>
-        </div>
-        <div style="background: var(--surface-subtle); padding: 0.8rem 0.95rem; border-radius: 8px; border-left: 4px solid #D97706;">
-          <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Lowest Nov Deployment Fidelity</div>
-          <div id="dist55LowFidelityVal" style="font-size: 1.35rem; font-weight: 800; color: #D97706; font-family: var(--font-mono); margin: 2px 0;">--</div>
-          <div id="dist55LowFidelitySub" style="font-size: 0.72rem; color: var(--text-body);">District needing immediate DO-to-cluster deployment follow-up.</div>
-        </div>
-      </div>
-
-      <!-- Scrollable 55-District Table -->
-      <div style="max-height: 430px; overflow-y: auto; border: 1px solid var(--surface-border); border-radius: 8px; background: #FFFFFF;">
-        <table style="width: 100%; border-collapse: collapse; font-size: 0.78rem; text-align: left;">
-          <thead style="position: sticky; top: 0; z-index: 5; background: var(--surface-subtle); border-bottom: 2px solid var(--surface-border);">
-            <tr style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">
-              <th style="padding: 9px 10px;">#</th>
-              <th style="padding: 9px 10px;">District</th>
-              <th style="padding: 9px 10px; text-align: right;">AY 26-27 CLSS</th>
-              <th style="padding: 9px 10px; text-align: right;">Nov 26 CLSS</th>
-              <th style="padding: 9px 10px; text-align: right;">Sep-Nov Return</th>
-              <th style="padding: 9px 10px; text-align: right;">Nov DO Cadre</th>
-              <th style="padding: 9px 10px; text-align: right;">Nov Deploy Fidelity</th>
-              <th style="padding: 9px 10px; text-align: right;">Nov Cert. Rate</th>
-              <th style="padding: 9px 10px; text-align: right;">Digital Comp. %</th>
-            </tr>
-          </thead>
-          <tbody id="dist55ScorecardBody"></tbody>
-        </table>
+      <div class="kpi-card">
+        <div class="kpi-label" id="kpi-active-label">Active in Latest Full AY (2025-26)</div>
+        <div class="kpi-value" id="kpi-active2026" style="color: var(--emerald-primary);">71,593</div>
+        <div class="kpi-meta" id="kpi-active2026-meta">Teachers actively participating in 2025-26</div>
+        <div class="kpi-sparkline-wrap"><svg class="kpi-sparkline-svg" id="spark-kpi-active2026" viewBox="0 0 220 46"></svg></div>
       </div>
     </div>
 
-    <div class="panel" style="margin-top: 1.5rem; border-top: 4px solid var(--purple-primary);">
-      <div class="panel-header">
-        <div>
-          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
-            <span class="eds-badge" style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; padding: 2px 8px; border-radius: 9999px; border: 1px solid #C084FC;">EDS Study (Separate Research, N=60)</span>
-            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Ecosystem Diagnostic Study | N=60 Teachers Across 35 Districts</span>
-          </div>
-          <div class="panel-title">The STEM vs. Humanities Execution Divide</div>
-          <div class="panel-desc">Why math and science teachers adopt classroom practices at 87.5%, while language and social science collapse to 0%.</div>
-        </div>
-      </div>
-      
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
-        <!-- Maths & Science Card -->
-        <div style="background: var(--surface); border: 1px solid var(--emerald-border); border-radius: 10px; padding: 1.1rem; box-shadow: var(--shadow-card);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-            <span style="font-size: 0.82rem; font-weight: 800; color: var(--emerald-primary);">MATHS &amp; SCIENCE (STEM)</span>
-            <span style="font-size: 0.75rem; font-family: var(--font-mono); font-weight: 800; background: var(--emerald-subtle); color: var(--emerald-primary); padding: 2px 8px; border-radius: 9999px;">87.5% Adoption</span>
-          </div>
-          <div style="font-size: 0.8rem; color: var(--text-body); line-height: 1.5; margin-bottom: 0.75rem;">
-            Teachers achieve high classroom fidelity (7 out of 8 active teachers) because modules use concrete manipulatives like fraction paper folding, geometry cut-outs, and structured 20-minute practice blocks.
-          </div>
-          <div style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--text-muted); background: var(--surface-subtle); padding: 6px 10px; border-radius: 6px;">
-            Core Tool: Bhinna Paper Activity (95% teacher recall)
-          </div>
-        </div>
-
-        <!-- Humanities Card -->
-        <div style="background: var(--surface); border: 1px solid var(--rose-border); border-radius: 10px; padding: 1.1rem; box-shadow: var(--shadow-card);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-            <span style="font-size: 0.82rem; font-weight: 800; color: var(--rose-primary);">HINDI &amp; SOCIAL SCIENCE (HUMANITIES)</span>
-            <span style="font-size: 0.75rem; font-family: var(--font-mono); font-weight: 800; background: var(--rose-subtle); color: var(--rose-primary); padding: 2px 8px; border-radius: 9999px;">0% to 18.2% Adoption</span>
-          </div>
-          <div style="font-size: 0.8rem; color: var(--text-body); line-height: 1.5; margin-bottom: 0.75rem;">
-            Classroom execution collapses (0 out of 5 combined Hindi teachers applied lesson plans). Modules rely on open-ended group discussions, which teachers abandon when managing crowded multi-grade rooms.
-          </div>
-          <div style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--text-muted); background: var(--surface-subtle); padding: 6px 10px; border-radius: 6px;">
-            Core Friction: Open-ended discussions fail in multi-grade rooms
-          </div>
-        </div>
-
-        <!-- Strategic Solution Card -->
-        <div style="background: var(--surface); border: 1px solid var(--blue-border); border-radius: 10px; padding: 1.1rem; box-shadow: var(--shadow-card);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-            <span style="font-size: 0.82rem; font-weight: 800; color: var(--blue-primary);">REQUIRED STATE MEASURE</span>
-            <span style="font-size: 0.75rem; font-family: var(--font-mono); font-weight: 800; background: var(--blue-subtle); color: var(--blue-primary); padding: 2px 8px; border-radius: 9999px;">Actionable Fix</span>
-          </div>
-          <div style="font-size: 0.8rem; color: var(--text-body); line-height: 1.5; margin-bottom: 0.75rem;">
-            Do not broadcast more lecture videos. Provide Hindi and Social Science teachers with printed 15-minute structured dialogue cards and turn-taking prompt kits, replicating the tactile structure of STEM kits.
-          </div>
-          <div style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--text-muted); background: var(--surface-subtle); padding: 6px 10px; border-radius: 6px;">
-            Projected Adoption Gain: +69.3% in Humanities
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-    <!-- SECTION 1B: 3-WAY TEACHER REACH VENN DIAGRAM (211,546 VERIFIED TEACHERS) -->
+      <!-- Hero Row: 3-Way Venn Diagram + Monthly Participation Timeline -->
+      <div class="hero-two-col">
+        <!-- SECTION 1B: 3-WAY TEACHER REACH VENN DIAGRAM (211,546 VERIFIED TEACHERS) -->
     <div class="panel" id="venn-reach-panel" style="margin-bottom: 1.5rem; border-top: 4px solid #0284C7;">
       <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: flex-start;">
         <div>
@@ -5426,7 +5178,7 @@ Action Steps for Peepul and Rajya Shiksha Kendra
         </div>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.25rem; align-items: center; margin-top: 0.75rem;">
+      <div style="display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-top: 0.75rem;">
         <!-- Clean 3-Circle SVG Venn Diagram -->
         <div style="background: #F8FAFC; border: 1px solid var(--surface-border); border-radius: 12px; padding: 0.75rem; text-align: center;">
           <svg id="reach-venn-svg" viewBox="0 0 560 400" width="100%" style="max-width: 540px; height: auto; display: block; margin: 0 auto;" role="img" aria-label="Three-way Venn diagram of 211,546 verified teachers across Digital, CLSS, and In-Person training">
@@ -5563,8 +5315,91 @@ Action Steps for Peepul and Rajya Shiksha Kendra
         </div>
       </div>
     </div>
+        <div class="panel" id="monthly-timeline-panel" style="margin-top: 1.5rem;">
+<div class="panel-header" style="flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: flex-end;">
+<div>
+<div class="panel-title">Monthly Participation Trends Across Interventions (AY 2022-23 to AY 2026-27)</div>
+<div class="panel-desc">Month-by-month teacher participation across online courses, cluster meetings, and teacher workshops.</div>
+</div>
+<div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+<!-- Mode Switch: Monthly vs Cumulative -->
+<div class="segmented-control" style="background: var(--surface-subtle); padding: 3px; border-radius: 9999px; border: 1px solid var(--surface-border); display: inline-flex;">
+<button class="seg-btn active" id="btnModeMonthly" onclick="setMonthlyViewMode('monthly')">Monthly Count</button>
+<button class="seg-btn" id="btnModeCumulative" onclick="setMonthlyViewMode('cumulative')">Cumulative Reach</button>
+</div>
+</div>
+</div>
+<!-- Dynamic Legend with Click-to-Toggle -->
+<div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem; font-size: 0.8rem; font-family: var(--font-mono);">
+<div class="timeline-legend-item" id="leg-digital" onclick="toggleTimelineSeries('digital')" style="display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; padding: 4px 10px; border-radius: 6px; border: 1px solid #BAE6FD; background: #F0F9FF; transition: all 0.2s;">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #0284C7; display: inline-block;"></span>
+<span style="font-weight: 700; color: #0369A1;">Digital Courses</span>
+<span id="badge-count-digital" style="font-size: 0.72rem; color: #0284C7;">(727.6k total)</span>
+</div>
+<div class="timeline-legend-item" id="leg-clss" onclick="toggleTimelineSeries('clss')" style="display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; padding: 4px 10px; border-radius: 6px; border: 1px solid #DDD6FE; background: #F5F3FF; transition: all 0.2s;">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #8B5CF6; display: inline-block;"></span>
+<span style="font-weight: 700; color: #6D28D9;">Shaikshik Samwaad (CLSS)</span>
+<span id="badge-count-clss" style="font-size: 0.72rem; color: #8B5CF6;">(252.2k total)</span>
+</div>
+<div class="timeline-legend-item" id="leg-pedagogy" onclick="toggleTimelineSeries('pedagogy')" style="display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; padding: 4px 10px; border-radius: 6px; border: 1px solid #A7F3D0; background: #ECFDF5; transition: all 0.2s;">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #10B981; display: inline-block;"></span>
+<span style="font-weight: 700; color: #047857;">General &amp; Subject Pedagogy</span>
+<span id="badge-count-pedagogy" style="font-size: 0.72rem; color: #10B981;">(48.4k total)</span>
+</div>
+<div class="timeline-legend-item" id="leg-srg" onclick="toggleTimelineSeries('srg')" style="display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; padding: 4px 10px; border-radius: 6px; border: 1px solid #FDE68A; background: #FFFBEB; transition: all 0.2s;">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #F59E0B; display: inline-block;"></span>
+<span style="font-weight: 700; color: #B45309;">CRO SRG Trainers</span>
+<span id="badge-count-srg" style="font-size: 0.72rem; color: #F59E0B;">(263 total)</span>
+</div>
+</div>
+<!-- Responsive SVG Multi-Line Chart Canvas -->
+<div style="position: relative; width: 100%; height: 270px; background: #FFFFFF; border-radius: 10px; border: 1px solid var(--surface-border); padding: 10px; box-sizing: border-box; overflow: visible;">
+<div id="monthlyChartTooltip" style="position: absolute; display: none; background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(8px); color: #FFFFFF; padding: 8px 12px; border-radius: 8px; font-size: 0.78rem; font-family: var(--font-mono); pointer-events: none; z-index: 50; box-shadow: 0 4px 16px rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.15); min-width: 170px;"></div>
+<svg id="monthlyTimelineSvg" preserveaspectratio="none" style="width: 100%; height: 100%; display: block;" viewbox="0 0 1100 320">
+<defs>
+<filter height="140%" id="lineGlow" width="140%" x="-20%" y="-20%">
+<fedropshadow dx="0" dy="2" flood-opacity="0.25" stddeviation="3"></fedropshadow>
+</filter>
+<lineargradient id="digitalAreaGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0284C7" stop-opacity="0.18"></stop>
+<stop offset="100%" stop-color="#0284C7" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid & Axes rendered by JS -->
+<g id="monthlyGridGroup"></g>
+<!-- Paths rendered by JS -->
+<path d="" fill="url(#digitalAreaGrad)" id="pathAreaDigital"></path>
+<path d="" fill="none" filter="url(#lineGlow)" id="pathLineDigital" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="" fill="none" filter="url(#lineGlow)" id="pathLineClss" stroke="#8B5CF6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="" fill="none" filter="url(#lineGlow)" id="pathLinePedagogy" stroke="#10B981" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="" fill="none" filter="url(#lineGlow)" id="pathLineSrg" stroke="#F59E0B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<!-- Nodes rendered by JS -->
+<g id="monthlyNodesGroup"></g>
+<!-- Vertical Tracking Line -->
+<line id="monthlyTrackingLine" stroke="#94A3B8" stroke-dasharray="3 3" stroke-width="1.2" style="display: none;" x1="0" x2="0" y1="25" y2="275"></line>
+<rect fill="transparent" height="250" id="monthlyOverlayRect" style="cursor: crosshair;" width="1005" x="65" y="25"></rect>
+</svg>
+</div>
+<!-- Milestone Notes Bar below chart -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-top: 1rem; font-size: 0.75rem; color: var(--text-body);">
+<div style="background: var(--surface-subtle); padding: 8px 12px; border-radius: 6px; border-left: 3px solid #0284C7;">
+<strong>Dec 2022 to Mar 2023:</strong> Peak foundational online training with 259,537 completions in Mission Ankur Course 1.
+      </div>
+<div style="background: var(--surface-subtle); padding: 8px 12px; border-radius: 6px; border-left: 3px solid #10B981;">
+<strong>Nov 2023 &amp; Jul 2024:</strong> State pedagogy workshops conducted face-to-face across 48,437 verified teachers.
+      </div>
+<div style="background: var(--surface-subtle); padding: 8px 12px; border-radius: 6px; border-left: 3px solid #8B5CF6;">
+<strong>Sep 2024 to Nov 2026:</strong> 12 cluster dialogue cycles deployed statewide (4 rounds in AY 2024-25, 5 in AY 2025-26, and 2 in AY 2026-27), engaging 252,226 total session attendees.
+      </div>
+<div style="background: var(--surface-subtle); padding: 8px 12px; border-radius: 6px; border-left: 3px solid #F59E0B;">
+<strong>Aug 2024:</strong> 263 CRO SRG master trainers certified across Batches 1 to 7 to facilitate cluster dialogues.
+      </div>
+</div>
+</div>
+      </div>
 
-    <!-- SECTION 1C: NEXT ANNUAL YEAR ACTION POINTS (AY 2027-28) -->
+      <!-- Compact 4-Card Priority Scorecard -->
+      <!-- SECTION 1C: NEXT ANNUAL YEAR ACTION POINTS (AY 2027-28) -->
     <div class="panel" id="next-year-action-panel" style="margin-bottom: 1.5rem; border-top: 4px solid #059669;">
       <div class="panel-header" style="flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center;">
         <div>
@@ -5612,7 +5447,253 @@ Action Steps for Peepul and Rajya Shiksha Kendra
       </div>
     </div>
 
-    <!-- SECTION 2: MASTER SLICER DRILLDOWN -->
+      <!-- Collapsed Drawers for Dense Tables, Simulators & Deep-Dives -->
+      <details class="concise-drawer">
+  <summary>
+    <div>
+      <div class="drawer-title">More Reach, Format & Classroom Quality Metrics (EDS Study N=60)</div>
+      <div class="drawer-meta">Districts, In-Person, CLSS, DO, Pedagogy Quiz, EDS Practice Gap & Corrective Action</div>
+    </div>
+    <span class="drawer-toggle"></span>
+  </summary>
+  <div class="drawer-body" style="padding-top: 0.85rem;">
+<div class="kpi-card" style="margin-bottom: 0.75rem;">
+        <div class="kpi-label" id="kpi-districts-label">Districts Reached</div>
+        <div class="kpi-value" id="kpi-districts">55 / 55</div>
+        <div class="kpi-meta" id="kpi-districts-meta">All 55 districts in Madhya Pradesh have active teachers.</div>
+      </div>\n<!-- Group 2: Online Courses vs In-Person Training -->
+<div class="kpi-group">
+<div class="kpi-group-header">
+<div class="kpi-group-title">
+<span class="kpi-group-badge badge-amber">Training Formats</span>
+          Online Courses and In-Person Training
+        </div>
+</div>
+<div class="kpi-grid">
+<div class="kpi-card">
+<div class="kpi-label" id="kpi-digital-label">Online Course Learners</div>
+<div class="kpi-value" id="kpi-digital" style="color: var(--blue-primary);">179,878</div>
+<div class="kpi-meta" id="kpi-digital-meta">Completed courses on DIKSHA like Mission Ankur, PSP, PLC.</div>
+<div class="kpi-sparkline-wrap"><svg class="kpi-sparkline-svg" id="spark-kpi-digital" viewBox="0 0 220 46"></svg></div>
+<div class="kpi-source-note" id="kpi-digital-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: DIKSHA Online Records Progress Exports (19 Courses)</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label" id="kpi-inperson-label">In-Person Workshop Attendees</div>
+<div class="kpi-value" id="kpi-inperson" style="color: var(--amber-primary);">80,035</div>
+<div class="kpi-meta" id="kpi-inperson-meta">Attended face-to-face training and cluster meetings.</div>
+<div class="kpi-sparkline-wrap"><svg class="kpi-sparkline-svg" id="spark-kpi-inperson" viewBox="0 0 220 46"></svg></div>
+<div class="kpi-source-note" id="kpi-inperson-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: RSK Face-to-Face Cluster &amp; State Workshop Records</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label" id="kpi-clss-label">Shaikshik Samwaad Attendees (CLSS)</div>
+<div class="kpi-value" id="kpi-clss" style="color: var(--emerald-primary);">54,238</div>
+<div class="kpi-meta" id="kpi-clss-meta">Teachers meeting monthly in school clusters.</div>
+<div class="kpi-sparkline-wrap"><svg class="kpi-sparkline-svg" id="spark-kpi-clss" viewBox="0 0 220 46"></svg></div>
+<div class="kpi-source-note" id="kpi-clss-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: 7 CLSS Monthly School Cluster Rounds (2025-2026)</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label" id="kpi-do-label">District Master Trainers (DO)</div>
+<div class="kpi-value" id="kpi-do" style="color: var(--purple-primary);">12,648</div>
+<div class="kpi-meta" id="kpi-do-meta">Unique verified master trainers across all 8 DO rounds (7,797 in AY 2026-27)</div>
+<div class="kpi-sparkline-wrap"><svg class="kpi-sparkline-svg" id="spark-kpi-do" viewBox="0 0 220 46"></svg></div>
+<div class="kpi-source-note" id="kpi-do-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: District Orientation (DO) Master Trainer Cadre Rosters</div>
+</div>
+</div>
+</div>
+<!-- Group 3: Teaching Quality & Teacher Feedback -->
+<div class="kpi-group">
+<div class="kpi-group-header">
+<div class="kpi-group-title">
+<span class="kpi-group-badge badge-emerald">Classroom Quality</span>
+          Teaching Quality and Teacher Feedback
+        </div>
+</div>
+<div class="kpi-grid">
+<div class="kpi-card">
+<div class="kpi-label" id="kpi-pedagogy-label">Pedagogy Quiz Score</div>
+<div class="kpi-value" id="kpi-pedagogy" style="color: var(--emerald-primary);">78.0%</div>
+<div class="kpi-meta" id="kpi-pedagogy-meta">Average score on classroom teaching questions.</div>
+<div class="kpi-source-note" id="kpi-pedagogy-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: 7 CLSS Monthly Cycle Pedagogy Evaluations (Avg: 78.0%)</div>
+</div>
+<div class="kpi-card" style="border: 1.5px solid #C084FC; background: #FAF5FF;">
+<span class="eds-badge" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.65rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; border: 1px solid #C084FC; padding: 2px 7px; border-radius: 9999px; margin-bottom: 4px; width: fit-content;">EDS Study (Separate Research, N=60)</span>
+<div class="kpi-label" id="kpi-feedback-label">Classroom Practice Observed</div>
+<div class="kpi-value" id="kpi-feedback" style="color: var(--purple-primary);">48.0%</div>
+<div class="kpi-meta" id="kpi-feedback-meta">Observed classroom teaching score from separate EDS study (N=60 teachers, 35 districts)</div>
+<div class="kpi-source-note" id="kpi-feedback-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #6B21A8; background: #F3E8FF; padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: Separate EDS Classroom Study (N=60 teachers, 103 items)</div>
+</div>
+<div class="kpi-card" style="border: 1.5px solid #C084FC; background: #FAF5FF;">
+<span class="eds-badge" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.65rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; border: 1px solid #C084FC; padding: 2px 7px; border-radius: 9999px; margin-bottom: 4px; width: fit-content;">EDS Study (Separate Research, N=60)</span>
+<div class="kpi-label" id="kpi-relevance-label">Practice Implementation Gap</div>
+<div class="kpi-value" id="kpi-relevance" style="color: var(--rose-primary);">-43.0%</div>
+<div class="kpi-meta" id="kpi-relevance-meta">91% self-reported utility vs 48.0% observed classroom practice in EDS study</div>
+<div class="kpi-source-note" id="kpi-relevance-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #6B21A8; background: #F3E8FF; padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: RSK Exit Survey (91%) vs Separate EDS Study (48.0%, N=60)</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label" id="kpi-multiprog-label">Teachers in 2 or More Programs</div>
+<div class="kpi-value" id="kpi-multiprog" style="color: var(--amber-primary);">169,852</div>
+<div class="kpi-meta" id="kpi-multiprog-meta">82.6% of teachers joined multiple programs.</div>
+<div class="kpi-source-note" id="kpi-multiprog-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: Cross-Intervention Deduped Participation Matrix (169k)</div>
+</div>
+</div>
+</div>
+
+<!-- Corrective Action Diagnostic: Bridging the Implementation Gap -->
+<div class="panel" style="margin-top: 1rem; margin-bottom: 0.5rem; background: #FFFBEB; border: 1px solid #FDE68A; border-left: 4px solid #D97706; border-radius: 10px; padding: 0.9rem 1.15rem;">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.65rem;">
+    <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+      <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #FEF3C7; color: #92400E; padding: 2px 7px; border-radius: 9999px; border: 1px solid #FCD34D;">CORRECTIVE ACTION</span>
+      <span class="eds-badge" style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; border: 1px solid #C084FC; padding: 2px 8px; border-radius: 9999px;">EDS Study (Separate Research, N=60)</span>
+      <h3 style="margin: 0; font-size: 0.92rem; font-weight: 800; color: #78350F;">Closing the -43.0% Classroom Practice Gap (91% vs 48.0%)</h3>
+    </div>
+    <span style="font-size: 0.72rem; font-family: var(--font-mono); font-weight: 700; color: #92400E;">Target: 48.0% -> 75.0%</span>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem;">
+    <div style="background: #FFFFFF; border: 1px solid #FDE68A; border-radius: 8px; padding: 0.65rem 0.85rem;">
+      <div style="font-size: 0.74rem; font-weight: 800; color: #B45309; margin-bottom: 0.15rem;">1. Cap Batches at 30 to 35</div>
+      <div style="font-size: 0.75rem; color: #451A03;">45 min peer rehearsal to lift Sci (+2.6pp) and SSt (+1.6pp).</div>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #FDE68A; border-radius: 8px; padding: 0.65rem 0.85rem;">
+      <div style="font-size: 0.74rem; font-weight: 800; color: #B45309; margin-bottom: 0.15rem;">2. Monthly CLSS Refresh</div>
+      <div style="font-size: 0.75rem; color: #451A03;">Practice decays 50% in 18 days without cluster coaching.</div>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #FDE68A; border-radius: 8px; padding: 0.65rem 0.85rem;">
+      <div style="font-size: 0.74rem; font-weight: 800; color: #B45309; margin-bottom: 0.15rem;">3. Observe Classrooms</div>
+      <div style="font-size: 0.75rem; color: #451A03;">Verify safe climate and TLM use with the 103-item rubric.</div>
+    </div>
+  </div>
+</div>
+  </div>
+</details>
+      <details class="concise-drawer">
+  <summary>
+    <div>
+      <div class="drawer-title">All 55 Districts Scorecard (2022 to Nov 2026)</div>
+      <div class="drawer-meta">Searchable, sortable 55-district table with Excel export</div>
+    </div>
+    <span class="drawer-toggle"></span>
+  </summary>
+  <div class="drawer-body" style="padding-top: 0.85rem;">
+<div class="panel" id="district-55-scorecard-panel" style="margin-bottom: 1.5rem; border-top: 4px solid #0284C7;">
+      <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: flex-start;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
+            <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #E0F2FE; color: #0284C7; padding: 2px 7px; border-radius: 4px; border: 1px solid #BAE6FD;">ALL 55 DISTRICTS LIVE</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Observed Attendance, Retention &amp; DO-to-CLSS Cascade Fidelity</span>
+          </div>
+          <div class="panel-title">All 55 Districts: Overall Training &amp; Cascade Scorecard (2022 to Nov 2026)</div>
+          <div class="panel-desc">Live verified counts across all 55 administrative districts combining multi-year online completion rates with August, September, and November 2026 cluster and district orientation data.</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+          <input type="text" id="dist55SearchInput" oninput="render55DistrictScorecard()" placeholder="Search district..." style="padding: 5px 10px; border-radius: 6px; border: 1px solid var(--surface-border); font-size: 0.78rem; width: 165px; outline: none; background: #FFFFFF;">
+          <select id="dist55SortSelect" onchange="render55DistrictScorecard()" style="padding: 5px 10px; border-radius: 6px; border: 1px solid var(--surface-border); font-size: 0.78rem; font-weight: 700; color: var(--text-main); background: #FFFFFF; cursor: pointer;">
+            <option value="ay26_clss">Sort: AY 26-27 CLSS Reach</option>
+            <option value="nov26_clss">Sort: Nov 2026 Attendance</option>
+            <option value="sep_nov_ret">Sort: Sep-to-Nov Return %</option>
+            <option value="dep_fidelity">Sort: Nov DO Deployment Fidelity %</option>
+            <option value="dig_comp_rate">Sort: Digital Completion %</option>
+            <option value="district">Sort: District Name (A-Z)</option>
+          </select>
+          <button type="button" class="dl-btn" onclick="download55DistrictScorecardXlsx()" style="font-size: 0.76rem; padding: 5px 11px;">
+            Download 55 Districts (.xlsx)
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Strip -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin: 0.85rem 0 1rem;">
+        <div style="background: var(--surface-subtle); padding: 0.8rem 0.95rem; border-radius: 8px; border-left: 4px solid #0284C7;">
+          <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">District Reporting Coverage</div>
+          <div style="font-size: 1.35rem; font-weight: 800; color: #0284C7; font-family: var(--font-mono); margin: 2px 0;">55 / 55</div>
+          <div style="font-size: 0.72rem; color: var(--text-body);">Every administrative district (including Mauganj, Maihar, Pandhurna, Niwari) active in Nov 2026.</div>
+        </div>
+        <div style="background: var(--surface-subtle); padding: 0.8rem 0.95rem; border-radius: 8px; border-left: 4px solid #059669;">
+          <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Top Nov Deployment Fidelity</div>
+          <div id="dist55TopFidelityVal" style="font-size: 1.35rem; font-weight: 800; color: #059669; font-family: var(--font-mono); margin: 2px 0;">--</div>
+          <div id="dist55TopFidelitySub" style="font-size: 0.72rem; color: var(--text-body);">Highest district share of DO trainers leading Nov clusters.</div>
+        </div>
+        <div style="background: var(--surface-subtle); padding: 0.8rem 0.95rem; border-radius: 8px; border-left: 4px solid #D97706;">
+          <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Lowest Nov Deployment Fidelity</div>
+          <div id="dist55LowFidelityVal" style="font-size: 1.35rem; font-weight: 800; color: #D97706; font-family: var(--font-mono); margin: 2px 0;">--</div>
+          <div id="dist55LowFidelitySub" style="font-size: 0.72rem; color: var(--text-body);">District needing immediate DO-to-cluster deployment follow-up.</div>
+        </div>
+      </div>
+
+      <!-- Scrollable 55-District Table -->
+      <div style="max-height: 430px; overflow-y: auto; border: 1px solid var(--surface-border); border-radius: 8px; background: #FFFFFF;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.78rem; text-align: left;">
+          <thead style="position: sticky; top: 0; z-index: 5; background: var(--surface-subtle); border-bottom: 2px solid var(--surface-border);">
+            <tr style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">
+              <th style="padding: 9px 10px;">#</th>
+              <th style="padding: 9px 10px;">District</th>
+              <th style="padding: 9px 10px; text-align: right;">AY 26-27 CLSS</th>
+              <th style="padding: 9px 10px; text-align: right;">Nov 26 CLSS</th>
+              <th style="padding: 9px 10px; text-align: right;">Sep-Nov Return</th>
+              <th style="padding: 9px 10px; text-align: right;">Nov DO Cadre</th>
+              <th style="padding: 9px 10px; text-align: right;">Nov Deploy Fidelity</th>
+              <th style="padding: 9px 10px; text-align: right;">Nov Cert. Rate</th>
+              <th style="padding: 9px 10px; text-align: right;">Digital Comp. %</th>
+            </tr>
+          </thead>
+          <tbody id="dist55ScorecardBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</details>
+      <details class="concise-drawer">
+  <summary>
+    <div>
+      <div class="drawer-title">Annual Macro Trend & Program Drilldown</div>
+      <div class="drawer-meta">Year-by-year bar/curve chart and program-by-program breakdown</div>
+    </div>
+    <span class="drawer-toggle"></span>
+  </summary>
+  <div class="drawer-body" style="padding-top: 0.85rem;">
+<div class="panel" id="macro-panel">
+<div class="panel-header" style="flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: flex-end;">
+<div>
+<div class="panel-title" id="progressTitle">Teachers Trained Each Academic Year (AY 2022-23 to AY 2026-27)</div>
+<div class="panel-desc" id="progressSubtitle">Active teachers each year and total teachers reached so far across the state.</div>
+</div>
+<div class="chart-filter-nav" id="chartFilterNav">
+<button class="filter-tab active" data-filter="ALL" onclick="setChartFilter('ALL')">All Interventions</button>
+<button class="filter-tab" data-filter="DIGITAL" onclick="setChartFilter('DIGITAL')">Digital Courses (2022-2026)</button>
+<button class="filter-tab" data-filter="CLSS" onclick="setChartFilter('CLSS')">CLSS Sessions (12 Rounds)</button>
+<button class="filter-tab" data-filter="DO" onclick="setChartFilter('DO')">DO Orientations (12 Rounds)</button>
+</div>
+</div>
+<div class="macro-wrap" style="position: relative;">
+<div id="chartTooltip"></div>
+<svg class="macro-svg" id="macroSvg" preserveaspectratio="none" viewbox="0 0 1200 300">
+<defs>
+<filter height="140%" id="curveGlow" width="140%" x="-20%" y="-20%">
+<fedropshadow dx="0" dy="4" flood-color="#0284C7" flood-opacity="0.25" stddeviation="4"></fedropshadow>
+</filter>
+<lineargradient id="lightAreaGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0284C7" stop-opacity="0.4"></stop>
+<stop offset="100%" stop-color="#0284C7" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Y Axis Guidelines -->
+<line stroke="#E2E8F0" stroke-dasharray="4" stroke-width="1" x1="80" x2="1140" y1="30" y2="30"></line>
+<line stroke="#E2E8F0" stroke-dasharray="4" stroke-width="1" x1="80" x2="1140" y1="103" y2="103"></line>
+<line stroke="#E2E8F0" stroke-dasharray="4" stroke-width="1" x1="80" x2="1140" y1="176" y2="176"></line>
+<line stroke="#CBD5E1" stroke-width="1.5" x1="80" x2="1140" y1="250" y2="250"></line>
+<!-- Y Axis Labels -->
+<text fill="#94A3B8" font-family="JetBrains Mono" font-size="11" text-anchor="end" x="65" y="34">400k</text>
+<text fill="#94A3B8" font-family="JetBrains Mono" font-size="11" text-anchor="end" x="65" y="107">260k</text>
+<text fill="#94A3B8" font-family="JetBrains Mono" font-size="11" text-anchor="end" x="65" y="180">130k</text>
+<text fill="#94A3B8" font-family="JetBrains Mono" font-size="11" text-anchor="end" x="65" y="254">0</text>
+<!-- Cumulative Area & Line -->
+<path class="macro-area" d="" id="cumArea"></path>
+<path class="macro-line" d="" filter="url(#curveGlow)" id="cumPath"></path>
+<!-- Bars & Nodes Groups -->
+<g id="barsGroup"></g>
+<g id="nodesGroup"></g>
+</svg>
+</div>
+</div>\n<!-- SECTION 2: MASTER SLICER DRILLDOWN -->
     <div class="panel" id="drilldown-panel">
 <div class="panel-header">
 <div>
@@ -5667,8 +5748,85 @@ Action Steps for Peepul and Rajya Shiksha Kendra
 </div>
 </div>
 </div>
+  </div>
+</details>
+      <details class="concise-drawer">
+  <summary>
+    <div>
+      <div class="drawer-title">EDS Study: STEM vs. Humanities Execution Divide (N=60)</div>
+      <div class="drawer-meta">Why STEM reaches 87.5% adoption vs 0% to 18.2% in Humanities</div>
+    </div>
+    <span class="drawer-toggle"></span>
+  </summary>
+  <div class="drawer-body" style="padding-top: 0.85rem;">
+<div class="panel" style="margin-top: 1.5rem; border-top: 4px solid var(--purple-primary);">
+      <div class="panel-header">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
+            <span class="eds-badge" style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; padding: 2px 8px; border-radius: 9999px; border: 1px solid #C084FC;">EDS Study (Separate Research, N=60)</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Ecosystem Diagnostic Study | N=60 Teachers Across 35 Districts</span>
+          </div>
+          <div class="panel-title">The STEM vs. Humanities Execution Divide</div>
+          <div class="panel-desc">Why math and science teachers adopt classroom practices at 87.5%, while language and social science collapse to 0%.</div>
+        </div>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+        <!-- Maths & Science Card -->
+        <div style="background: var(--surface); border: 1px solid var(--emerald-border); border-radius: 10px; padding: 1.1rem; box-shadow: var(--shadow-card);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <span style="font-size: 0.82rem; font-weight: 800; color: var(--emerald-primary);">MATHS &amp; SCIENCE (STEM)</span>
+            <span style="font-size: 0.75rem; font-family: var(--font-mono); font-weight: 800; background: var(--emerald-subtle); color: var(--emerald-primary); padding: 2px 8px; border-radius: 9999px;">87.5% Adoption</span>
+          </div>
+          <div style="font-size: 0.8rem; color: var(--text-body); line-height: 1.5; margin-bottom: 0.75rem;">
+            Teachers achieve high classroom fidelity (7 out of 8 active teachers) because modules use concrete manipulatives like fraction paper folding, geometry cut-outs, and structured 20-minute practice blocks.
+          </div>
+          <div style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--text-muted); background: var(--surface-subtle); padding: 6px 10px; border-radius: 6px;">
+            Core Tool: Bhinna Paper Activity (95% teacher recall)
+          </div>
+        </div>
 
-    <!-- SECTION 3: SYSTEMIC RESULTS FRAMEWORK & THEORY OF CHANGE -->
+        <!-- Humanities Card -->
+        <div style="background: var(--surface); border: 1px solid var(--rose-border); border-radius: 10px; padding: 1.1rem; box-shadow: var(--shadow-card);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <span style="font-size: 0.82rem; font-weight: 800; color: var(--rose-primary);">HINDI &amp; SOCIAL SCIENCE (HUMANITIES)</span>
+            <span style="font-size: 0.75rem; font-family: var(--font-mono); font-weight: 800; background: var(--rose-subtle); color: var(--rose-primary); padding: 2px 8px; border-radius: 9999px;">0% to 18.2% Adoption</span>
+          </div>
+          <div style="font-size: 0.8rem; color: var(--text-body); line-height: 1.5; margin-bottom: 0.75rem;">
+            Classroom execution collapses (0 out of 5 combined Hindi teachers applied lesson plans). Modules rely on open-ended group discussions, which teachers abandon when managing crowded multi-grade rooms.
+          </div>
+          <div style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--text-muted); background: var(--surface-subtle); padding: 6px 10px; border-radius: 6px;">
+            Core Friction: Open-ended discussions fail in multi-grade rooms
+          </div>
+        </div>
+
+        <!-- Strategic Solution Card -->
+        <div style="background: var(--surface); border: 1px solid var(--blue-border); border-radius: 10px; padding: 1.1rem; box-shadow: var(--shadow-card);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <span style="font-size: 0.82rem; font-weight: 800; color: var(--blue-primary);">REQUIRED STATE MEASURE</span>
+            <span style="font-size: 0.75rem; font-family: var(--font-mono); font-weight: 800; background: var(--blue-subtle); color: var(--blue-primary); padding: 2px 8px; border-radius: 9999px;">Actionable Fix</span>
+          </div>
+          <div style="font-size: 0.8rem; color: var(--text-body); line-height: 1.5; margin-bottom: 0.75rem;">
+            Do not broadcast more lecture videos. Provide Hindi and Social Science teachers with printed 15-minute structured dialogue cards and turn-taking prompt kits, replicating the tactile structure of STEM kits.
+          </div>
+          <div style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--text-muted); background: var(--surface-subtle); padding: 6px 10px; border-radius: 6px;">
+            Projected Adoption Gain: +69.3% in Humanities
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+      <details class="concise-drawer">
+  <summary>
+    <div>
+      <div class="drawer-title">Theory of Change & Results Framework (5-Stage Matrix)</div>
+      <div class="drawer-meta">5-Stage Transmission Line, Official Results Matrix, Triangulation, Unit Economics & Executive Brief</div>
+    </div>
+    <span class="drawer-toggle"></span>
+  </summary>
+  <div class="drawer-body" style="padding-top: 0.85rem;">
+<!-- SECTION 3: SYSTEMIC RESULTS FRAMEWORK & THEORY OF CHANGE -->
     <!-- Top Title and Context Panel -->
       <div class="panel" style="margin-bottom: 1.5rem;">
         <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between;">
@@ -6186,7 +6344,9 @@ Action Steps for Peepul and Rajya Shiksha Kendra
 </details>
 
     <!-- SECTION 4: TRI-INTERVENTION RETENTION ENGINE & CADRE FIDELITY -->
-    <details class="concise-drawer">
+  </div>
+</details>
+      <details class="concise-drawer">
   <summary>
     <div>
       <div class="drawer-title">Teacher Persistence and Dropout Analysis (5 Years)</div>
@@ -6923,8 +7083,7 @@ Exact model predictions testing each concrete intervention across the state teac
 </details>
 
     </div>
-
-  </main>
+</main>
   </div>
     
   <script>
@@ -10983,46 +11142,67 @@ Exact model predictions testing each concrete intervention across the state teac
     const svg = document.getElementById('dig-completion-chart-svg');
     if (!svg) return;
     const key = timeKey || 'ALL';
-    const courseKeys = YEAR_TO_COURSES[key] || YEAR_TO_COURSES['ALL'];
-    // Build data array: get comp rate, sort desc, and always retain MA_C4 so the C3->C4 cliff is visible
-    const data = courseKeys.map(k => {
+    const seqOrder = ['MA_C1', 'MA_C2', 'MA_C3', 'MA_C4', 'MA_C5', 'MA_C6', 'MA_C7', 'MA_C8'];
+    let courseKeys = key === 'ALL'
+      ? ['MA_C1', 'MA_C2', 'MA_C3', 'MA_C4', 'MA_C5', 'MA_C6']
+      : (YEAR_TO_COURSES[key] || YEAR_TO_COURSES['ALL']).slice();
+
+    if (key !== 'ALL') {
+      courseKeys.sort((a, b) => {
+        const ia = seqOrder.indexOf(a), ib = seqOrder.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return parseFloat(DIGITAL_COURSE_SLICES[b]?.compRate || 0) - parseFloat(DIGITAL_COURSE_SLICES[a]?.compRate || 0);
+      });
+      courseKeys = courseKeys.slice(0, 8);
+    }
+
+    const rows = courseKeys.map(k => {
       const c = DIGITAL_COURSE_SLICES[k];
       if (!c) return null;
       const pct = parseFloat(c.compRate);
-      return { key: k, label: c.name.split(':')[0].replace('Mission Ankur ', 'MA ').replace('Course ', 'C').replace('Professional Learning Communities (PLC) Digital Course', 'PLC').replace('National Achievement Survey (NAS) Competency Course', 'NAS'), pct, raw: c.compRate };
+      const shortLabel = c.name.split(':')[0]
+        .replace('Mission Ankur ', 'MA ')
+        .replace('Course ', 'C')
+        .replace('Professional Learning Communities (PLC) Digital Course', 'PLC')
+        .replace('National Achievement Survey (NAS) Competency Course', 'NAS');
+      return { key: k, label: shortLabel, pct, raw: c.compRate };
     }).filter(Boolean);
-    data.sort((a, b) => b.pct - a.pct);
-    let rows = data.slice(0, 8);
-    const c4Item = data.find(d => d.key === 'MA_C4');
-    if (c4Item && !rows.some(r => r.key === 'MA_C4')) {
-      rows = rows.slice(0, 7).concat([c4Item]);
-    }
-    const rowH = 23, startY = 6, barX = 125, barW = 225;
-    const hasCliff = rows.some(r => r.key === 'MA_C3') && rows.some(r => r.key === 'MA_C4');
+
+    const rowH = 24, startY = 6, barX = 115, barW = 215;
+    const hasCliff = rows.some(r => r.key === 'MA_C4');
     const extraH = hasCliff ? 24 : 4;
     const totalH = rows.length * rowH + extraH;
-    svg.setAttribute('viewBox', `0 0 420 ${totalH}`);
+    svg.setAttribute('viewBox', `0 0 430 ${totalH}`);
     svg.setAttribute('height', totalH);
     const sub = document.getElementById('dig-completion-chart-sub');
-    if (sub) sub.textContent = hasCliff ? 'MA C3 (78.2%) -> C4 (21.2%) cliff highlighted in red' : (key === 'ALL' ? 'All courses (sorted by completion rate)' : `Courses active in ${key}`);
-    let html = '';
+    if (sub) {
+      sub.textContent = key === 'ALL'
+        ? 'Mission Ankur sequential C1 -> C2 -> C3 -> C4 (21.2% cliff) -> C5 -> C6 (15.6% C1-C6 retention)'
+        : (hasCliff ? 'Sequential progression showing C4 (21.2%) cliff in red' : `Courses active in ${key}`);
+    }
+
+    let htmlStr = '';
     rows.forEach((row, i) => {
       const y = startY + i * rowH;
       const fillW = Math.round((row.pct / 100) * barW);
-      const isCliffRow = row.key === 'MA_C4' || (hasCliff && row.key === 'MA_C3');
-      const color = row.key === 'MA_C4' ? '#DC2626' : (row.key === 'MA_C3' && hasCliff ? '#D97706' : (row.pct >= 75 ? '#0071E3' : row.pct >= 50 ? '#0284C7' : row.pct >= 35 ? '#7C3AED' : '#DC2626'));
-      const bgFill = row.key === 'MA_C4' ? '#FEE2E2' : '#E2E8F0';
-      html += `<text x="0" y="${y + 10}" font-size="10" font-weight="${isCliffRow ? '800' : '500'}" fill="${row.key === 'MA_C4' ? '#991B1B' : '#1D1D1F'}">${row.label}</text>`;
-      html += `<rect x="${barX}" y="${y}" width="${barW}" height="12" rx="6" fill="${bgFill}"/>`;
-      html += `<rect x="${barX}" y="${y}" width="${fillW}" height="12" rx="6" fill="${color}"/>`;
-      html += `<text x="358" y="${y + 10}" font-size="10" font-weight="800" fill="${color}" font-family="monospace">${row.raw}</text>`;
+      const isC4 = row.key === 'MA_C4';
+      const isC6 = row.key === 'MA_C6';
+      const color = isC4 ? '#DC2626' : (row.key === 'MA_C3' ? '#059669' : (row.pct >= 75 ? '#0071E3' : row.pct >= 50 ? '#0284C7' : '#7C3AED'));
+      const bgFill = isC4 ? '#FEE2E2' : '#E2E8F0';
+      const suffix = isC4 ? ' (Cliff)' : (isC6 && key === 'ALL' ? ' (15.6% C1-C6)' : '');
+      htmlStr += `<text x="0" y="${y + 11}" font-size="10.5" font-weight="${isC4 ? '800' : '600'}" fill="${isC4 ? '#991B1B' : '#1D1D1F'}">${row.label}</text>`;
+      htmlStr += `<rect x="${barX}" y="${y}" width="${barW}" height="13" rx="6" fill="${bgFill}"/>`;
+      htmlStr += `<rect x="${barX}" y="${y}" width="${fillW}" height="13" rx="6" fill="${color}"/>`;
+      htmlStr += `<text x="${barX + barW + 8}" y="${y + 11}" font-size="10" font-weight="800" fill="${color}" font-family="monospace">${row.raw}${suffix}</text>`;
     });
     if (hasCliff) {
       const cy = startY + rows.length * rowH + 2;
-      html += `<rect x="0" y="${cy}" width="420" height="18" rx="5" fill="#FEF2F2" stroke="#FECACA"/>`;
-      html += `<text x="210" y="${cy + 12}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#DC2626" font-family="monospace">CLIFF ALERT: MA C3 (78.2%) -> MA C4 (21.2%) = -57.0 pp drop</text>`;
+      htmlStr += `<rect x="0" y="${cy}" width="430" height="18" rx="5" fill="#FEF2F2" stroke="#FECACA"/>`;
+      htmlStr += `<text x="215" y="${cy + 12}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#DC2626" font-family="monospace">DROP-OFF: C3 (78.2%) -> C4 (21.2% cliff) | C1->C6 Retention: 15.6%</text>`;
     }
-    svg.innerHTML = html;
+    svg.innerHTML = htmlStr;
   }
 
   function renderDigitalShiftChart(timeKey) {
@@ -11127,9 +11307,9 @@ Exact model predictions testing each concrete intervention across the state teac
     const sub = document.getElementById('inperson-reach-chart-sub');
     if (sub) sub.textContent = d.sub;
     const maxV = Math.max(...d.rows.map(r => r.v), 1);
-    const barX = 165, barW = 185, rowH = 34, startY = 9;
+    const barX = 160, barW = 190, rowH = 34, startY = 9;
     const totalH = d.rows.length * rowH + 10;
-    svg.setAttribute('viewBox', `0 0 420 ${totalH}`);
+    svg.setAttribute('viewBox', `0 0 460 ${totalH}`);
     svg.setAttribute('height', totalH);
     let html = '';
     d.rows.forEach((row, i) => {
@@ -11138,7 +11318,7 @@ Exact model predictions testing each concrete intervention across the state teac
       html += `<text x="0" y="${y + 11}" font-size="11" font-weight="600" fill="#1D1D1F">${row.l}</text>`;
       html += `<rect x="${barX}" y="${y}" width="${barW}" height="14" rx="7" fill="#F1F5F9"/>`;
       if (fill > 0) html += `<rect x="${barX}" y="${y}" width="${fill}" height="14" rx="7" fill="${row.c}"/>`;
-      html += `<text x="358" y="${y + 11}" font-size="11" font-weight="700" fill="${row.c}" font-family="monospace">${row.v > 0 ? row.v.toLocaleString() : 'N/A'}</text>`;
+      html += `<text x="360" y="${y + 11}" font-size="11" font-weight="700" fill="${row.c}" font-family="monospace">${row.v > 0 ? row.v.toLocaleString() : 'N/A'}</text>`;
     });
     svg.innerHTML = html;
   }
@@ -11150,30 +11330,30 @@ Exact model predictions testing each concrete intervention across the state teac
     const d = INPERSON_PRACTICE_DATA[key];
     const sub = document.getElementById('inperson-practice-chart-sub');
     if (sub) sub.textContent = d.sub;
-    const maxScale = 4.0;
-    const barX = 165, barW = 185, rowH = 34, startY = 9;
+    const maxScale = 100.0;
+    const barX = 160, barW = 190, rowH = 34, startY = 9;
     const totalH = d.rows.length * rowH + 24;
-    svg.setAttribute('viewBox', `0 0 420 ${totalH}`);
+    svg.setAttribute('viewBox', `0 0 460 ${totalH}`);
     svg.setAttribute('height', totalH);
     let html = '';
 
-    // Draw policy benchmark line at 3.00 / 4.00 (75% Minimum Clinical Target)
-    const targetX = barX + Math.round((3.0 / maxScale) * barW);
+    // Draw policy benchmark line at 75% Minimum Target
+    const targetX = barX + Math.round((75.0 / maxScale) * barW);
     html += `<line x1="${targetX}" y1="${startY - 4}" x2="${targetX}" y2="${startY + d.rows.length * rowH}" stroke="#059669" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.85"/>`;
-    html += `<text x="${targetX}" y="${startY + d.rows.length * rowH + 14}" font-size="9" font-weight="700" fill="#059669" text-anchor="middle">Benchmark: 3.00/4</text>`;
+    html += `<text x="${targetX}" y="${startY + d.rows.length * rowH + 14}" font-size="9" font-weight="700" fill="#059669" text-anchor="middle">Benchmark: 75%</text>`;
 
     d.rows.forEach((row, i) => {
       const y = startY + i * rowH;
-      const fill = Math.round((row.v / maxScale) * barW);
+      const fill = Math.min(barW, Math.max(0, Math.round((row.v / maxScale) * barW)));
       html += `<text x="0" y="${y + 11}" font-size="11" font-weight="600" fill="#1D1D1F">${row.l}</text>`;
       html += `<rect x="${barX}" y="${y}" width="${barW}" height="14" rx="7" fill="#F1F5F9"/>`;
       if (fill > 0) html += `<rect x="${barX}" y="${y}" width="${fill}" height="14" rx="7" fill="${row.c}"/>`;
-      const label = row.v > 0 ? `${row.v.toFixed(2)}/4` : 'N/A';
-      html += `<text x="358" y="${y + 11}" font-size="11" font-weight="700" fill="${row.c}" font-family="monospace">${label}</text>`;
+      const label = row.v > 0 ? `${row.v.toFixed(1)}%` : 'N/A';
+      html += `<text x="360" y="${y + 11}" font-size="11" font-weight="700" fill="${row.c}" font-family="monospace">${label}</text>`;
 
-      if (row.v > 0 && row.v < 3.0) {
-        const gapPct = Math.round(((3.0 - row.v) / 3.0) * 100);
-        html += `<text x="358" y="${y + 22}" font-size="8.5" font-weight="600" fill="#DC2626">-${gapPct}% gap</text>`;
+      if (row.v > 0 && row.v < 75.0) {
+        const gapPp = (75.0 - row.v).toFixed(1);
+        html += `<text x="360" y="${y + 22}" font-size="8.5" font-weight="600" fill="#DC2626">-${gapPp} pp gap</text>`;
       }
     });
     svg.innerHTML = html;
