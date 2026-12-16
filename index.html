@@ -3265,6 +3265,14 @@
 </div>
 </div>
 <div id="digital-year-notice" class="year-notice-banner"></div>
+<div id="digitalTrackFilter" style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.9rem;">
+  <span style="font-size: 0.72rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em;">Course Type:</span>
+  <div class="slicer-btn-group">
+    <button type="button" class="slicer-pill active" data-track="ALL_TRACKS" onclick="setDigitalTrack('ALL_TRACKS')">All Digital Courses</button>
+    <button type="button" class="slicer-pill" data-track="MISSION_ANKUR" onclick="setDigitalTrack('MISSION_ANKUR')">Mission Ankur Courses</button>
+    <button type="button" class="slicer-pill" data-track="OUR_COURSES" onclick="setDigitalTrack('OUR_COURSES')">Our Courses (PLC, PSP, NAS, ECE)</button>
+  </div>
+</div>
 <!-- 4 Summary KPI Mini-Cards -->
 <div id="dig-kpi-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; margin-bottom: 1.25rem;">
 <div style="background: var(--surface-subtle); border: 1px solid var(--surface-border); border-radius: 12px; padding: 12px 14px;">
@@ -8495,27 +8503,51 @@
     'AY 2026-27':[]
   };
 
+  let activeDigitalTrack = 'ALL_TRACKS';
+  const DIGITAL_TRACK_LABELS = {
+    'ALL_TRACKS': 'All Digital Courses',
+    'MISSION_ANKUR': 'Mission Ankur Courses',
+    'OUR_COURSES': 'Our Courses (PLC, PSP, NAS, ECE)'
+  };
+  function filterKeysByDigitalTrack(keys, track) {
+    const t = track || activeDigitalTrack || 'ALL_TRACKS';
+    if (t === 'MISSION_ANKUR') return keys.filter(k => k.startsWith('MA_'));
+    if (t === 'OUR_COURSES') return keys.filter(k => !k.startsWith('MA_'));
+    return keys;
+  }
+  function setDigitalTrack(track) {
+    activeDigitalTrack = DIGITAL_TRACK_LABELS[track] ? track : 'ALL_TRACKS';
+    document.querySelectorAll('#digitalTrackFilter .slicer-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.track === activeDigitalTrack);
+    });
+    if (typeof syncAllTabsToTime === 'function') syncAllTabsToTime(activeTimeKey || 'ALL');
+    renderDigitalCompletionChart(activeTimeKey || 'ALL');
+    renderDigitalShiftChart(activeTimeKey || 'ALL');
+  }
+
   function renderDigitalCompletionChart(timeKey) {
     const svg = document.getElementById('dig-completion-chart-svg');
     if (!svg) return;
     const key = timeKey || 'ALL';
     const seqOrder = ['MA_C1', 'MA_C2', 'MA_C3', 'MA_C4', 'MA_C5', 'MA_C6', 'MA_C7', 'MA_C8'];
-    let courseKeys = key === 'ALL'
+    let baseKeys = (key === 'ALL' && activeDigitalTrack === 'ALL_TRACKS')
       ? ['MA_C1', 'MA_C2', 'MA_C3', 'MA_C4', 'MA_C5', 'MA_C6']
       : (YEAR_TO_COURSES[key] !== undefined ? YEAR_TO_COURSES[key] : YEAR_TO_COURSES['ALL']).slice();
+    let courseKeys = filterKeysByDigitalTrack(baseKeys, activeDigitalTrack);
 
     if (courseKeys.length === 0) {
       svg.setAttribute('viewBox', '0 0 430 90');
       svg.setAttribute('height', 90);
+      const trackLabel = DIGITAL_TRACK_LABELS[activeDigitalTrack] || 'Digital Courses';
       const sub = document.getElementById('dig-completion-chart-sub');
-      if (sub) sub.textContent = `0 Digital Courses in ${key} (No new DIKSHA course launched)`;
+      if (sub) sub.textContent = `0 ${trackLabel} in ${key}`;
       svg.innerHTML = `<rect x="4" y="10" width="422" height="68" rx="10" fill="#FFFBEB" stroke="#FCD34D"/>
-        <text x="215" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">0 Digital Courses in ${key}</text>
-        <text x="215" y="58" text-anchor="middle" font-size="10.5" fill="#78350F">No new DIKSHA course launched in ${key}</text>`;
+        <text x="215" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">0 ${trackLabel} in ${key}</text>
+        <text x="215" y="58" text-anchor="middle" font-size="10.5" fill="#78350F">No ${trackLabel.toLowerCase()} launched in ${key}</text>`;
       return;
     }
 
-    if (key !== 'ALL') {
+    if (key !== 'ALL' || activeDigitalTrack !== 'ALL_TRACKS') {
       courseKeys.sort((a, b) => {
         const ia = seqOrder.indexOf(a), ib = seqOrder.indexOf(b);
         if (ia !== -1 && ib !== -1) return ia - ib;
@@ -8577,15 +8609,17 @@
     const svg = document.getElementById('dig-shift-chart-svg');
     if (!svg) return;
     const key = timeKey || 'ALL';
-    const courseKeys = YEAR_TO_COURSES[key] !== undefined ? YEAR_TO_COURSES[key] : YEAR_TO_COURSES['ALL'];
+    const rawKeys = YEAR_TO_COURSES[key] !== undefined ? YEAR_TO_COURSES[key] : YEAR_TO_COURSES['ALL'];
+    const courseKeys = filterKeysByDigitalTrack(rawKeys, activeDigitalTrack);
     if (courseKeys.length === 0) {
       svg.setAttribute('viewBox', '0 0 420 90');
       svg.setAttribute('height', 90);
+      const trackLabel = DIGITAL_TRACK_LABELS[activeDigitalTrack] || 'Digital Courses';
       const sub = document.getElementById('dig-shift-chart-sub');
-      if (sub) sub.textContent = `0 Digital Courses in ${key} (No new DIKSHA course launched)`;
+      if (sub) sub.textContent = `0 ${trackLabel} in ${key}`;
       svg.innerHTML = `<rect x="4" y="10" width="412" height="68" rx="10" fill="#FFFBEB" stroke="#FCD34D"/>
-        <text x="210" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">0 Digital Courses in ${key}</text>
-        <text x="210" y="58" text-anchor="middle" font-size="10.5" fill="#78350F">No before/after DIKSHA test in ${key}</text>`;
+        <text x="210" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">0 ${trackLabel} in ${key}</text>
+        <text x="210" y="58" text-anchor="middle" font-size="10.5" fill="#78350F">No before/after test for ${trackLabel.toLowerCase()} in ${key}</text>`;
       return;
     }
     // Build data array: only courses with numeric gain
@@ -9962,12 +9996,58 @@
       }
     }
 
-    // 3. Tab 3 (tab-digital) Year-Faithful Sync
-    const allowedCourses = YEAR_TO_COURSES[key] !== undefined ? YEAR_TO_COURSES[key] : YEAR_TO_COURSES['ALL'];
+    // 3. Tab 3 (tab-digital) Year-Faithful & Course-Type Sync
+    const yearCourses = YEAR_TO_COURSES[key] !== undefined ? YEAR_TO_COURSES[key] : YEAR_TO_COURSES['ALL'];
+    const allowedCourses = typeof filterKeysByDigitalTrack === 'function'
+      ? filterKeysByDigitalTrack(yearCourses, activeDigitalTrack)
+      : yearCourses;
     const digSel = document.getElementById('selectDigitalCourse');
-    if (digSel && digSel.value !== 'ALL_DIGITAL' && !allowedCourses.includes(digSel.value)) {
-      digSel.value = 'ALL_DIGITAL';
-      selectedDigitalCourseKey = 'ALL_DIGITAL';
+    if (digSel) {
+      Array.from(digSel.options).forEach(opt => {
+        if (opt.value === 'ALL_DIGITAL') {
+          opt.hidden = false;
+          opt.disabled = false;
+          opt.textContent = activeDigitalTrack === 'MISSION_ANKUR'
+            ? 'Mission Ankur Courses (' + allowedCourses.length + ')'
+            : (activeDigitalTrack === 'OUR_COURSES' ? 'Our Courses: PLC, PSP, NAS, ECE (' + allowedCourses.length + ')' : 'All Digital Courses (' + allowedCourses.length + ')');
+        } else {
+          const ok = allowedCourses.includes(opt.value);
+          opt.hidden = !ok;
+          opt.disabled = !ok;
+        }
+      });
+      Array.from(digSel.querySelectorAll('optgroup')).forEach(grp => {
+        grp.hidden = !Array.from(grp.children).some(o => !o.hidden);
+      });
+      if (digSel.value !== 'ALL_DIGITAL' && !allowedCourses.includes(digSel.value)) {
+        digSel.value = 'ALL_DIGITAL';
+        selectedDigitalCourseKey = 'ALL_DIGITAL';
+      }
+    }
+
+    if ((selectedDigitalCourseKey === 'ALL_DIGITAL' || !selectedDigitalCourseKey) && activeDigitalTrack !== 'ALL_TRACKS') {
+      const slices = allowedCourses.map(k => DIGITAL_COURSE_SLICES[k]).filter(Boolean);
+      const trackLabel = DIGITAL_TRACK_LABELS[activeDigitalTrack] || 'Filtered Courses';
+      if (slices.length === 0) {
+        setTxt('dig-kpi-1-label', trackLabel); setTxt('dig-kpi-1-val', '0'); setTxt('dig-kpi-1-sub', 'No ' + trackLabel.toLowerCase() + ' in ' + key);
+        setTxt('dig-kpi-2-label', 'Before/After Tests'); setTxt('dig-kpi-2-val', 'N/A'); setTxt('dig-kpi-2-sub', 'No course in selected year');
+        setTxt('dig-kpi-3-label', 'Top Completion'); setTxt('dig-kpi-3-val', 'N/A'); setTxt('dig-kpi-3-sub', 'No course in selected year');
+        setTxt('dig-kpi-4-label', 'Active Courses'); setTxt('dig-kpi-4-val', '0'); setTxt('dig-kpi-4-sub', 'Switch Academic Year or Course Type');
+      } else {
+        const comps = slices.map(s => parseFloat(s.compRate)).filter(n => !isNaN(n)).sort((a, b) => a - b);
+        const med = comps.length ? comps[Math.floor(comps.length / 2)].toFixed(1) + '%' : 'N/A';
+        const gains = slices.map(s => parseFloat(s.gain)).filter(n => !isNaN(n));
+        const avgG = gains.length ? (gains.reduce((a, b) => a + b, 0) / gains.length >= 0 ? '+' : '') + (gains.reduce((a, b) => a + b, 0) / gains.length).toFixed(1) + ' pp' : 'N/A';
+        const totalEnr = slices.reduce((acc, s) => acc + parseInt(String(s.enrolled || '0').replace(/,/g, ''), 10), 0);
+        const best = slices.slice().sort((a, b) => parseFloat(b.compRate) - parseFloat(a.compRate))[0];
+        setTxt('dig-kpi-1-label', 'Middle Completion Rate'); setTxt('dig-kpi-1-val', med); setTxt('dig-kpi-1-sub', trackLabel + ' (' + slices.length + ' courses)');
+        setTxt('dig-kpi-2-label', 'Average Score Gain'); setTxt('dig-kpi-2-val', avgG); setTxt('dig-kpi-2-sub', gains.length + ' courses with before/after tests');
+        setTxt('dig-kpi-3-label', activeDigitalTrack === 'MISSION_ANKUR' ? 'Big Drop at Course 4' : 'Highest Completion');
+        setTxt('dig-kpi-3-val', activeDigitalTrack === 'MISSION_ANKUR' && allowedCourses.includes('MA_C4') ? '21.2%' : best.compRate);
+        setTxt('dig-kpi-3-sub', activeDigitalTrack === 'MISSION_ANKUR' && allowedCourses.includes('MA_C4') ? 'MA C3 (78.2%) to MA C4 (21.2%)' : best.name.split(':')[0]);
+        setTxt('dig-kpi-4-label', 'Total Enrollments'); setTxt('dig-kpi-4-val', totalEnr.toLocaleString('en-US')); setTxt('dig-kpi-4-sub', slices.length + ' courses in ' + (key === 'ALL' ? 'All Years' : key));
+      }
+    } else if (selectedDigitalCourseKey === 'ALL_DIGITAL' || !selectedDigitalCourseKey) {
       const dInfo = DIGITAL_YEAR_KPI_MAP[key] || DIGITAL_YEAR_KPI_MAP['ALL'];
       setTxt('dig-kpi-1-label', dInfo.l1); setTxt('dig-kpi-1-val', dInfo.v1); setTxt('dig-kpi-1-sub', dInfo.s1);
       setTxt('dig-kpi-2-label', dInfo.l2); setTxt('dig-kpi-2-val', dInfo.v2); setTxt('dig-kpi-2-sub', dInfo.s2);
