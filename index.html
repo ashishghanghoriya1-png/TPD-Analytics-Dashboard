@@ -2647,9 +2647,9 @@
           <div class="kpi-mini-sub" id="clss-kpi-clusters-sub">27.5% attending 3+ consecutive rounds across 55 districts</div>
         </div>
         <div class="kpi-mini-card" style="border-top: 3px solid var(--blue-primary);">
-          <div class="kpi-mini-label" id="clss-kpi-closure-label">Average Score Gain</div>
-          <div class="kpi-mini-val" id="clss-kpi-closure">g = 0.42</div>
-          <div class="kpi-mini-sub" id="clss-kpi-closure-sub">Average score gain across 10 classroom topics</div>
+          <div class="kpi-mini-label" id="clss-kpi-closure-label">AY 26-27 Pedagogy Score</div>
+          <div class="kpi-mini-val" id="clss-kpi-closure">58.7%</div>
+          <div class="kpi-mini-sub" id="clss-kpi-closure-sub">3-round avg (55.9% Aug, 64.6% Sep, 55.6% Nov)</div>
         </div>
         <div class="kpi-mini-card" style="border: 1.5px solid #C084FC; border-top: 3px solid #7C3AED; background: #FAF5FF;">
           <span class="eds-badge" style="display: inline-block; font-size: 0.62rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; border: 1px solid #C084FC; padding: 1px 6px; border-radius: 9999px; margin-bottom: 3px;">EDS Study (Separate Research, N=60)</span>
@@ -3282,8 +3282,8 @@
 </div>
 <div style="background: var(--surface-subtle); border: 1px solid var(--surface-border); border-radius: 12px; padding: 12px 14px;">
 <div id="dig-kpi-2-label" style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Average Score Gain</div>
-<div id="dig-kpi-2-val" style="font-size: 1.45rem; font-weight: 800; color: var(--emerald-primary); font-family: var(--font-mono); margin: 3px 0;">g = 0.38</div>
-<div id="dig-kpi-2-sub" style="font-size: 0.74rem; color: var(--text-body);">Average score gain across before-and-after tests</div>
+<div id="dig-kpi-2-val" style="font-size: 1.45rem; font-weight: 800; color: var(--emerald-primary); font-family: var(--font-mono); margin: 3px 0;">+6.1 pp</div>
+<div id="dig-kpi-2-sub" style="font-size: 0.74rem; color: var(--text-body);">Average before-to-after test gain across 15 courses</div>
 </div>
 <div style="background: var(--surface-subtle); border: 1px solid var(--surface-border); border-radius: 12px; padding: 12px 14px;">
 <div id="dig-kpi-3-label" style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Big Drop at Course 4</div>
@@ -8384,8 +8384,8 @@
       setTxt('dig-kpi-1-val', '48.3%');
       setTxt('dig-kpi-1-sub', 'Midpoint across all 19 state digital courses');
       setTxt('dig-kpi-2-label', 'Average Score Gain');
-      setTxt('dig-kpi-2-val', 'g = 0.38');
-      setTxt('dig-kpi-2-sub', 'Average score gain across before-and-after tests');
+      setTxt('dig-kpi-2-val', '+6.1 pp');
+      setTxt('dig-kpi-2-sub', 'Average before-to-after test gain across 15 courses');
       setTxt('dig-kpi-3-label', 'Big Drop at Course 4');
       setTxt('dig-kpi-3-val', '-61.8%');
       setTxt('dig-kpi-3-sub', 'Drop from Course 3 (78.2%) to Course 4 (21.2%)');
@@ -9499,14 +9499,14 @@
 
   // Sync Top Master Slicer to Tab 1 (CLSS) KPIs so Year/Era/Status changes immediately reflect on Tab 1
   const CLSS_YEAR_KPI_MAP = {
-    'ALL': { att: '54,238', sub: 'Unique verified teachers across all 12 CLSS rounds (Avg monthly: 20,035)', clusters: '15,480', csub: 'Attending 3+ consecutive rounds across all 55 districts', c3lbl: 'Average Score Gain', c3: 'g = 0.42', c3sub: 'Average score gain across 10 classroom topics', c4lbl: 'Safe Classroom Climate', c4: '48.0%', c4sub: 'Gap vs 75.0% target (even though ratings look high at 4.80/5.00)' },
+    'ALL': { att: '54,238', sub: 'Unique verified teachers across all 12 CLSS rounds (Avg monthly: 20,035)', clusters: '15,480', csub: 'Attending 3+ consecutive rounds across all 55 districts', c3lbl: 'AY 26-27 Pedagogy Score', c3: '58.7%', c3sub: '3-round avg (55.9% Aug, 64.6% Sep, 55.6% Nov)', c4lbl: 'Safe Classroom Climate', c4: '48.0%', c4sub: 'Gap vs 75.0% target (even though ratings look high at 4.80/5.00)' },
     'AY 2022-23': { att: '0', sub: 'CLSS launched in AY 2024-25; AY 2022-23 ran Digital C1 only', clusters: '0', csub: 'Pre-CLSS period', c3lbl: 'Pedagogy Quiz Avg', c3: 'N/A', c3sub: 'No CLSS rounds in AY 2022-23', c4lbl: 'Classroom Alignment', c4: 'N/A', c4sub: 'No CLSS rounds in AY 2022-23' },
     'AY 2023-24': { att: '0', sub: 'DO & Pedagogy prep phase prior to state CLSS rollout', clusters: '0', csub: 'Pre-CLSS period', c3lbl: 'Pedagogy Quiz Avg', c3: 'N/A', c3sub: 'No CLSS rounds in AY 2023-24', c4lbl: 'Classroom Alignment', c4: 'N/A', c4sub: 'No CLSS rounds in AY 2023-24' },
     'AY 2024-25': { att: '38,210', sub: 'Unique verified teachers in AY 2024-25 (Peak Jan 2025: 28,547)', clusters: '11,450', csub: 'Sep, Oct, Dec 2024 & Jan 2025 (4 rounds)', c3lbl: 'AY 24-25 Pedagogy Score', c3: '86.1%', c3sub: '4-round avg (84.8% to 88.4%)', c4lbl: 'AY 24-25 Classroom Alignment', c4: '82.0%', c4sub: 'Orientation, feedback & lesson consolidation' },
     'AY 2025-26': { att: '42,583', sub: 'Unique verified teachers in AY 2025-26 (Peak Aug 2025: 25,512)', clusters: '14,210', csub: 'Aug, Sep, Nov, Dec 2025 & Jan 2026 (5 rounds)', c3lbl: 'AY 25-26 Pedagogy Score', c3: '86.5%', c3sub: '5-round avg (Peak Dec 2025: 92.6%)', c4lbl: 'AY 25-26 Classroom Alignment', c4: '75.1%', c4sub: 'Range: 89.2% closure to 63.8% grouping' },
     'AY 2026-27': { att: '39,390', sub: 'Unique verified teachers in AY 2026-27 (Peak Aug 2026: 23,785 across 3 rounds)', clusters: '12,940', csub: 'Aug, Sep & Nov 2026 active cycles (3 rounds)', c3lbl: 'AY 26-27 Pedagogy Score', c3: '58.7%', c3sub: '3-round avg (55.9% Aug, 64.6% Sep, 55.6% Nov | 80% Scenario)', c4lbl: 'Scenario Accuracy Avg', c4: '52.8%', c4sub: '48.0% Aug, 61.2% Sep, 49.2% Nov scenario accuracy' },
     'COVID': { att: '0', sub: 'Covid era (Before Apr 2023) ran DIKSHA courses only', clusters: '0', csub: 'Digital-only period', c3lbl: 'Pedagogy Quiz Avg', c3: 'N/A', c3sub: 'Digital-only era', c4lbl: 'Classroom Alignment', c4: 'N/A', c4sub: 'Digital-only era' },
-    'POST_COVID': { att: '54,238', sub: 'Post-Covid unique verified teachers across all 12 CLSS rounds', clusters: '15,480', csub: 'Attending 3+ consecutive rounds across all 55 districts', c3lbl: 'Average Score Gain', c3: 'g = 0.42', c3sub: 'Average score gain across 10 classroom topics', c4lbl: 'Safe Classroom Climate', c4: '48.0%', c4sub: 'Gap vs 75.0% target (even though ratings look high at 4.80/5.00)' }
+    'POST_COVID': { att: '54,238', sub: 'Post-Covid unique verified teachers across all 12 CLSS rounds', clusters: '15,480', csub: 'Attending 3+ consecutive rounds across all 55 districts', c3lbl: 'AY 26-27 Pedagogy Score', c3: '58.7%', c3sub: '3-round avg (55.9% Aug, 64.6% Sep, 55.6% Nov)', c4lbl: 'Safe Classroom Climate', c4: '48.0%', c4sub: 'Gap vs 75.0% target (even though ratings look high at 4.80/5.00)' }
   };
 
   let selectedInPersonKey = 'ALL_INPERSON';
@@ -9628,7 +9628,7 @@
   };
 
   const DIGITAL_YEAR_KPI_MAP = {
-    'ALL': { l1: 'Middle Course Completion Rate', v1: '48.3%', s1: 'Midpoint across all 19 state digital courses', l2: 'Average Score Gain', v2: 'g = 0.38', s2: 'Average score gain across before-and-after tests', l3: 'Big Drop at Course 4', v3: '-61.8%', s3: 'Drop from Course 3 (78.2%) to Course 4 (21.2%)', l4: 'Finish Course 1 to Course 6', v4: '15.6%', s4: 'Completing Course 1 who finish Course 6' },
+    'ALL': { l1: 'Middle Course Completion Rate', v1: '48.3%', s1: 'Midpoint across all 19 state digital courses', l2: 'Average Score Gain', v2: '+6.1 pp', s2: 'Average before-to-after test gain across 15 courses', l3: 'Big Drop at Course 4', v3: '-61.8%', s3: 'Drop from Course 3 (78.2%) to Course 4 (21.2%)', l4: 'Finish Course 1 to Course 6', v4: '15.6%', s4: 'Completing Course 1 who finish Course 6' },
     'POST_COVID': { l1: 'Post-Covid Digital Learners', v1: '142,300', s1: 'Completed MA C2-C6, PSP 3-5, ECE, NAS & PLC', l2: 'Top FLN Gain (Course 3)', v2: '+20.3%', s2: 'Mission Ankur Course 3 (Pre: 49.2% to Post: 69.4%)', l3: 'Course 6 Mentor Rebound', v3: '69.99%', s3: 'Recovered from 21.21% cliff in Course 4', l4: 'Peak Assessment Mastery', v4: '83.4%', s4: 'National Achievement Survey (NAS Post-Test)' },
     'AY 2022-23': { l1: 'AY 2022-23 Digital Learners', v1: '130,854', s1: 'Months: Dec 2022 to Mar 2023 (MA C1 & PSP 1-2)', l2: 'Course 1 Completion Rate', v2: '85.6%', s2: '114,575 completions in Mission Ankur Course 1', l3: 'PSP Course 2 Gain', v3: '+20.9%', s3: 'Pre: 44.6% to Post: 65.5%', l4: 'Course 1 Post-Test Avg', v4: '44.5%', s4: 'Foundational primary math baseline' },
     'AY 2023-24': { l1: 'AY 2023-24 Digital Learners', v1: '125,100', s1: 'Months: Apr 2023 to Mar 2024 (MA C2, C3 & PSP 3)', l2: 'Course 2 Completion Rate', v2: '81.0%', s2: '102,081 completions in Number Sense', l3: 'Course 3 Learning Gain', v3: '+20.3%', s3: 'Pre: 49.2% to Post: 69.4% (Place Value)', l4: 'Course 3 Post-Test Avg', v4: '69.4%', s4: 'Highest FLN knowledge gain in portfolio' },
