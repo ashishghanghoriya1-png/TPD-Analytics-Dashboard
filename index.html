@@ -2365,17 +2365,18 @@
           <div class="kpi-mini-val" id="clss-kpi-closure">g = 0.42</div>
           <div class="kpi-mini-sub" id="clss-kpi-closure-sub">Normalized Hake gain across 10 curriculum scenarios</div>
         </div>
-        <div class="kpi-mini-card" style="border-top: 3px solid var(--rose-primary);">
+        <div class="kpi-mini-card" style="border: 1.5px solid #C084FC; border-top: 3px solid #7C3AED; background: #FAF5FF;">
+          <span class="eds-badge" style="display: inline-block; font-size: 0.62rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; border: 1px solid #C084FC; padding: 1px 6px; border-radius: 9999px; margin-bottom: 3px;">EDS Study (Separate Research, N=60)</span>
           <div class="kpi-mini-label" id="clss-kpi-climate-label">Safe Classroom Climate</div>
           <div class="kpi-mini-val" id="clss-kpi-climate">48.0%</div>
-          <div class="kpi-mini-sub" id="clss-kpi-climate-sub">Critical gap vs 75.0% target (4.80/5.00 comfort trap)</div>
+          <div class="kpi-mini-sub" id="clss-kpi-climate-sub">Observed in N=60 EDS study vs 75.0% target (4.80/5.00 comfort trap)</div>
         </div>
       </div>
       
     <!-- EDS Contextual Timeline Milestone Strip -->
     <div style="background: var(--surface); border: 1px solid var(--surface-border); border-radius: 10px; padding: 0.85rem 1.15rem; margin-top: 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
       <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #FEF3C7; color: #D97706; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.05em;">TIMELINE OPERATIONAL CONTEXT</span>
-      <span style="font-size: 0.76rem; color: var(--text-body);"><strong>Oct &amp; Nov Dips:</strong> Assembly Elections &amp; BLO Voter Surveys (43.7% administrative displacement) + Kharif Harvest.</span>
+      <span style="font-size: 0.76rem; color: var(--text-body);"><strong>Oct &amp; Nov Dips:</strong> Assembly Elections &amp; BLO Voter Surveys (<span class="eds-badge" style="font-size:0.62rem;font-family:var(--font-mono);font-weight:800;background:#F3E8FF;color:#6B21A8;border:1px solid #C084FC;padding:1px 5px;border-radius:9999px;">EDS Study, N=183</span> 43.7% admin displacement) + Kharif Harvest.</span>
       <span style="color: var(--surface-border);">|</span>
       <span style="font-size: 0.76rem; color: var(--text-body);"><strong>March Flatness:</strong> Annual State Board Exam Supervision &amp; Evaluation Duties.</span>
       <span style="color: var(--surface-border);">|</span>
@@ -2499,7 +2500,7 @@
       </div>
     </div>
 
-    <!-- INTERACTIVE MONTHLY DO-TO-CLUSTER CASCADE EXCEPTION MAP -->
+    <!-- MONTHLY DO-TO-CLUSTER CASCADE EXCEPTION MAP -->
     <div class="panel" id="cascade-exception-map-panel" style="margin-top: 1.25rem; border-top: 4px solid #DC2626;">
       <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: flex-start;">
         <div>
@@ -2682,6 +2683,106 @@
       </div>
     </div>
 
+    <!-- CLSS 12-ROUND PROGRESSION, FACILITATOR SENTIMENT & CORRELATION -->
+    <div class="panel" id="clss-facilitator-progression-panel" style="margin-bottom: 1.5rem; border-top: 4px solid #059669;">
+      <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: flex-start;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap;">
+            <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #DCFCE7; color: #166534; padding: 2px 8px; border-radius: 9999px; border: 1px solid #86EFAC;">FACTUAL CLSS RECORDS (12 ROUNDS)</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Sep 2024 to Nov 2026 Across 3 Academic Years</span>
+          </div>
+          <div class="panel-title">CLSS Score Progression, Facilitator Feedback, and Liking vs. Session Results</div>
+          <div class="panel-desc">How CLSS participant scores moved across all 12 rounds, what facilitators wrote in open-ended comments, and how facilitator clarity and liking link to better cluster sessions.</div>
+        </div>
+      </div>
+
+      <!-- 12-Round Score Progression Chart (SVG) -->
+      <div style="background: #F8FAFC; border: 1px solid var(--surface-border); border-radius: 10px; padding: 1rem; margin-top: 0.75rem; margin-bottom: 1.25rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem;">
+          <strong style="font-size: 0.85rem; color: var(--text-main);">12-Round Participant Score Progression (% of Max Rating)</strong>
+          <span style="font-size: 0.72rem; color: var(--text-muted);">Note: AY 24-25 uses 1-5 rating; AY 25-26 uses 0-5 (Q136); AY 26-27 uses 0-5 Trust (Q91) due to shifted raw columns in Q92/Q93.</span>
+        </div>
+        <svg id="clss-12round-svg" viewBox="0 0 820 210" width="100%" style="max-width: 100%; height: auto; display: block;" role="img" aria-label="12-round CLSS score progression from Sep 2024 to Nov 2026">
+          <!-- Grid lines -->
+          <line x1="55" y1="25" x2="800" y2="25" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+          <line x1="55" y1="65" x2="800" y2="65" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+          <line x1="55" y1="105" x2="800" y2="105" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+          <line x1="55" y1="145" x2="800" y2="145" stroke="#CBD5E1"/>
+          <text x="46" y="29" text-anchor="end" font-size="10" fill="#64748B" font-family="monospace">100%</text>
+          <text x="46" y="69" text-anchor="end" font-size="10" fill="#64748B" font-family="monospace">90%</text>
+          <text x="46" y="109" text-anchor="end" font-size="10" fill="#64748B" font-family="monospace">80%</text>
+          <text x="46" y="149" text-anchor="end" font-size="10" fill="#64748B" font-family="monospace">70%</text>
+
+          <!-- AY Dividers -->
+          <line x1="292" y1="15" x2="292" y2="155" stroke="#94A3B8" stroke-dasharray="4,3"/>
+          <line x1="604" y1="15" x2="604" y2="155" stroke="#94A3B8" stroke-dasharray="4,3"/>
+          <text x="170" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#0369A1">AY 2024-25 (1-5 Scale)</text>
+          <text x="448" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">AY 2025-26 (0-5 Q136)</text>
+          <text x="702" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#6D28D9">AY 2026-27 (0-5 Q91)</text>
+
+          <!-- Polylines per AY (y = 145 - (pct - 70)*4) -->
+          <!-- AY 24-25: Sep24(73.59->130.6), Oct24(74.00->129.0), Dec24(74.70->126.2), Jan25(74.92->125.3) -->
+          <polyline fill="none" stroke="#0284C7" stroke-width="2.5" points="85,131 147,129 209,126 271,125"/>
+          <!-- AY 25-26: Aug25(93.29->51.8), Sep25(93.52->50.9), Nov25(92.97->53.1), Dec25(93.79->49.8), Jan26(93.79->49.8) -->
+          <polyline fill="none" stroke="#059669" stroke-width="2.5" points="325,52 387,51 449,53 511,50 573,50"/>
+          <!-- AY 26-27: Aug26(96.33->39.7), Sep26(96.08->40.7), Nov26(92.98->53.1) -->
+          <polyline fill="none" stroke="#7C3AED" stroke-width="2.5" points="635,40 697,41 759,53"/>
+
+          <!-- Data Points & Labels -->
+          <g font-size="9.5" font-family="monospace" font-weight="700" text-anchor="middle">
+            <circle cx="85" cy="131" r="4" fill="#0284C7"/><text x="85" y="122" fill="#0369A1">73.6%</text><text x="85" y="168" fill="#475569">Sep 24</text>
+            <circle cx="147" cy="129" r="4" fill="#0284C7"/><text x="147" y="120" fill="#0369A1">74.0%</text><text x="147" y="168" fill="#475569">Oct 24</text>
+            <circle cx="209" cy="126" r="4" fill="#0284C7"/><text x="209" y="117" fill="#0369A1">74.7%</text><text x="209" y="168" fill="#475569">Dec 24</text>
+            <circle cx="271" cy="125" r="4" fill="#0284C7"/><text x="271" y="116" fill="#0369A1">74.9%</text><text x="271" y="168" fill="#475569">Jan 25</text>
+
+            <circle cx="325" cy="52" r="4" fill="#059669"/><text x="325" y="43" fill="#047857">93.3%</text><text x="325" y="168" fill="#475569">Aug 25</text>
+            <circle cx="387" cy="51" r="4" fill="#059669"/><text x="387" y="42" fill="#047857">93.5%</text><text x="387" y="168" fill="#475569">Sep 25</text>
+            <circle cx="449" cy="53" r="4" fill="#DC2626"/><text x="449" y="68" fill="#DC2626">93.0% (Dip)</text><text x="449" y="168" fill="#DC2626">Nov 25</text>
+            <circle cx="511" cy="50" r="4" fill="#059669"/><text x="511" y="41" fill="#047857">93.8%</text><text x="511" y="168" fill="#475569">Dec 25</text>
+            <circle cx="573" cy="50" r="4" fill="#059669"/><text x="573" y="41" fill="#047857">93.8%</text><text x="573" y="168" fill="#475569">Jan 26</text>
+
+            <circle cx="635" cy="40" r="4" fill="#7C3AED"/><text x="635" y="31" fill="#6D28D9">96.3%</text><text x="635" y="168" fill="#475569">Aug 26</text>
+            <circle cx="697" cy="41" r="4" fill="#7C3AED"/><text x="697" y="32" fill="#6D28D9">96.1%</text><text x="697" y="168" fill="#475569">Sep 26</text>
+            <circle cx="759" cy="53" r="4" fill="#D97706"/><text x="759" y="68" fill="#B45309">93.0%</text><text x="759" y="168" fill="#475569">Nov 26</text>
+          </g>
+
+          <!-- Attendance counts footer inside SVG -->
+          <g font-size="8.5" font-family="monospace" fill="#64748B" text-anchor="middle">
+            <text x="85" y="184">25,083</text><text x="147" y="184">26,814</text><text x="209" y="184">24,320</text><text x="271" y="184">26,576</text>
+            <text x="325" y="184">25,512</text><text x="387" y="184">22,139</text><text x="449" y="184">13,658</text><text x="511" y="184">17,737</text><text x="573" y="184">18,221</text>
+            <text x="635" y="184">23,785</text><text x="697" y="184">23,169</text><text x="759" y="184">22,154</text>
+          </g>
+          <text x="46" y="184" text-anchor="end" font-size="8.5" fill="#64748B" font-family="monospace">n=</text>
+        </svg>
+      </div>
+
+      <!-- Facilitator Liking vs Performance Correlations + Feedback Trends -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem;">
+        <!-- Correlation Card -->
+        <div style="background: #FFFFFF; border: 1px solid var(--surface-border); border-left: 4px solid #0284C7; border-radius: 10px; padding: 1rem;">
+          <div style="font-size: 0.85rem; font-weight: 800; color: #0369A1; margin-bottom: 0.45rem;">Does Facilitator Liking &amp; Clarity Improve Sessions?</div>
+          <p style="font-size: 0.78rem; color: var(--text-body); line-height: 1.5; margin-bottom: 0.65rem;">
+            Yes. Across 3 academic years, sessions led by facilitators who felt clear and positive about CLSS scored higher with participants and monitors:
+          </p>
+          <ul style="margin: 0; padding-left: 1.1rem; font-size: 0.77rem; color: var(--text-body); line-height: 1.55;">
+            <li style="margin-bottom: 0.35rem;"><strong>AY 2024-25 (10,524 clusters):</strong> Facilitator rating vs Participant rating shows <strong>r = 0.1835</strong> (p = 2.49e-80). High-liking clusters (&gt;=4, n=7,620) averaged <strong>3.743</strong> vs <strong>3.582</strong> for low-liking clusters (&lt;=3, n=1,224). Monitor ratings also rose (r = 0.0550, n=2,642).</li>
+            <li style="margin-bottom: 0.35rem;"><strong>AY 2026-27 (9,814 matched DO facilitators):</strong> Clear understanding at District Orientation (Q39) strongly predicts using teaching design principles in cluster sessions (<strong>r = 0.3592</strong>, p = 1.08e-296).</li>
+            <li><strong>AY 2025-26 (12,337 clusters):</strong> Applying design principles (r = 0.0660) and having no session barriers (r = 0.0554) both link to higher teacher satisfaction.</li>
+          </ul>
+        </div>
+
+        <!-- Facilitator Feedback Trends Card -->
+        <div style="background: #FFFFFF; border: 1px solid var(--surface-border); border-left: 4px solid #D97706; border-radius: 10px; padding: 1rem;">
+          <div style="font-size: 0.85rem; font-weight: 800; color: #B45309; margin-bottom: 0.45rem;">What Facilitators Wrote in Feedback Comments (2024 to 2026)</div>
+          <ul style="margin: 0; padding-left: 1.1rem; font-size: 0.77rem; color: var(--text-body); line-height: 1.55;">
+            <li style="margin-bottom: 0.35rem;"><strong>AY 2024-25 DO Comments:</strong> Positive appreciation stayed at 37.7% to 44.0% across 15,056 substantive comments, with Pedagogy/Content (10.9% to 20.2%) and Venue/Logistics (12.6% to 13.0%) as top asks.</li>
+            <li style="margin-bottom: 0.35rem;"><strong>AY 2025-26 Cluster Challenges (Q125):</strong> Facilitators reporting "no challenge" stayed at 83.3% to 87.0% except during the Nov 2025 dip (79.0%), when low attendance spiked to <strong>23.25%</strong>. "Needed extra info" stayed steady at 11.1% to 12.4%.</li>
+            <li><strong>AY 2026-27 Open Comments (Q81 Cluster &amp; Q54 DO):</strong> Positive appreciation climbed from 23.99% (Aug) to 31.45% (Nov) in clusters and 40.48% to 50.88% in DO. However, <strong>Digital, Portal &amp; AI tool issues jumped to 24.73% in Nov 2026</strong> cluster comments (15.14% in DO) during the AI Prompting round.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
     <details class="concise-drawer">
   <summary>
     <div>
@@ -2762,7 +2863,7 @@
               </td>
             </tr>
             <tr style="border-bottom: 1px solid var(--surface-border);">
-              <td style="padding: 10px 12px; font-weight: 700; color: var(--text-main);">Psychological Safety in Practice</td>
+              <td style="padding: 10px 12px; font-weight: 700; color: var(--text-main);">Psychological Safety in Practice <span class="eds-badge" style="font-size:0.62rem;font-family:var(--font-mono);font-weight:800;background:#F3E8FF;color:#6B21A8;border:1px solid #C084FC;padding:1px 5px;border-radius:9999px;margin-left:4px;">EDS Study (N=60)</span></td>
               <td style="padding: 10px 12px; font-family: var(--font-mono); color: var(--text-muted);">75.0%</td>
               <td style="padding: 10px 12px; font-family: var(--font-mono); font-weight: 800; color: var(--text-main);">48.0%</td>
               <td style="padding: 10px 12px; font-family: var(--font-mono); font-weight: 800; color: var(--rose-primary);">-27.0%</td>
@@ -2973,7 +3074,8 @@
           </div>
 
           <!-- Topic 6: Safe Climate -->
-          <div style="background: #FFFFFF; border: 1px solid var(--surface-border); border-left: 4px solid #EF4444; border-radius: 8px; padding: 1rem;">
+          <div style="background: #FAF5FF; border: 1.5px solid #C084FC; border-left: 4px solid #7C3AED; border-radius: 8px; padding: 1rem;">
+            <span class="eds-badge" style="display: inline-block; font-size: 0.62rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; border: 1px solid #C084FC; padding: 1px 6px; border-radius: 9999px; margin-bottom: 4px;">EDS Study (Separate Research, N=60)</span>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
               <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-heading);">Safe &amp; Fear-Free Learning Climate</span>
               <span style="font-size: 0.7rem; font-weight: 700; color: #B91C1C; background: #FEE2E2; padding: 2px 6px; border-radius: 4px;">August 2026</span>
@@ -3333,7 +3435,7 @@
 <div class="panel" style="margin-bottom: 1.5rem; border-top: 4px solid var(--purple-primary);">
       <div class="panel-header">
         <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
-          <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: var(--purple-subtle); color: var(--purple-primary); padding: 2px 7px; border-radius: 4px; border: 1px solid var(--purple-border); text-transform: uppercase;">FIELD TRANSMISSION AUDIT</span>
+          <span class="eds-badge" style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; padding: 2px 8px; border-radius: 9999px; border: 1px solid #C084FC;">EDS Study (Separate Research, N=60)</span>
           <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Root Cause Diagnostic Analysis</span>
         </div>
         <h2 class="panel-title" style="margin: 0; font-size: 1.15rem;">Ecosystem Diagnostic: Why Field Practices Diverged from Targets</h2>
@@ -4126,25 +4228,25 @@
           <div class="kpi-mini-val" id="inperson-kpi-participants">80,035</div>
           <div class="kpi-mini-sub" id="inperson-kpi-sub">General Pedagogy (6,541), Subject Pedagogy (41,883) &amp; CRO SRG (263)</div>
         </div>
-        <div class="kpi-mini-card" style="border-top: 3px solid var(--blue-primary);">
-          <div class="kpi-mini-label" id="inperson-kpi-surveys-label">Practical Classroom Utility</div>
-          <div class="kpi-mini-val" id="inperson-kpi-surveys">41.2%</div>
-          <div class="kpi-mini-sub" id="inperson-kpi-surveys-sub">Teachers citing actionable routines (vs 82% general readiness)</div>
-        </div>
         <div class="kpi-mini-card" style="border-top: 3px solid var(--emerald-primary);">
-          <div class="kpi-mini-label" id="inperson-kpi-clarity-label">Handbook &amp; Trainer Readiness</div>
-          <div class="kpi-mini-val" id="inperson-kpi-clarity">3.43 / 4.00</div>
-          <div class="kpi-mini-sub" id="inperson-kpi-clarity-sub">Trainer readiness rated 3.28 / 4.00 (82.0%)</div>
+          <div class="kpi-mini-label" id="inperson-kpi-surveys-label">Overall Satisfaction (C+D)</div>
+          <div class="kpi-mini-val" id="inperson-kpi-surveys">93.1%</div>
+          <div class="kpi-mini-sub" id="inperson-kpi-surveys-sub">Teachers 93.12% | MTs 95.54% (50,864 STT forms, A/B/C/D fixed)</div>
+        </div>
+        <div class="kpi-mini-card" style="border-top: 3px solid var(--blue-primary);">
+          <div class="kpi-mini-label" id="inperson-kpi-clarity-label">Activity &amp; Material Rating</div>
+          <div class="kpi-mini-val" id="inperson-kpi-clarity">93.5%</div>
+          <div class="kpi-mini-sub" id="inperson-kpi-clarity-sub">Activities 93.50% | Inclusion 95.28% | Materials 93.99%</div>
         </div>
         <div class="kpi-mini-card" style="border-top: 3px solid var(--rose-primary);">
-          <div class="kpi-mini-label" id="inperson-kpi-practice-label">Hands-On Role-Play Rating</div>
-          <div class="kpi-mini-val" id="inperson-kpi-practice">1.37 / 4.00</div>
-          <div class="kpi-mini-sub" id="inperson-kpi-practice-sub">Critical gap in 100-teacher lecture halls</div>
+          <div class="kpi-mini-label" id="inperson-kpi-practice-label">Science &amp; SSt Pre-Post Gain</div>
+          <div class="kpi-mini-val" id="inperson-kpi-practice">+1.58 pp</div>
+          <div class="kpi-mini-sub" id="inperson-kpi-practice-sub">MT SSt +1.58 pp, Sci +2.61 pp vs 10 pp target (Maths +12.92 pp)</div>
         </div>
         <div class="kpi-mini-card" style="border-top: 3px solid #7C3AED;">
-          <div class="kpi-mini-label" id="inperson-kpi-penalty-label">Lecture Hall Penalty Ratio</div>
-          <div class="kpi-mini-val" id="inperson-kpi-penalty" style="color: #7C3AED;">2.50x</div>
-          <div class="kpi-mini-sub" id="inperson-kpi-penalty-sub">Clarity (3.43) vs Role-Play (1.37) gap</div>
+          <div class="kpi-mini-label" id="inperson-kpi-penalty-label">BTT Unlaunched Batches</div>
+          <div class="kpi-mini-val" id="inperson-kpi-penalty" style="color: #7C3AED;">22.6%</div>
+          <div class="kpi-mini-sub" id="inperson-kpi-penalty-sub">49 of 217 batches not launched (launched hit 95.5% attendance)</div>
         </div>
       </div>
 
@@ -4165,12 +4267,150 @@
         </div>
 
         <div id="inperson-practice-visual" style="background: var(--surface); border: 1px solid var(--surface-border); border-radius: 14px; padding: 1rem; box-shadow: var(--shadow-card);">
-          <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.2rem;">Workshop Quality Ratings (Out of 4.00)</div>
-          <div id="inperson-practice-chart-sub" style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.65rem;">50,864 survey records: clarity high, hands-on practice low</div>
+          <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.2rem;">STT 24-25 Positive Ratings (% Rated C or D, 1 to 4 Scale)</div>
+          <div id="inperson-practice-chart-sub" style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.65rem;">50,864 survey records (corrected from bare A/B/C/D coding)</div>
           <svg id="inperson-practice-chart-svg" viewBox="0 0 420 112" width="100%" height="112" style="display:block;"></svg>
         </div>
       </div>
       
+
+      <!-- IPT IMPACT VS GAPS + FORM COLUMNS EXPLORER + MISSING COLUMN RECOMMENDATIONS -->
+      <div class="panel" id="ipt-audit-explorer-panel" style="margin-bottom: 1.5rem; border-top: 4px solid #D97706;">
+        <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: flex-start;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap;">
+              <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #FEF3C7; color: #92400E; padding: 2px 8px; border-radius: 9999px; border: 1px solid #FCD34D;">IPT FORMS &amp; IMPACT AUDIT</span>
+              <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">8 Workbooks Audited (IPT V2, STT 24-25, BTT 23-24, CRO SRG, RF 25-26 &amp; 26-27)</span>
+            </div>
+            <div class="panel-title">In-Person Impact vs. Gaps, Form Columns Explorer, and New Column Recommendations</div>
+            <div class="panel-desc">Full audit of every sheet and question in the In-Person Training forms, where the program shows real impact vs. gaps, and 9 new columns to fix tracking blind spots.</div>
+          </div>
+        </div>
+
+        <!-- Impact vs Gaps Side-by-Side -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; margin-top: 0.75rem; margin-bottom: 1.25rem;">
+          <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-left: 4px solid #059669; border-radius: 10px; padding: 1rem;">
+            <div style="font-size: 0.85rem; font-weight: 800; color: #166534; margin-bottom: 0.45rem;">Where In-Person Training Shows Real Impact</div>
+            <ul style="margin: 0; padding-left: 1.1rem; font-size: 0.77rem; color: #14532D; line-height: 1.55;">
+              <li style="margin-bottom: 0.35rem;"><strong>High Satisfaction &amp; Inclusion (STT 24-25, n=50,864):</strong> Teachers rated overall satisfaction <strong>93.12%</strong> positive (C+D), activities <strong>93.50%</strong>, inclusion <strong>95.28%</strong>, and materials <strong>93.99%</strong>. Master Trainers rated 95.54% to 97.01%.</li>
+              <li style="margin-bottom: 0.35rem;"><strong>Strong Attendance When Launched (BTT 23-24):</strong> 6,554 teachers (6,553 unique IDs) averaged <strong>95.50%</strong> attendance across 5-day workshops.</li>
+              <li style="margin-bottom: 0.35rem;"><strong>CRO SRG Test Completion:</strong> 235 of 263 SRGs (<strong>89.35%</strong>) across 7 batches completed both Pre and Post tests.</li>
+              <li><strong>MT Maths Knowledge Gain &amp; CRO Baseline:</strong> MT Maths gained <strong>+12.92 pp</strong> (beating the 10 pp target), and <strong>63%</strong> of MT CRO visits showed 3 or more pedagogy techniques used in class.</li>
+            </ul>
+          </div>
+
+          <div style="background: #FFF1F2; border: 1px solid #FECDD3; border-left: 4px solid #DC2626; border-radius: 10px; padding: 1rem;">
+            <div style="font-size: 0.85rem; font-weight: 800; color: #9F1239; margin-bottom: 0.45rem;">Critical Gaps &amp; Form Bugs Found</div>
+            <ul style="margin: 0; padding-left: 1.1rem; font-size: 0.77rem; color: #881337; line-height: 1.55;">
+              <li style="margin-bottom: 0.35rem;"><strong>Subject Gain Gap:</strong> MT Science gained only <strong>+2.61 pp</strong> and Social Science <strong>+1.58 pp</strong> (vs 10 pp target). Teachers missed the 15 pp target in all 3 subjects (Maths +9.50, Sci +5.83, SSt +5.27 pp).</li>
+              <li style="margin-bottom: 0.35rem;"><strong>Unlaunched BTT Batches:</strong> 49 of 217 batches (<strong>22.58%</strong>) in Batch Launch Status (and 274 of 548 in 15th-cycle tracking) never launched.</li>
+              <li style="margin-bottom: 0.35rem;"><strong>Blank RF Indicators:</strong> SRG pre-post gain (RF 3.3) and Year 1 CRO transfer (RF 11.4, 11.6) say "Not measured"; indicators 5.1-5.5, 6.3, 8.1-8.3, 9.2 have blank actuals.</li>
+              <li><strong>A/B/C/D Coding Bug Fixed:</strong> STT 24-25 stored bare A/B/C/D codes without labels, causing older district summaries to show an inverted 1.37 score instead of 93.12% positive. Also 8,981 repeat rows, 96.58% blank Training name, and 33.46% missing District/Block in CRO SRG.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Form Columns Explorer -->
+        <div style="background: #F8FAFC; border: 1px solid var(--surface-border); border-radius: 10px; padding: 1rem; margin-bottom: 1.25rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+            <div>
+              <strong style="font-size: 0.88rem; color: var(--text-main);">IPT Form Columns &amp; Questions Explorer</strong>
+              <div id="iptExplorerSubtitle" style="font-size: 0.74rem; color: var(--text-muted);">Select a form or workbook to inspect every column, fill rate, and sample value.</div>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <select id="iptDatasetSelect" onchange="renderIptExplorer()" style="padding: 5px 10px; border-radius: 6px; border: 1px solid var(--surface-border); font-size: 0.76rem; font-weight: 700; background: #FFFFFF; cursor: pointer;">
+                <option value="IPT_V2">IPT V2 Feedback Form (28 Questions)</option>
+                <option value="STT_RAW">STT 24-25 Raw Responses (25 Columns, 50,864 Rows)</option>
+                <option value="BTT_ATT">BTT 23-24 Attendance Sheet (6,554 Rows)</option>
+                <option value="CRO_SRG">CRO SRG 24-25 Assessment (263 SRGs)</option>
+                <option value="RF_26_27">IPT Result Framework 26-27 (Tracking 25-26)</option>
+              </select>
+              <input id="iptColSearch" type="text" oninput="renderIptExplorer()" placeholder="Filter columns or questions..." style="padding: 5px 10px; border-radius: 6px; border: 1px solid var(--surface-border); font-size: 0.76rem; width: 210px; background: #FFFFFF;" />
+            </div>
+          </div>
+          <div style="max-height: 310px; overflow-y: auto; border: 1px solid var(--surface-border); border-radius: 8px; background: #FFFFFF;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.77rem; text-align: left;">
+              <thead id="iptExplorerHead"></thead>
+              <tbody id="iptExplorerBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 9 Recommended New Columns -->
+        <div>
+          <div style="font-size: 0.88rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.35rem;">9 Recommended New Columns to Add to the IPT Form</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.65rem;">Adding these fields fixes the missing role split, blank RF indicators, anonymity contradiction, and inverted A/B/C/D scale bug.</div>
+          <div style="overflow-x: auto; border: 1px solid var(--surface-border); border-radius: 8px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.77rem; text-align: left;">
+              <thead>
+                <tr style="background: var(--surface-subtle); border-bottom: 2px solid var(--surface-border);">
+                  <th style="padding: 8px 10px; font-weight: 800;">Proposed Column</th>
+                  <th style="padding: 8px 10px; font-weight: 800;">Question (Hindi / English)</th>
+                  <th style="padding: 8px 10px; font-weight: 800;">Format</th>
+                  <th style="padding: 8px 10px; font-weight: 800;">Tracking Gap Addressed</th>
+                </tr>
+              </thead>
+              <tbody>
+              <tr style="border-bottom: 1px solid var(--surface-border);">
+                <td style="padding: 7px 10px; font-family: var(--font-mono); font-weight: 700; color: #0369A1;">1. participant_role</td>
+                <td style="padding: 7px 10px; font-size: 0.77rem;">आपकी भूमिका / Your Role (Teacher / Master Trainer / SRG)</td>
+                <td style="padding: 7px 10px; font-size: 0.75rem; color: var(--text-muted);">Single-select dropdown</td>
+                <td style="padding: 7px 10px; font-size: 0.76rem; color: var(--text-body);">Separates SRG (RF 5.x), MT (RF 6.x-8.x), and Teacher (RF 9.x-11.x) responses cleanly; fixes STT 24-25 where MTs skipped teacher-only questions.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--surface-border);">
+                <td style="padding: 7px 10px; font-family: var(--font-mono); font-weight: 700; color: #0369A1;">2. subject_and_grade_taught</td>
+                <td style="padding: 7px 10px; font-size: 0.77rem;">आप कौन-सा विषय और कक्षा पढ़ाते हैं? / Which subject and grade band do you teach?</td>
+                <td style="padding: 7px 10px; font-size: 0.75rem; color: var(--text-muted);">Multi-select or structured dropdown (Maths, Science, Social Science, Hindi, English, FLN/Grades 1-5, 6-8, 9-10)</td>
+                <td style="padding: 7px 10px; font-size: 0.76rem; color: var(--text-body);">Explains the large subject gap in RF 7.2 and 10.2 (Maths +12.92 pp MT / +9.50 pp Teacher vs Science +2.61 / +5.83 and Social Science +1.58 / +5.27).</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--surface-border);">
+                <td style="padding: 7px 10px; font-family: var(--font-mono); font-weight: 700; color: #0369A1;">3. training_batch_and_modality</td>
+                <td style="padding: 7px 10px; font-size: 0.77rem;">प्रशिक्षण बैच कोड और स्तर / Training Batch ID, Training Type (General Pedagogy / Subject Pedagogy / CRO SRG), and Level (State / District / Block)</td>
+                <td style="padding: 7px 10px; font-size: 0.75rem; color: var(--text-muted);">Pre-filled metadata / dropdown</td>
+                <td style="padding: 7px 10px; font-size: 0.76rem; color: var(--text-body);">Fixes 96.58% null Training name in STT 24-25 and links V2 feedback directly to BTT/ShikshaMP batch launch records.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--surface-border);">
+                <td style="padding: 7px 10px; font-family: var(--font-mono); font-weight: 700; color: #0369A1;">4. pre_post_test_completion_and_id</td>
+                <td style="padding: 7px 10px; font-size: 0.77rem;">क्या आपने प्री-टेस्ट और पोस्ट-टेस्ट दोनों पूरे किए? / Did you complete both Pre-Test and Post-Test? (Yes both / Pre only / Post only / Neither)</td>
+                <td style="padding: 7px 10px; font-size: 0.75rem; color: var(--text-muted);">Single-select + anonymized linkage key (only if form is not anonymous; remove anonymity claim if Employee code is kept)</td>
+                <td style="padding: 7px 10px; font-size: 0.76rem; color: var(--text-body);">Resolves the contradiction in V2 (claims anonymous on Row 2 while collecting Employee code on Row 4) and enables linking satisfaction to actual knowledge gain (RF 3.3, 7.2, 10.2).</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--surface-border);">
+                <td style="padding: 7px 10px; font-family: var(--font-mono); font-weight: 700; color: #0369A1;">5. prior_cycle_classroom_application</td>
+                <td style="padding: 7px 10px; font-size: 0.77rem;">पिछले प्रशिक्षण में सीखी गई कौन-सी 1-2 तकनीकें आपने वास्तव में कक्षा में अपनाईं? / Which 1-2 practices from your previous IPT/CLSS cycle did you actually use in class?</td>
+                <td style="padding: 7px 10px; font-size: 0.75rem; color: var(--text-muted);">Checklist + frequency (Never / 1-2 times / Weekly / Daily)</td>
+                <td style="padding: 7px 10px; font-size: 0.76rem; color: var(--text-body);">Bridges the missing link between self-reported intent (V2 Q1) and classroom execution (RF 11.2-11.7, where Year 1 had 'Not measured' for 11.4 and 11.6).</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--surface-border);">
+                <td style="padding: 7px 10px; font-family: var(--font-mono); font-weight: 700; color: #0369A1;">6. classroom_implementation_barriers</td>
+                <td style="padding: 7px 10px; font-size: 0.77rem;">कक्षा में नई रणनीतियाँ लागू करने में सबसे बड़ी बाधा क्या है? / What is the single biggest barrier to applying these methods in your classroom?</td>
+                <td style="padding: 7px 10px; font-size: 0.75rem; color: var(--text-muted);">Single-select (Large class size / Multi-grade / Lack of TLMs / Syllabus pressure / Time / Student attendance / None)</td>
+                <td style="padding: 7px 10px; font-size: 0.76rem; color: var(--text-body);">Explains why 63% CRO pedagogy usage stalls and gives actionable diagnostics beyond venue/logistics (V2 Q16 only covers training-room fixes).</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--surface-border);">
+                <td style="padding: 7px 10px; font-family: var(--font-mono); font-weight: 700; color: #0369A1;">7. confidence_pre_vs_post_retrospective</td>
+                <td style="padding: 7px 10px; font-size: 0.77rem;">इस प्रशिक्षण से पहले और अब, इस विषय को पढ़ाने में आपका आत्मविश्वास (1-5)? / Before vs After this training, how confident do you feel teaching this topic (1-5)?</td>
+                <td style="padding: 7px 10px; font-size: 0.75rem; color: var(--text-muted);">Two 1-5 numeric ratings (Before / After)</td>
+                <td style="padding: 7px 10px; font-size: 0.76rem; color: var(--text-body);">Captures self-efficacy shift when pre/post test scores are unmeasured (RF 3.3 SRG) or show tiny gains (Science/Social Science).</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--surface-border);">
+                <td style="padding: 7px 10px; font-family: var(--font-mono); font-weight: 700; color: #0369A1;">8. tlm_readiness_for_classroom</td>
+                <td style="padding: 7px 10px; font-size: 0.77rem;">क्या आपके विद्यालय में इस प्रशिक्षण के अनुसार पढ़ाने के लिए आवश्यक TLM उपलब्ध हैं? / Does your school have the TLMs needed to apply today's methods?</td>
+                <td style="padding: 7px 10px; font-size: 0.75rem; color: var(--text-muted);">Single-select (Yes all / Some / None)</td>
+                <td style="padding: 7px 10px; font-size: 0.76rem; color: var(--text-body);">Complements V2's training-room TLM question (RF 6.5 proxy) by tracking school-level TLM availability for classroom transfer (RF 11.x).</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--surface-border);">
+                <td style="padding: 7px 10px; font-family: var(--font-mono); font-weight: 700; color: #0369A1;">9. standardized_numeric_scale_labels</td>
+                <td style="padding: 7px 10px; font-size: 0.77rem;">Store numeric scores (1-4 or 1-5) alongside full Hindi+English option text, never bare A/B/C/D codes</td>
+                <td style="padding: 7px 10px; font-size: 0.75rem; color: var(--text-muted);">Schema/export standard</td>
+                <td style="padding: 7px 10px; font-size: 0.76rem; color: var(--text-body);">Prevents the A/B/C/D decoding ambiguity seen in STT 24-25 (50,864 rows) and the inverted 1.37 satisfaction score in in_person_district_benchmarks.csv.</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
     <details class="concise-drawer">
   <summary>
     <div>
@@ -4260,9 +4500,12 @@
 <div class="panel" id="qualitative-prediction-panel" style="margin-top: 1.5rem;">
 <div class="panel-header" style="flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: flex-start;">
 <div>
-<div class="panel-title">3-Year Teacher Voices and Machine Learning Predictions</div>
+<div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
+  <span class="eds-badge" style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; border: 1px solid #C084FC; padding: 2px 8px; border-radius: 9999px;">EDS Study (Separate Research)</span>
+</div>
+<div class="panel-title">3-Year Teacher Feedback Themes and Retention Patterns</div>
 <div class="panel-desc">
-Teacher feedback across 68,295 classroom entries from 2024 to 2027, analyzed with local language models and tabular retention prediction algorithms.
+Teacher feedback across 68,295 entries from 2024 to 2027, grouped into clear themes alongside separate EDS study retention models.
 </div>
 </div>
 <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
@@ -4326,11 +4569,14 @@ Discussion deepened into student practice. Teachers requested hands-on learning 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
 <!-- Left Column: Prediction Model Benchmark -->
 <div style="background: white; border: 1px solid var(--surface-border); border-radius: 8px; padding: 1.2rem;">
+<div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
+  <span class="eds-badge" style="font-size: 0.64rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; border: 1px solid #C084FC; padding: 1px 7px; border-radius: 9999px;">EDS Study (Separate Research)</span>
+</div>
 <div style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.4rem;">
-Machine Learning Engine &amp; Model Benchmarks
+Retention Prediction Accuracy Comparison
 </div>
 <p style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 1rem;">
-Evaluation of teacher retention across cycles using TabPFN (Tabular Prior-Data Transformer) alongside tree-based baselines. We use a hybrid design: local language models extract sentiment and workload tags from teacher comments, which are then passed into tabular classifiers.
+Comparing how well different statistical models predict whether a teacher returns in the next cycle, combining attendance logs with barrier tags from Hindi teacher comments.
 </p>
 <table style="width: 100%; border-collapse: collapse; font-size: 0.78rem; text-align: left; margin-bottom: 1rem;">
 <thead>
@@ -4367,7 +4613,7 @@ Evaluation of teacher retention across cycles using TabPFN (Tabular Prior-Data T
 </tbody>
 </table>
 <div style="font-size: 0.74rem; color: var(--text-muted); line-height: 1.4; background: var(--surface-subtle); padding: 8px; border-radius: 6px;">
-<strong>Why TabFM requires a hybrid pipeline:</strong> TabPFN is designed for numerical and categorical tables. Unstructured Hindi comments cannot be passed directly into tabular transformers. Local Qwen converts teacher prose into structured barriers (multi-grade burden, workload delays), which the prediction engine combines with attendance records.
+<strong>How text comments are included:</strong> TabFM works on numbers and categories, so Hindi comments are first tagged into simple barrier categories (such as multi-grade classrooms or workload delays) and then paired with attendance records.
 </div>
 </div>
 <!-- Right Column: Top District Support Priorities -->
@@ -4761,17 +5007,19 @@ Action Steps for Peepul and Rajya Shiksha Kendra
 <div class="kpi-meta" id="kpi-pedagogy-meta">Average score on classroom teaching questions.</div>
 <div class="kpi-source-note" id="kpi-pedagogy-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: 7 CLSS Monthly Cycle Pedagogy Evaluations (Avg: 78.0%)</div>
 </div>
-<div class="kpi-card">
-<div class="kpi-label" id="kpi-feedback-label">Verified Practice Transfer</div>
+<div class="kpi-card" style="border: 1.5px solid #C084FC; background: #FAF5FF;">
+<span class="eds-badge" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.65rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; border: 1px solid #C084FC; padding: 2px 7px; border-radius: 9999px; margin-bottom: 4px; width: fit-content;">EDS Study (Separate Research, N=60)</span>
+<div class="kpi-label" id="kpi-feedback-label">Classroom Practice Observed</div>
 <div class="kpi-value" id="kpi-feedback" style="color: var(--purple-primary);">48.0%</div>
-<div class="kpi-meta" id="kpi-feedback-meta">Demonstrated core pedagogy in unannounced classroom visits (26,034 teachers)</div>
-<div class="kpi-source-note" id="kpi-feedback-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: Statewide Classroom Observation Study (N=60 clusters, 103 items)</div>
+<div class="kpi-meta" id="kpi-feedback-meta">Observed classroom teaching score from separate EDS study (N=60 teachers, 35 districts)</div>
+<div class="kpi-source-note" id="kpi-feedback-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #6B21A8; background: #F3E8FF; padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: Separate EDS Classroom Study (N=60 teachers, 103 items)</div>
 </div>
-<div class="kpi-card">
+<div class="kpi-card" style="border: 1.5px solid #C084FC; background: #FAF5FF;">
+<span class="eds-badge" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.65rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; border: 1px solid #C084FC; padding: 2px 7px; border-radius: 9999px; margin-bottom: 4px; width: fit-content;">EDS Study (Separate Research, N=60)</span>
 <div class="kpi-label" id="kpi-relevance-label">Practice Implementation Gap</div>
 <div class="kpi-value" id="kpi-relevance" style="color: var(--rose-primary);">-43.0%</div>
-<div class="kpi-meta" id="kpi-relevance-meta">91% self-reported utility vs 48.0% observed classroom practice adoption</div>
-<div class="kpi-source-note" id="kpi-relevance-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #64748B; background: rgba(241, 245, 249, 0.7); padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: RSK Exit Survey vs Classroom Observation Deficit</div>
+<div class="kpi-meta" id="kpi-relevance-meta">91% self-reported utility vs 48.0% observed classroom practice in EDS study</div>
+<div class="kpi-source-note" id="kpi-relevance-source" style="margin-top: auto; font-size: 0.68rem; font-family: var(--font-mono); color: #6B21A8; background: #F3E8FF; padding: 2px 6px; border-radius: 4px; display: block; width: fit-content;">Source: RSK Exit Survey (91%) vs Separate EDS Study (48.0%, N=60)</div>
 </div>
 <div class="kpi-card">
 <div class="kpi-label" id="kpi-multiprog-label">Teachers in 2 or More Programs</div>
@@ -4787,6 +5035,7 @@ Action Steps for Peepul and Rajya Shiksha Kendra
   <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem;">
     <div style="display: flex; align-items: center; gap: 0.5rem;">
       <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #FEF3C7; color: #92400E; padding: 2px 7px; border-radius: 9999px; border: 1px solid #FCD34D; text-transform: uppercase;">POLICY CORRECTIVE ACTION</span>
+      <span class="eds-badge" style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; border: 1px solid #C084FC; padding: 2px 8px; border-radius: 9999px;">EDS Study (Separate Research, N=60)</span>
       <h3 style="margin: 0; font-size: 0.95rem; font-weight: 800; color: #78350F;">Operational Protocol: Bridging the -43.0% Classroom Implementation Deficit</h3>
     </div>
     <span style="font-size: 0.72rem; font-family: var(--font-mono); font-weight: 700; color: #92400E;">Target: Lift Observed Fidelity from 48.0% to 75.0%</span>
@@ -4797,7 +5046,7 @@ Action Steps for Peepul and Rajya Shiksha Kendra
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.85rem;">
     <div style="background: #FFFFFF; border: 1px solid #FDE68A; border-radius: 8px; padding: 0.75rem 0.9rem;">
       <div style="font-size: 0.75rem; font-weight: 800; color: #B45309; text-transform: uppercase; margin-bottom: 0.25rem;">1. Break Up Lecture Halls</div>
-      <div style="font-size: 0.76rem; color: #451A03; line-height: 1.45;">Cap workshop batches at 30 teachers instead of 100. Empirical data shows role-play ratings collapse from 3.20 to 1.37 in crowded halls, eliminating opportunities for hands-on practice.</div>
+      <div style="font-size: 0.76rem; color: #451A03; line-height: 1.45;">Cap workshop batches at 30 to 35 teachers instead of 80 to 100. Smaller groups give teachers 45 minutes of peer teaching practice and help close the Science (+2.61 pp) and Social Science (+1.58 pp) test-gain gaps.</div>
     </div>
     <div style="background: #FFFFFF; border: 1px solid #FDE68A; border-radius: 8px; padding: 0.75rem 0.9rem;">
       <div style="font-size: 0.75rem; font-weight: 800; color: #B45309; text-transform: uppercase; margin-bottom: 0.25rem;">2. Enforce 18-Day Cluster Coaching</div>
@@ -5007,7 +5256,7 @@ Action Steps for Peepul and Rajya Shiksha Kendra
       <div class="panel-header">
         <div>
           <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
-            <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: var(--purple-subtle); color: var(--purple-primary); padding: 2px 7px; border-radius: 4px; border: 1px solid var(--purple-border);">EDS GROUND-TRUTH DISCOVERY</span>
+            <span class="eds-badge" style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; padding: 2px 8px; border-radius: 9999px; border: 1px solid #C084FC;">EDS Study (Separate Research, N=60)</span>
             <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Ecosystem Diagnostic Study | N=60 Teachers Across 35 Districts</span>
           </div>
           <div class="panel-title">The STEM vs. Humanities Execution Divide</div>
@@ -5060,6 +5309,208 @@ Action Steps for Peepul and Rajya Shiksha Kendra
       </div>
     </div>
 
+
+    <!-- SECTION 1B: 3-WAY TEACHER REACH VENN DIAGRAM (211,546 VERIFIED TEACHERS) -->
+    <div class="panel" id="venn-reach-panel" style="margin-bottom: 1.5rem; border-top: 4px solid #0284C7;">
+      <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: flex-start;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap;">
+            <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #E0F2FE; color: #0369A1; padding: 2px 8px; border-radius: 9999px; border: 1px solid #BAE6FD;">FACTUAL STATEWIDE REACH</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Verified Employee IDs (AA1234 format, AY 2022-23 to AY 2026-27)</span>
+          </div>
+          <div class="panel-title">How Teachers Overlap Across Digital, CLSS, and In-Person Training</div>
+          <div class="panel-desc">Exact breakdown of 211,546 verified government teachers across the 3 training channels. Every region adds up to 100.00% with zero double counting. Click any circle or overlap number to inspect it.</div>
+        </div>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <span style="font-family: var(--font-mono); font-size: 0.75rem; background: #F1F5F9; color: #0F172A; padding: 4px 10px; border-radius: 8px; font-weight: 700; border: 1px solid #CBD5E1;">Single-Channel: 151,192 (71.47%)</span>
+          <span style="font-family: var(--font-mono); font-size: 0.75rem; background: #DCFCE7; color: #166534; padding: 4px 10px; border-radius: 8px; font-weight: 700; border: 1px solid #86EFAC;">Multi-Channel (2 or 3): 60,354 (28.53%)</span>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.25rem; align-items: center; margin-top: 0.75rem;">
+        <!-- Clean 3-Circle SVG Venn Diagram -->
+        <div style="background: #F8FAFC; border: 1px solid var(--surface-border); border-radius: 12px; padding: 0.75rem; text-align: center;">
+          <svg id="reach-venn-svg" viewBox="0 0 560 400" width="100%" style="max-width: 540px; height: auto; display: block; margin: 0 auto;" role="img" aria-label="Three-way Venn diagram of 211,546 verified teachers across Digital, CLSS, and In-Person training">
+            <!-- Digital Circle (Top) -->
+            <circle cx="280" cy="145" r="115" fill="rgba(2, 132, 199, 0.14)" stroke="#0284C7" stroke-width="2.5" style="cursor:pointer;" onclick="selectVennRegion('digital_only')"/>
+            <!-- CLSS Circle (Bottom Left) -->
+            <circle cx="205" cy="255" r="115" fill="rgba(5, 150, 105, 0.14)" stroke="#059669" stroke-width="2.5" style="cursor:pointer;" onclick="selectVennRegion('clss_only')"/>
+            <!-- In-Person Circle (Bottom Right) -->
+            <circle cx="355" cy="255" r="115" fill="rgba(217, 119, 6, 0.14)" stroke="#D97706" stroke-width="2.5" style="cursor:pointer;" onclick="selectVennRegion('in_person_only')"/>
+
+            <!-- Channel Titles -->
+            <text x="280" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#0369A1">Digital (DIKSHA): 179,000</text>
+            <text x="105" y="388" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">CLSS (12 Rounds): 68,841</text>
+            <text x="445" y="388" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309">In-Person &amp; DO: 49,608</text>
+
+            <!-- Digital Only -->
+            <g style="cursor:pointer;" onclick="selectVennRegion('digital_only')">
+              <text x="280" y="102" text-anchor="middle" font-size="18" font-weight="800" fill="#0F172A" font-family="monospace">132,846</text>
+              <text x="280" y="119" text-anchor="middle" font-size="11" font-weight="700" fill="#0369A1">Digital Only (62.80%)</text>
+            </g>
+
+            <!-- CLSS Only -->
+            <g style="cursor:pointer;" onclick="selectVennRegion('clss_only')">
+              <text x="155" y="280" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A" font-family="monospace">12,809</text>
+              <text x="155" y="296" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">CLSS Only (6.05%)</text>
+            </g>
+
+            <!-- In-Person Only -->
+            <g style="cursor:pointer;" onclick="selectVennRegion('in_person_only')">
+              <text x="405" y="280" text-anchor="middle" font-size="16" font-weight="800" fill="#0F172A" font-family="monospace">5,537</text>
+              <text x="405" y="296" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">In-Person Only (2.62%)</text>
+            </g>
+
+            <!-- Digital + CLSS Only -->
+            <g style="cursor:pointer;" onclick="selectVennRegion('digital_clss')">
+              <text x="200" y="192" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A" font-family="monospace">16,283</text>
+              <text x="200" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Digital + CLSS (7.70%)</text>
+            </g>
+
+            <!-- Digital + In-Person Only -->
+            <g style="cursor:pointer;" onclick="selectVennRegion('digital_inperson')">
+              <text x="360" y="192" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A" font-family="monospace">4,322</text>
+              <text x="360" y="206" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Digital + IP (2.04%)</text>
+            </g>
+
+            <!-- CLSS + In-Person Only -->
+            <g style="cursor:pointer;" onclick="selectVennRegion('clss_inperson')">
+              <text x="280" y="295" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A" font-family="monospace">14,200</text>
+              <text x="280" y="309" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">CLSS + IP (6.71%)</text>
+            </g>
+
+            <!-- All 3 Channels (Center) -->
+            <g style="cursor:pointer;" onclick="selectVennRegion('all_three')">
+              <rect x="236" y="209" width="88" height="44" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+              <text x="280" y="229" text-anchor="middle" font-size="15" font-weight="800" fill="#0F172A" font-family="monospace">25,549</text>
+              <text x="280" y="244" text-anchor="middle" font-size="9.5" font-weight="800" fill="#059669">All 3 (12.08%)</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Region Breakdown Table & Selected Detail Box -->
+        <div>
+          <div id="venn-detail-box" style="background: #F0F9FF; border: 1px solid #BAE6FD; border-left: 4px solid #0284C7; border-radius: 10px; padding: 0.9rem 1rem; margin-bottom: 0.85rem;">
+            <div style="font-size: 0.72rem; font-family: var(--font-mono); font-weight: 800; color: #0369A1; text-transform: uppercase;">Selected Group</div>
+            <div id="venn-detail-title" style="font-size: 1rem; font-weight: 800; color: #0F172A; margin: 2px 0;">All 3 Channels Combined: 25,549 teachers (12.08%)</div>
+            <div id="venn-detail-desc" style="font-size: 0.8rem; color: #334155; line-height: 1.45;">These teachers completed Digital DIKSHA courses, attended CLSS cluster meetings, and joined In-Person workshops or District Orientation.</div>
+          </div>
+
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.79rem;">
+            <thead>
+              <tr style="background: var(--surface-subtle); border-bottom: 2px solid var(--surface-border); text-align: left;">
+                <th style="padding: 7px 10px; font-weight: 800; color: var(--text-main);">Teacher Group</th>
+                <th style="padding: 7px 10px; font-weight: 800; color: var(--text-main); text-align: right;">Verified Teachers</th>
+                <th style="padding: 7px 10px; font-weight: 800; color: var(--text-main); text-align: right;">Share</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr onclick="selectVennRegion('digital_only')" style="cursor:pointer; border-bottom: 1px solid var(--surface-border);">
+                <td style="padding: 6px 10px; font-weight: 600;">Digital (DIKSHA) only</td>
+                <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700;">132,846</td>
+                <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono);">62.80%</td>
+              </tr>
+              <tr onclick="selectVennRegion('all_three')" style="cursor:pointer; border-bottom: 1px solid var(--surface-border); background: #F0FDF4;">
+                <td style="padding: 6px 10px; font-weight: 700; color: #166534;">All 3 channels (Digital + CLSS + In-Person)</td>
+                <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono); font-weight: 800; color: #166534;">25,549</td>
+                <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700; color: #166534;">12.08%</td>
+              </tr>
+              <tr onclick="selectVennRegion('digital_clss')" style="cursor:pointer; border-bottom: 1px solid var(--surface-border);">
+                <td style="padding: 6px 10px; font-weight: 600;">Digital and CLSS only</td>
+                <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700;">16,283</td>
+                <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono);">7.70%</td>
+              </tr>
+              <tr onclick="selectVennRegion('clss_inperson')" style="cursor:pointer; border-bottom: 1px solid var(--surface-border);">
+                <td style="padding: 6px 10px; font-weight: 600;">CLSS and In-Person only</td>
+                <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700;">14,200</td>
+                <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono);">6.71%</td>
+              </tr>
+              <tr onclick="selectVennRegion('clss_only')" style="cursor:pointer; border-bottom: 1px solid var(--surface-border);">
+                <td style="padding: 6px 10px; font-weight: 600;">CLSS only</td>
+                <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700;">12,809</td>
+                <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono);">6.05%</td>
+              </tr>
+              <tr onclick="selectVennRegion('in_person_only')" style="cursor:pointer; border-bottom: 1px solid var(--surface-border);">
+                <td style="padding: 6px 10px; font-weight: 600;">In-Person (Workshops + DO) only</td>
+                <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700;">5,537</td>
+                <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono);">2.62%</td>
+              </tr>
+              <tr onclick="selectVennRegion('digital_inperson')" style="cursor:pointer; border-bottom: 2px solid var(--surface-border);">
+                <td style="padding: 6px 10px; font-weight: 600;">Digital and In-Person only</td>
+                <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono); font-weight: 700;">4,322</td>
+                <td style="padding: 6px 10px; text-align: right; font-family: var(--font-mono);">2.04%</td>
+              </tr>
+              <tr style="background: #F8FAFC;">
+                <td style="padding: 7px 10px; font-weight: 800;">Total Unique Verified Teachers</td>
+                <td style="padding: 7px 10px; text-align: right; font-family: var(--font-mono); font-weight: 800;">211,546</td>
+                <td style="padding: 7px 10px; text-align: right; font-family: var(--font-mono); font-weight: 800;">100.00%</td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.5rem;">
+            Note: All 7 groups use verified AA1234 employee IDs, including mapped DIKSHA IDs for PLC (101,214 teachers) and PSP Batch 3 (18,627 teachers). Combined In-Person + CLSS + DO reach is 78,700.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1C: NEXT ANNUAL YEAR ACTION POINTS (AY 2027-28) -->
+    <div class="panel" id="next-year-action-panel" style="margin-bottom: 1.5rem; border-top: 4px solid #059669;">
+      <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: flex-start;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; flex-wrap: wrap;">
+            <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #DCFCE7; color: #166534; padding: 2px 8px; border-radius: 9999px; border: 1px solid #86EFAC;">NEXT ANNUAL YEAR ACTION PLAN</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Grounded in Verified Program Records (with EDS Findings Clearly Badged)</span>
+          </div>
+          <div class="panel-title">Priority Actions for Next School Year Across All 4 Tracks</div>
+          <div class="panel-desc">Clear, numbered steps for state officers, district trainers, and cluster leads based on verified attendance, test scores, and feedback forms.</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 0.75rem;">
+        <!-- Track 1: Digital -->
+        <div style="background: #F8FAFC; border: 1px solid var(--surface-border); border-top: 3px solid #0284C7; border-radius: 10px; padding: 1rem;">
+          <div style="font-size: 0.85rem; font-weight: 800; color: #0369A1; margin-bottom: 0.5rem;">1. Digital Courses (DIKSHA)</div>
+          <ul style="margin: 0; padding-left: 1.1rem; font-size: 0.78rem; color: var(--text-body); line-height: 1.55;">
+            <li style="margin-bottom: 0.45rem;"><strong>Fix Course 4 drop-off:</strong> Completion falls from 85.62% in Course 1 (133,811 enrolled) to 21.21% in Course 4 (6,487 of 30,590; 45.60% avg score). Split Course 4 into 3-minute clips and add helpful quiz hints.</li>
+            <li style="margin-bottom: 0.45rem;"><strong>Lift early childhood scores:</strong> ECE Course 2 averages 38.46% and Course 3 averages 45.40% (vs 79.55% in NAS). Add short classroom demo videos.</li>
+            <li style="margin-bottom: 0.45rem;"><strong>Capture Employee IDs at sign-up:</strong> Require AA1234 IDs on DIKSHA so records do not lose 101,214 PLC teachers to unmapped numeric IDs.</li>
+            <li><strong>Invite Digital-only teachers to clusters:</strong> 132,846 teachers (62.80%) only did online courses. Send WhatsApp invites before monthly cluster meetings.</li>
+          </ul>
+        </div>
+
+        <!-- Track 2: CLSS -->
+        <div style="background: #F8FAFC; border: 1px solid var(--surface-border); border-top: 3px solid #059669; border-radius: 10px; padding: 1rem;">
+          <div style="font-size: 0.85rem; font-weight: 800; color: #047857; margin-bottom: 0.5rem;">2. Monthly Cluster Meetings (CLSS)</div>
+          <ul style="margin: 0; padding-left: 1.1rem; font-size: 0.78rem; color: var(--text-body); line-height: 1.55;">
+            <li style="margin-bottom: 0.45rem;"><strong>Move November round to early December:</strong> Nov 2025 turnout fell to 13,658 (37.3% return rate) during Diwali and harvest, while Nov 2026 recovered to 22,154.</li>
+            <li style="margin-bottom: 0.45rem;"><strong>Turn 1-time visitors into 3-round regulars:</strong> Single-round return is 52.0% to 54.2%, while 3-round regulars (5,839 teachers) returned at 68.4% next month and 85.5% across 2 months.</li>
+            <li style="margin-bottom: 0.45rem;"><strong>Add a 10-minute school debrief:</strong> Have attending teachers share one method with their Headmaster and colleagues back at school.</li>
+            <li><strong>Fix Humanities support <span class="eds-badge" style="font-size:0.62rem;font-family:var(--font-mono);font-weight:800;background:#F3E8FF;color:#6B21A8;border:1px solid #C084FC;padding:1px 5px;border-radius:9999px;">EDS Study (N=60)</span>:</strong> Give Hindi and Social Science teachers printed 15-minute dialogue cards to close the gap with Maths and Science (87.5% vs 0% to 18.2%).</li>
+          </ul>
+        </div>
+
+        <!-- Track 3: DO -->
+        <div style="background: #F8FAFC; border: 1px solid var(--surface-border); border-top: 3px solid #7C3AED; border-radius: 10px; padding: 1rem;">
+          <div style="font-size: 0.85rem; font-weight: 800; color: #6D28D9; margin-bottom: 0.5rem;">3. District Orientation (DO)</div>
+          <ul style="margin: 0; padding-left: 1.1rem; font-size: 0.78rem; color: var(--text-body); line-height: 1.55;">
+            <li style="margin-bottom: 0.45rem;"><strong>Same-month certification rule:</strong> Only facilitators whose AA1234 code appears in that month's DO roster may lead that month's cluster meeting.</li>
+            <li style="margin-bottom: 0.45rem;"><strong>Run a 5-day pre-session roster check:</strong> Automatically flag DO-trained staff who are not assigned a cluster and clusters led by uncertified staff.</li>
+            <li><strong>Fix digital and AI tool support:</strong> Facilitator comments about portal and AI issues jumped to 24.73% in Nov 2026 cluster feedback (and 15.14% in DO). Send simple offline guides before tech-heavy rounds.</li>
+          </ul>
+        </div>
+
+        <!-- Track 4: In-Person -->
+        <div style="background: #F8FAFC; border: 1px solid var(--surface-border); border-top: 3px solid #D97706; border-radius: 10px; padding: 1rem;">
+          <div style="font-size: 0.85rem; font-weight: 800; color: #B45309; margin-bottom: 0.5rem;">4. In-Person Workshops (STT, BTT, SRG)</div>
+          <ul style="margin: 0; padding-left: 1.1rem; font-size: 0.78rem; color: var(--text-body); line-height: 1.55;">
+            <li style="margin-bottom: 0.45rem;"><strong>Fix unlaunched batches:</strong> 274 of 548 planned BTT batches in 15th-cycle tracking never launched (49 of 217 in Batch Launch Status), even though launched batches hit 95.50% attendance. Require venue sign-off 14 days early.</li>
+            <li style="margin-bottom: 0.45rem;"><strong>Redesign Science and Social Science modules:</strong> MT Science gained only +2.61 pp and Social Science +1.58 pp (vs 10 pp target), and Teachers missed the 15 pp target in all 3 subjects.</li>
+            <li><strong>Fix feedback forms:</strong> Store 1 to 4 numeric scores with Hindi/English labels (never bare A/B/C/D codes), require Role and AA1234 ID, remove duplicate rows, and measure SRG pre/post scores.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
 
     <!-- SECTION 2: MASTER SLICER DRILLDOWN -->
     <div class="panel" id="drilldown-panel">
@@ -5949,11 +6400,11 @@ Exact model predictions testing each concrete intervention across the state teac
       <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem;">
         <div>
           <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
-            <span style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: var(--blue-subtle); color: var(--blue-primary); padding: 2px 7px; border-radius: 4px; border: 1px solid var(--blue-border);">PREDICTIVE SCENARIO SIMULATOR</span>
-            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Powered by Google TabFM Foundation Model (24-Layer PyTorch Architecture)</span>
+            <span class="eds-badge" style="font-size: 0.68rem; font-family: var(--font-mono); font-weight: 800; background: #F3E8FF; color: #6B21A8; padding: 2px 8px; border-radius: 9999px; border: 1px solid #C084FC;">EDS Study (Separate Research, N=60 Cohort)</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Scenario Model Built on the Separate EDS Study Cohort</span>
           </div>
-          <div class="panel-title">Policy Decision Simulator: What Happens When We Shift Key Levers?</div>
-          <div class="panel-desc">Drag the policy sliders below to simulate state-wide teacher retention gains and student impact based on TabFM counterfactual models.</div>
+          <div class="panel-title">Policy Decision Simulator: What Happens When We Shift Key Actions?</div>
+          <div class="panel-desc">Move the sliders below to see how calendar timing, shorter online courses, and smaller workshop groups change estimated teacher retention in the EDS study model.</div>
         </div>
         <button onclick="resetSimulator()" class="slicer-reset-btn" style="padding: 4px 10px; font-size: 0.75rem;">Reset Sliders</button>
       </div>
@@ -6507,7 +6958,7 @@ Exact model predictions testing each concrete intervention across the state teac
   const stateData = {
     totalUnique: 228143,
     inpersonCadre: 80035,
-    feedbackCount: 26034,
+    feedbackCount: 60, // Separate EDS study sample N=60
     relevancePct: 91,
     timeline: [
       { year: 'AY 2022-23', label: 'AY 22-23', active: 130561, cumulative: 130086, digital: 130561, clss: 0, do: 0, otherInp: 0, x: 140 },
@@ -6633,7 +7084,7 @@ Exact model predictions testing each concrete intervention across the state teac
       },
       ALL: {
         title: "All Training Programs Across 5 Academic Years",
-        body: "Across 5 Academic Years (AY 2022-23 to AY 2026-27), 228,143 unique confirmed government teachers took part in 19 state professional development programs, with 26,034 teachers demonstrating verified classroom practice transfer across all 55 districts.",
+        body: "Across 5 Academic Years (AY 2022-23 to AY 2026-27), 228,143 unique confirmed government teachers took part in 19 state professional development programs, and a separate EDS study (N=60 teachers across 35 districts) found 48.0% observed classroom practice adoption.",
         active: 228143,
         clssTeachers: 54238,
         doCadre: 12648,
@@ -7270,7 +7721,7 @@ Exact model predictions testing each concrete intervention across the state teac
       "pedagogyMeta": "Statewide classroom pedagogy alignment in CLSS",
       "feedback": "48.0%",
       "feedbackNum": 48.0,
-      "feedbackMeta": "Demonstrated core pedagogy in unannounced classroom visits (26,034 teachers)",
+      "feedbackMeta": "Observed classroom teaching score from separate EDS study (N=60 teachers, 35 districts)",
       "relevance": "-43.0%",
       "relevanceNum": -43.0,
       "relevanceMeta": "91.0% perceived utility vs 48.0% observed classroom practice adoption",
@@ -7307,7 +7758,7 @@ Exact model predictions testing each concrete intervention across the state teac
       "pedagogyMeta": "Average test score on digital pedagogy quizzes",
       "feedback": "48.0%",
       "feedbackNum": 48.0,
-      "feedbackMeta": "Demonstrated core pedagogy in unannounced classroom visits (26,034 teachers)",
+      "feedbackMeta": "Observed classroom teaching score from separate EDS study (N=60 teachers, 35 districts)",
       "relevance": "-43.0%",
       "relevanceNum": -43.0,
       "relevanceMeta": "91.0% perceived utility vs 48.0% observed classroom practice adoption",
@@ -7344,7 +7795,7 @@ Exact model predictions testing each concrete intervention across the state teac
       "pedagogyMeta": "Classroom pedagogy alignment score verified by observers",
       "feedback": "48.0%",
       "feedbackNum": 48.0,
-      "feedbackMeta": "Demonstrated core pedagogy in unannounced classroom visits (26,034 teachers)",
+      "feedbackMeta": "Observed classroom teaching score from separate EDS study (N=60 teachers, 35 districts)",
       "relevance": "-43.0%",
       "relevanceNum": -43.0,
       "relevanceMeta": "91.0% perceived utility vs 48.0% observed classroom practice adoption",
@@ -7381,7 +7832,7 @@ Exact model predictions testing each concrete intervention across the state teac
       "pedagogyMeta": "Master trainer pedagogy evaluation benchmark",
       "feedback": "48.0%",
       "feedbackNum": 48.0,
-      "feedbackMeta": "Demonstrated core pedagogy in unannounced classroom visits (26,034 teachers)",
+      "feedbackMeta": "Observed classroom teaching score from separate EDS study (N=60 teachers, 35 districts)",
       "relevance": "-43.0%",
       "relevanceNum": -43.0,
       "relevanceMeta": "91.0% perceived utility vs 48.0% observed classroom practice adoption",
@@ -7418,7 +7869,7 @@ Exact model predictions testing each concrete intervention across the state teac
       "pedagogyMeta": "Subject pedagogy assessment average across in-person cohorts",
       "feedback": "48.0%",
       "feedbackNum": 48.0,
-      "feedbackMeta": "Demonstrated core pedagogy in unannounced classroom visits (26,034 teachers)",
+      "feedbackMeta": "Observed classroom teaching score from separate EDS study (N=60 teachers, 35 districts)",
       "relevance": "-43.0%",
       "relevanceNum": -43.0,
       "relevanceMeta": "91.0% perceived utility vs 48.0% observed classroom practice adoption",
@@ -9514,7 +9965,7 @@ Exact model predictions testing each concrete intervention across the state teac
       "pedagogyMeta": "Statewide classroom pedagogy alignment in CLSS",
       "feedback": "48.0%",
       "feedbackNum": 48.0,
-      "feedbackMeta": "Demonstrated core pedagogy in unannounced classroom visits (26,034 teachers)",
+      "feedbackMeta": "Observed classroom teaching score from separate EDS study (N=60 teachers, 35 districts)",
       "relevance": "-43.0%",
       "relevanceNum": -43.0,
       "relevanceMeta": "91.0% perceived utility vs 48.0% observed classroom practice adoption",
@@ -9551,7 +10002,7 @@ Exact model predictions testing each concrete intervention across the state teac
       "pedagogyMeta": "Average test score on digital pedagogy quizzes",
       "feedback": "48.0%",
       "feedbackNum": 48.0,
-      "feedbackMeta": "Demonstrated core pedagogy in unannounced classroom visits (26,034 teachers)",
+      "feedbackMeta": "Observed classroom teaching score from separate EDS study (N=60 teachers, 35 districts)",
       "relevance": "-43.0%",
       "relevanceNum": -43.0,
       "relevanceMeta": "91.0% perceived utility vs 48.0% observed classroom practice adoption",
@@ -9588,7 +10039,7 @@ Exact model predictions testing each concrete intervention across the state teac
       "pedagogyMeta": "Classroom pedagogy alignment score verified by observers",
       "feedback": "48.0%",
       "feedbackNum": 48.0,
-      "feedbackMeta": "Demonstrated core pedagogy in unannounced classroom visits (26,034 teachers)",
+      "feedbackMeta": "Observed classroom teaching score from separate EDS study (N=60 teachers, 35 districts)",
       "relevance": "-43.0%",
       "relevanceNum": -43.0,
       "relevanceMeta": "91.0% perceived utility vs 48.0% observed classroom practice adoption",
@@ -9625,7 +10076,7 @@ Exact model predictions testing each concrete intervention across the state teac
       "pedagogyMeta": "Master trainer pedagogy evaluation benchmark",
       "feedback": "48.0%",
       "feedbackNum": 48.0,
-      "feedbackMeta": "Demonstrated core pedagogy in unannounced classroom visits (26,034 teachers)",
+      "feedbackMeta": "Observed classroom teaching score from separate EDS study (N=60 teachers, 35 districts)",
       "relevance": "-43.0%",
       "relevanceNum": -43.0,
       "relevanceMeta": "91.0% perceived utility vs 48.0% observed classroom practice adoption",
@@ -9662,7 +10113,7 @@ Exact model predictions testing each concrete intervention across the state teac
       "pedagogyMeta": "Subject pedagogy assessment average across in-person cohorts",
       "feedback": "48.0%",
       "feedbackNum": 48.0,
-      "feedbackMeta": "Demonstrated core pedagogy in unannounced classroom visits (26,034 teachers)",
+      "feedbackMeta": "Observed classroom teaching score from separate EDS study (N=60 teachers, 35 districts)",
       "relevance": "-43.0%",
       "relevanceNum": -43.0,
       "relevanceMeta": "91.0% perceived utility vs 48.0% observed classroom practice adoption",
@@ -10547,10 +10998,10 @@ Exact model predictions testing each concrete intervention across the state teac
   };
 
   const INPERSON_PRACTICE_DATA = {
-    'ALL':       { rows: [{ l:'Handbook Clarity', v: 3.43, c:'#059669' }, { l:'Trainer Readiness', v: 3.28, c:'#0071E3' }, { l:'Hands-On Role-Play', v: 1.37, c:'#DC2626' }], sub: '50,864 survey records combined' },
-    'POST_COVID':{ rows: [{ l:'Handbook Clarity', v: 3.43, c:'#059669' }, { l:'Trainer Readiness', v: 3.28, c:'#0071E3' }, { l:'Hands-On Role-Play', v: 1.37, c:'#DC2626' }], sub: 'STT post-Covid quality ratings' },
-    'AY 2023-24':{ rows: [{ l:'Cascade Delivery (BTT)', v: 3.1, c:'#0071E3' }, { l:'Block Facilitation', v: 2.9, c:'#D97706' }, { l:'Hands-On Practice', v: 1.5, c:'#DC2626' }], sub: 'BTT survey ratings (6,562 records)' },
-    'AY 2024-25':{ rows: [{ l:'Handbook Clarity', v: 3.43, c:'#059669' }, { l:'Trainer Readiness', v: 3.28, c:'#0071E3' }, { l:'Hands-On Role-Play', v: 1.37, c:'#DC2626' }], sub: 'STT survey ratings (50,864 records)' },
+    'ALL':       { rows: [{ l:'Full Inclusion (C+D)', v: 95.3, c:'#059669' }, { l:'Material Help (C+D)', v: 94.0, c:'#0071E3' }, { l:'Activities (C+D)', v: 93.5, c:'#0284C7' }, { l:'Venue Quality (C+D)', v: 86.3, c:'#D97706' }], sub: '50,864 STT records (% C+D on 1-4 scale)' },
+    'POST_COVID':{ rows: [{ l:'Full Inclusion (C+D)', v: 95.3, c:'#059669' }, { l:'Material Help (C+D)', v: 94.0, c:'#0071E3' }, { l:'Activities (C+D)', v: 93.5, c:'#0284C7' }, { l:'Venue Quality (C+D)', v: 86.3, c:'#D97706' }], sub: 'STT post-Covid positive ratings (% C+D)' },
+    'AY 2023-24':{ rows: [{ l:'BTT Attendance Rate', v: 95.5, c:'#059669' }, { l:'Batches Launched', v: 77.4, c:'#0071E3' }, { l:'15th Cycle Launched', v: 50.0, c:'#DC2626' }], sub: 'BTT 23-24 attendance & launch rate (%)' },
+    'AY 2024-25':{ rows: [{ l:'Full Inclusion (C+D)', v: 95.3, c:'#059669' }, { l:'Material Help (C+D)', v: 94.0, c:'#0071E3' }, { l:'Activities (C+D)', v: 93.5, c:'#0284C7' }, { l:'Venue Quality (C+D)', v: 86.3, c:'#D97706' }], sub: 'STT 24-25 survey ratings (50,864 records)' },
     'AY 2022-23':{ rows: [{ l:'No survey data', v: 0, c:'#94A3B8' }], sub: 'No in-person program this year' },
     'COVID':     { rows: [{ l:'No survey data', v: 0, c:'#94A3B8' }], sub: 'No in-person program (Covid era)' },
     'AY 2025-26':{ rows: [{ l:'No survey data', v: 0, c:'#94A3B8' }], sub: 'No BTT/STT batch in AY 2025-26' },
@@ -10749,15 +11200,15 @@ Exact model predictions testing each concrete intervention across the state teac
 
       <!-- Track 2 Arrow -->
       <line x1="575" y1="136" x2="575" y2="152" stroke="#CBD5E1" stroke-width="2"/>
-      <polygon points="575,155 571,148 579,148" fill="#059669"/>
-      <text x="582" y="147" font-size="8.5" font-weight="700" fill="#059669">48.0% classroom transfer rate</text>
+      <polygon points="575,155 571,148 579,148" fill="#7C3AED"/>
+      <text x="582" y="147" font-size="8.5" font-weight="700" fill="#6B21A8">EDS Study (N=60): 48.0% practice</text>
 
-      <!-- TRACK 2: Box 2 (High Fidelity) -->
+      <!-- TRACK 2: Box 2 (Verified Multi-Channel Bridge) -->
       <g>
         <rect x="455" y="157" width="240" height="48" rx="7" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
-        <text x="575" y="172" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">2. High Classroom Fidelity</text>
-        <text x="575" y="190" font-size="13.5" font-weight="800" fill="#059669" font-family="monospace" text-anchor="middle">26,034 (11.4%)</text>
-        <text x="575" y="201" font-size="7.5" font-weight="600" fill="#64748B" text-anchor="middle">Scoring ≥70% on Observed Pedagogy Rubric</text>
+        <text x="575" y="172" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">2. CLSS 12-Round Total Reach</text>
+        <text x="575" y="190" font-size="13.5" font-weight="800" fill="#059669" font-family="monospace" text-anchor="middle">68,841 Verified</text>
+        <text x="575" y="201" font-size="7.5" font-weight="600" fill="#64748B" text-anchor="middle">All 12 Rounds (Sep 2024 to Nov 2026)</text>
       </g>
 
       <!-- Convergence to Bridge Lines -->
@@ -10769,10 +11220,10 @@ Exact model predictions testing each concrete intervention across the state teac
 
       <!-- Blended Cadre Bridge Box -->
       <g>
-        <rect x="100" y="233" width="560" height="50" rx="8" fill="#F8FAFC" stroke="#334155" stroke-width="1.8"/>
-        <text x="380" y="247" font-size="9" font-weight="800" fill="#334155" text-anchor="middle" letter-spacing="0.04em">BLENDED CADRE BRIDGE (TRACK INTERSECTION)</text>
-        <text x="380" y="263" font-size="12" font-weight="800" fill="#0F172A" font-family="monospace" text-anchor="middle">34,700 Teachers Completed Both Tracks (Digital Modules + Cluster Meetings)</text>
-        <text x="380" y="276" font-size="8.5" font-weight="600" fill="#64748B" text-anchor="middle">90,384 Digital Only   •   34,241 Cluster Only   •   Multi-Year Verified Cadre N=216,954</text>
+        <rect x="65" y="233" width="630" height="50" rx="8" fill="#F8FAFC" stroke="#334155" stroke-width="1.8"/>
+        <text x="380" y="247" font-size="9" font-weight="800" fill="#334155" text-anchor="middle" letter-spacing="0.04em">VERIFIED 3-CHANNEL REACH OVERLAP (AA1234 EXACT SUM = 211,546)</text>
+        <text x="380" y="263" font-size="11.5" font-weight="800" fill="#0F172A" font-family="monospace" text-anchor="middle">60,354 Multi-Channel Teachers (25,549 All 3 + 16,283 Dig/CLSS + 14,200 CLSS/IP + 4,322 Dig/IP)</text>
+        <text x="380" y="276" font-size="8.5" font-weight="600" fill="#64748B" text-anchor="middle">132,846 Digital Only  |  12,809 CLSS Only  |  5,537 In-Person Only  |  Total = 211,546 (100.0%)</text>
       </g>
     `;
 
@@ -11342,15 +11793,15 @@ Exact model predictions testing each concrete intervention across the state teac
       label: 'Verified In-Person Participants',
       val: '80,035',
       sub: 'General Pedagogy (6,541), Subject Pedagogy (41,883) & CRO SRG (263)',
-      surveysLabel: 'Practical Classroom Utility',
-      surveys: '41.2%',
-      surveysSub: 'Teachers citing actionable routines (vs 82% general readiness)',
-      clarityLabel: 'Handbook & Trainer Readiness',
-      clarity: '3.43 / 4.00',
-      claritySub: 'Trainer readiness rated 3.28 / 4.00 (82.0%)',
-      practiceLabel: 'Hands-On Role-Play Rating',
-      practice: '1.37 / 4.00',
-      practiceSub: 'Critical gap in 100-teacher lecture halls',
+      surveysLabel: 'Overall Satisfaction (C+D)',
+      surveys: '93.1%',
+      surveysSub: 'Teachers 93.12% | MTs 95.54% (50,864 STT forms)',
+      clarityLabel: 'Activity & Material Rating',
+      clarity: '93.5%',
+      claritySub: 'Activities 93.50% | Inclusion 95.28% | Materials 93.99%',
+      practiceLabel: 'Science & SSt Pre-Post Gain',
+      practice: '+1.58 pp',
+      practiceSub: 'MT SSt +1.58 pp, Sci +2.61 pp vs 10 pp target',
       ctxTitle: 'All In-Person Workshops Combined (AY 2023-24 to 2024-25)',
       ctxBadge: '3 Source Programs',
       ctxDesc: 'Includes General Pedagogy (BTT, 6,541 verified), Subject Pedagogy (Maths/Sci/SSt, 41,883 verified), and CRO SRG Leadership Trainers (263 verified). Use the WORKSHOP dropdown above to isolate any specific intervention.'
@@ -11381,15 +11832,15 @@ Exact model predictions testing each concrete intervention across the state teac
       surveysLabel: 'STT Feedback Forms',
       surveys: '50,864',
       surveysSub: 'Subject Teacher Training survey responses analyzed',
-      clarityLabel: 'Handbook Clarity Rating',
-      clarity: '3.43 / 4.00',
-      claritySub: 'Trainer readiness rated 3.28 / 4.00 (82.0%)',
-      practiceLabel: 'Hands-On Role-Play Rating',
-      practice: '1.37 / 4.00',
-      practiceSub: '100-teacher lecture halls blocked peer practice',
+      clarityLabel: 'Activity & Material Rating',
+      clarity: '93.5%',
+      claritySub: 'Activities 93.50% | Inclusion 95.28% | Materials 93.99%',
+      practiceLabel: 'Venue & Facilities (C+D)',
+      practice: '86.3%',
+      practiceSub: 'Teachers 86.29% vs Master Trainers 95.06%',
       ctxTitle: 'Subject Pedagogy Training (Maths, Science & Social Science, AY 2024-25)',
       ctxBadge: '41,883 Verified | 50,864 Surveys',
-      ctxDesc: 'Large-scale subject workshops delivered strong handbook clarity (3.43/4.00) and trainer readiness (3.28/4.00), but 80 to 100 teacher halls collapsed hands-on role-play to 1.37/4.00.'
+      ctxDesc: 'Large-scale subject workshops achieved 93.12% Teacher satisfaction and 93.50% activity ratings (fixing the old inverted A/B/C/D export bug). However, Science (+2.61 pp) and Social Science (+1.58 pp) missed the +10 pp test-gain target.'
     },
     'CRO_SRG': {
       badge: 'CRO SRG Trainers (24-25)',
@@ -13260,7 +13711,85 @@ function scrollToSection(sectionId) {
     if (typeof renderCascadeExceptionMap === 'function') renderCascadeExceptionMap();
   });
 
-  </script>
+  
+
+  const VENN_REGIONS = {
+    digital_only: {
+      title: 'Digital (DIKSHA) Only: 132,846 teachers (62.80%)',
+      desc: 'Completed online courses on DIKSHA but have no record in CLSS cluster meetings or In-Person workshops. Priority group to invite into monthly school clusters.'
+    },
+    clss_only: {
+      title: 'CLSS Cluster Meetings Only: 12,809 teachers (6.05%)',
+      desc: 'Attended monthly Shaikshik Samwaad cluster sessions without online DIKSHA or In-Person workshop records.'
+    },
+    in_person_only: {
+      title: 'In-Person Workshops & DO Only: 5,537 teachers (2.62%)',
+      desc: 'Attended BTT, STT, CRO SRG, or District Orientation without DIKSHA or CLSS cluster attendance.'
+    },
+    digital_clss: {
+      title: 'Digital + CLSS Only: 16,283 teachers (7.70%)',
+      desc: 'Combined online DIKSHA courses with monthly Shaikshik Samwaad cluster meetings.'
+    },
+    digital_inperson: {
+      title: 'Digital + In-Person Only: 4,322 teachers (2.04%)',
+      desc: 'Completed online DIKSHA modules and attended In-Person workshops or DO, without CLSS cluster records.'
+    },
+    clss_inperson: {
+      title: 'CLSS + In-Person Only: 14,200 teachers (6.71%)',
+      desc: 'Active in both face-to-face workshops/DO and monthly CLSS cluster meetings, without DIKSHA records.'
+    },
+    all_three: {
+      title: 'All 3 Channels Combined: 25,549 teachers (12.08%)',
+      desc: 'These teachers completed Digital DIKSHA courses, attended CLSS cluster meetings, and joined In-Person workshops or District Orientation.'
+    }
+  };
+
+  function selectVennRegion(key) {
+    const info = VENN_REGIONS[key] || VENN_REGIONS.all_three;
+    const tEl = document.getElementById('venn-detail-title');
+    const dEl = document.getElementById('venn-detail-desc');
+    if (tEl) tEl.textContent = info.title;
+    if (dEl) dEl.textContent = info.desc;
+  }
+
+
+  const IPT_EXPLORER_DATA = {"IPT_V2": {"title": "IPT Teacher Participant Feedback Form V2 (28 Question/Metadata Rows)", "cols": ["Row", "Part", "Q#", "Question (Hindi / English)", "Aligned RF Indicator"], "rows": [["4", "भाग 1 - बुनियादी जानकारी   |   Part 1 - Basic Info", "unnumbered", "Employee code", "-"], ["5", "भाग 1 - बुनियादी जानकारी   |   Part 1 - Basic Info", "unnumbered", "District/Block | (Based on training type (SRG/MT/Teacher) geographical details to be asked", "-"], ["6", "भाग 1 - बुनियादी जानकारी   |   Part 1 - Basic Info", "unnumbered", "तिथि: | Date:", "-"], ["8", "भाग 2 - प्रशिक्षण के विषय   |   Part 2 - Training Topics", "1", "शामिल किए गए विषय, क्या वे आपकी कक्षा पढ़ाने में सीधे उपयोगी होंगे ? | Will the topics covered directly help you teach your class?", "-"], ["9", "भाग 2 - प्रशिक्षण के विषय   |   Part 2 - Training Topics", "2", "आज जो पढ़ाया गया, वह आपकी कक्षा के स्तर/विषय के अनुसार सही था? | Was today's content matched to your class level / subject?", "-"], ["11", "भाग 3 - प्रशिक्षक का तरीका   |   Part 3 - Facilitation", "3", "जब आपने कोई सवाल पूछा, प्रशिक्षक ने कैसे जवाब दिया? | When you asked a question, how did the facilitator respond?", "-"], ["12", "भाग 3 - प्रशिक्षक का तरीका   |   Part 3 - Facilitation", "4", "प्रशिक्षण में कितनी बार आपको बोलने/भाग लेने का मौका मिला? | How often did you get a chance to speak or participate?", "-"], ["13", "भाग 3 - प्रशिक्षक का तरीका   |   Part 3 - Facilitation", "5", "जब प्रशिक्षण कक्ष में कोई उलझन या असहमति हुई, प्रशिक्षक ने क्या किया? | When there was confusion or disagreement, what did the facilitator do?", "-"], ["15", "भाग 4 - सामग्री (हैंडआउट/किताब)   |   Part 4 - Materials (Handouts/Booklet)", "6", "क्या आपको प्रशिक्षण से संबन्धित सामग्री प्राप्त हुआ?  | Did you receive material related to training?", "5.6) % of SRGs (who attened the training) who got training resources (i.e., trainer`s module, TLMs, etc.). | 6.4) Same for MTs | 9.2) Same for Teachers"], ["16", "भाग 4 - सामग्री (हैंडआउट/किताब)   |   Part 4 - Materials (Handouts/Booklet)", "unnumbered", "Did Master trainer/facilitator used appropriate TLMs, while training teachers? (This will be asked in block-level training) | (Science TLM: Bulb, Wire, Battery, Litmus paper, etc.)", "Proxy to the indicator 6.5) % of MTs who got training resources (i.e., required TLMs for training, etc.)"], ["17", "भाग 4 - सामग्री (हैंडआउट/किताब)   |   Part 4 - Materials (Handouts/Booklet)", "7", "दिया गया हैंडआउट/सामग्री आपने कितना इस्तेमाल किया? | How much did you actually use the handout/material given?", "-"], ["18", "भाग 4 - सामग्री (हैंडआउट/किताब)   |   Part 4 - Materials (Handouts/Booklet)", "8", "सामग्री की भाषा और उदाहरण समझने में कैसे लगे? | How easy was the language and examples in the material to understand?", "-"], ["19", "भाग 4 - सामग्री (हैंडआउट/किताब)   |   Part 4 - Materials (Handouts/Booklet)", "unnumbered", "प्रशिक्षण योजना या सामग्री, प्रतिभागी के स्तर के कितने अनुकूल है", "15.1) % of training plans/materials that score =>60% on \"appropriateness to participant level\""], ["20", "भाग 4 - सामग्री (हैंडआउट/किताब)   |   Part 4 - Materials (Handouts/Booklet)", "unnumbered", "प्रशिक्षण योजना या सामग्री, की पूर्णता को कितने अंक देंगे? | (इससे प्रशिक्षण को प्रभावी बनाने हेतु उपयोगी तत्वों की उपलब्धता को समझा जा रहा है)", "15.2) % of training plans/materials that score =>60% on \"completeness\""], ["21", "भाग 4 - सामग्री (हैंडआउट/किताब)   |   Part 4 - Materials (Handouts/Booklet)", "unnumbered", "\"प्रशिक्षण योजना या सामग्री, सहभागिता बढ़ाने हेतु डिज़ाइन की गई है\" इस वाक्य को आप कितने अंक देंगे?", "15.3) % of training plans/materials that score =>60% on \"designed for high engagement\""], ["23", "भाग 5 - गतिविधियाँ एवं अभ्यास   |   Part 5 - Activities & Practice", "9", "गतिविधियों/अभ्यासों ने विषय समझने में मदद की ? | Did the activities help you understand the topic?", "-"], ["24", "भाग 5 - गतिविधियाँ एवं अभ्यास   |   Part 5 - Activities & Practice", "10", "गतिविधियों के लिए समय कैसा रहा? | How was the time given for activities?", "-"], ["26", "भाग 6 - कमरा, बैठक एवं ऑडियो-विज़ुअल   |   Part 6 - Room, Seating & Audio-Visual", "11", "अपनी जगह से आपको स्क्रीन/बोर्ड साफ़ दिखा और आवाज़ साफ़ सुनाई दी? | Could you clearly see the screen/board and hear clearly from your seat?", "-"], ["27", "भाग 6 - कमरा, बैठक एवं ऑडियो-विज़ुअल   |   Part 6 - Room, Seating & Audio-Visual", "12", "बैठने की व्यवस्था (कुर्सी-मेज़, जगह) आपके लिए कैसी रही? | How was the seating arrangement (chairs/desks, space) for you?", "-"], ["28", "भाग 6 - कमरा, बैठक एवं ऑडियो-विज़ुअल   |   Part 6 - Room, Seating & Audio-Visual", "13", "प्रोजेक्टर/स्पीकर/माइक जैसी तकनीकी सुविधाएँ कैसे चलीं? | How well did technical equipment (projector/speaker/mic) work?", "-"], ["30", "भाग 7 - उपस्थिति दर्ज करना   |   Part 7 - Attendance Recording", "14", "आपकी उपस्थिति दर्ज करने की प्रक्रिया कैसी रही? | How was the process of recording your attendance?", "-"], ["32", "भाग 8 - स्थान तक पहुँच   |   Part 8 - Venue Accessibility", "15", "प्रशिक्षण स्थान तक पहुँचने में आपको क्या अनुभव हुआ? | What was your experience reaching the training venue?", "-"], ["34", "भाग 9 - सबसे ज़रूरी सुधार   |   Part 9 - Most Needed Improvement", "16", "अगर सिर्फ एक चीज़ बदली जा सके, तो किसमें सबसे ज़्यादा सुधार चाहिए? | If only ONE thing could be changed, what most needs improvement?", "-"], ["35", "भाग 9 - सबसे ज़रूरी सुधार   |   Part 9 - Most Needed Improvement", "unnumbered", "Poore prashikshan ke aaadhar par sahajkartaon ko aap kitna rate karenge?", "Proxy to 5.3) % of sessions (facilitated by Peepul) who got excellent rating on their facilitation by participants/SRGs (4/5 out of 5)"], ["36", "भाग 9 - सबसे ज़रूरी सुधार   |   Part 9 - Most Needed Improvement", "unnumbered", "पूर्ण अनुभव के आधार पर प्रशिक्षण को कितना रेट करेंगे? | (1 - सबसे कम उपयुक्त, 5 - सबसे अधिक उपयुक्त)", "15.4) # of observed Peepul-led trainings, where participants shared that the training was useful out of all observed trainings (avg score of 3 or above). (responses from SRG will be counted for Peepul-led training)."], ["38", "भाग 10 - आपकी राय (खुले सवाल)   |   Part 10 - Your Thoughts (Open-ended)", "17", "आगे किस विषय/थीम पर प्रशिक्षण चाहेंगे? | Which topic/theme would you like training on next?", "-"], ["39", "भाग 10 - आपकी राय (खुले सवाल)   |   Part 10 - Your Thoughts (Open-ended)", "18", "पढ़ाते समय किस विषय/थीम में आपको अभी सबसे ज़्यादा सहायता चाहिए? | Which topic/theme do you currently need the most support with?", "-"], ["40", "भाग 10 - आपकी राय (खुले सवाल)   |   Part 10 - Your Thoughts (Open-ended)", "19", "कोई और बात जो आप बताना चाहें? | Anything else you'd like to share?", "-"]]}, "STT_RAW": {"title": "STT 24-25 Feedback Raw Sheet (50,864 rows x 25 columns)", "cols": ["#", "Column / Question", "Non-Null", "Fill %", "Unique", "Sample Values"], "rows": [["1", "Training name", "1,742", "3.42%", "1", "IPSST"], ["2", "Participant", "50,864", "100.0%", "2", "Master Trainer; Teacher"], ["3", "Subject", "50,864", "100.0%", "3", "Maths; Science; Social Science"], ["4", "DistrictName", "50,864", "100.0%", "52", "Sehore; Neemuch; Datia"], ["5", "BlockName", "50,864", "100.0%", "320", "ASHTA; NEEMUCH; DATIA"], ["6", "EndDate", "50,864", "100.0%", "462", "45825; 45829; 45832"], ["7", "SubmittedOn", "50,864", "100.0%", "50,773", "45825.734745636575; 45829.73065590278; 45825.7204533912"], ["8", "EmployeeCode", "50,864", "100.0%", "41,883", "CB1037; BX3994; BY2137"], ["9", "EmployeeName", "50,864", "100.0%", "36,459", "AANAND VERMA; Aarti Rathor; Abadhesh Kumar"], ["10", "एनसीएफ 2023 में आए मुख्य बदलावों को पहचानने में आप कितनी सहजता महसूस करते हैं?", "50,864", "100.0%", "5", "A; B; D"], ["11", "संशोधित कक्षा 6 की पाठ्यपुस्तकों में आए बदलावों को आप कितनी अच्छी तरह समझते हैं?", "50,864", "100.0%", "5", "A; B; C"], ["12", "प्रभावी छात्र सहभागिता रणनीतियों के साथ पाठ योजना बनाने में आप कितनी सहजता महसूस करते हैं?", "50,864", "100.0%", "5", "D; B; C"], ["13", "विद्यार्थी-केंद्रित विज्ञान रणनीतियों पर अन्य शिक्षकों को मेंटरिंग/प्रशिक्षण प्रदान करने में आप कितनी सहजता महसूस करते हैं?", "50,235", "98.76%", "5", "D; C; A"], ["14", "प्रशिक्षण से आपकी समग्र संतुष्टि को रेट करें: (1 = बहुत खराब, 4 = उत्कृष्ट)", "50,864", "100.0%", "5", "D; B; C"], ["15", "प्रस्तुतित प्रशिक्षण मॉड्यूल, कितना समझने योग्य रहा?", "50,864", "100.0%", "5", "A; D; B"], ["16", "सेशन में इंटरैक्टिव गतिविधियां कैसी लगीं? (1 = बहुत खराब, 4 = उत्कृष्ट)", "50,864", "100.0%", "5", "D; C; B"], ["17", "सेशन का समय कैसा लगा?", "50,864", "100.0%", "5", "A; B; C"], ["18", "क्या आपको लगा कि आप इस प्रशिक्षण में पूरी तरह शामिल हो पाए? (1= शामिल नहीं हो पाए, 4=पूरी तरह शामिल)", "50,864", "100.0%", "5", "D; C; A"], ["19", "जो तरीके इस प्रशिक्षण में दिखाए गए, वे व्यावहारिक रूप से कैसे लगे?", "50,864", "100.0%", "5", "B; A; C"], ["20", "मिली हुई सामग्री (मॉड्यूल आदि) कितनी मददगार है? (1= बिल्कुल उपयोगी नहीं लगी, 4= बहुत उपयोगी और काम की)", "50,864", "100.0%", "5", "D; C; A"], ["21", "प्रशिक्षण स्थल एवं अन्य सुविधाएँ (जैसे बैठक व्यवस्था, खाना आदि) गुणवत्तापूर्ण थी (1 = बहुत खराब, 4 = उत्कृष्ट)", "50,864", "100.0%", "5", "D; B; C"], ["22", "आप पाठ योजना के किस भाग को और गहराई से समझना चाहते हैं?", "50,051", "98.4%", "5", "D; C; B"], ["23", "अलग-अलग स्तर के छात्रों के लिए पाठ योजना बनाने में आप कितना सहज महसूस करते हैं? (1=सहजता नहीं है, 4=बहुत सहजता महसूस करते हैं)", "50,051", "98.4%", "5", "B; D; C"], ["24", "स्वयं द्वारा बनाये गए पाठ योजना के अनुसार पढ़ाते समय आपको सबसे अधिक कठिनाई किसमें होती है?", "50,051", "98.4%", "5", "B; D; C"], ["25", "किसी भी कार्यशाला के बाद, आपके लिए कौनसे चीजों को याद रखना सबसे कठिन होता है?", "50,051", "98.4%", "5", "B; A; C"]]}, "BTT_ATT": {"title": "BTT 23-24 GenPed Attendance & Launch Status (6,554 rows)", "cols": ["#", "Column / Question", "Non-Null", "Fill %", "Unique", "Sample Values"], "rows": [["1", "DistrictName", "7,981", "99.99%", "22", "Betul; Bhind; Bhopal"], ["2", "BlockName", "7,981", "99.99%", "77", "AMLA; ATHNER; BETUL"], ["3", "TrainingName", "7,981", "99.99%", "1", "Sevakalin Shikshak Prashikhan Madhyamik Shikshak"], ["4", "BatchNumber", "7,981", "99.99%", "9", "1.0; 2.0; 3.0"], ["5", "EmpCode", "7,981", "99.99%", "6,562", "AE2483; AE2484; AE2492"], ["6", "TotalDays", "7,981", "99.99%", "1", "5.0"], ["7", "Total_Attendance", "7,981", "99.99%", "16", "5.0; 10.0; 6.0"], ["8", "Unnamed: 7", "7,981", "99.99%", "1", "10.0"], ["9", "Unnamed: 8", "7,982", "100.0%", "17", "50.0; 100.0; 60.0"]]}, "CRO_SRG": {"title": "CRO SRG 24-25 Pre/Post Assessment (263 SRGs, 7 Batches)", "cols": ["#", "Column / Question", "Non-Null", "Fill %", "Unique", "Sample Values"], "rows": [["1", "Batch", "263", "100.0%", "7", "Batch 1; Batch 2; Batch 3"], ["2", "District Name", "175", "66.54%", "51", "Betul; Bhopal; Sehore"], ["3", "Block Name", "175", "66.54%", "123", "ATHNER; PHANDA RURAL; BETUL"], ["4", "User ID", "263", "100.0%", "263", "AE4450; AT8813; AE2620"], ["5", "Name", "263", "100.0%", "261", "Rajesh Jhade; Sandhya Jain; Ritesh Kumar Pathade"], ["6", "Pre Test", "263", "100.0%", "2", "Attempted; Unattempted"], ["7", "Post Test", "263", "100.0%", "2", "Attempted; Unattempted"]]}, "RF_26_27": {"title": "IPT Result Framework 2026-27 (Tracking 25-26 Actuals)", "cols": ["#", "Column / Question", "Non-Null", "Fill %", "Unique", "Sample Values"], "rows": [["1", "Unnamed: 0", "0", "0.0%", "0", ""], ["2", "Unnamed: 1", "49", "98.0%", "49", "Programme Overview; Programme Name; Intervention"], ["3", "Unnamed: 2", "48", "96.0%", "6", "CM RISE TPD; In - Person Teacher Training (2026-27); Nature of result"], ["4", "Unnamed: 3", "46", "92.0%", "16", "Programme Output/Outcome/Impact (Definition); Enter the Programme Output/Outcome/Impact definition. This can repeat across multiple rows, in case of multiple indicators.\nCell type: Text; Teachers will be able to engage students in the HBL activities through motivation, feedback and questioning"], ["5", "Unnamed: 4", "46", "92.0%", "46", "Measurable indicators; Mention measurable specific indicators (what we can observe/measure) aligned to the outcome listed in Column C. \nCell type: Text \nInstructions: Please enter ...; Teachers will be able to articulate why motivation and feedback are critical for students as part of their skill development and growth."], ["6", "Unnamed: 5", "4", "8.0%", "4", "Baseline; Mention the Current status of the indicators listed in column D.\nCell type: Percentage; 0.2"], ["7", "Unnamed: 6", "34", "68.0%", "16", "Target; Mention the final targets in terms of % for the indicators listed in Column D. \nCell type: Percentages\nInstructions: We recommend the targets setting activit...; 0.6"], ["8", "Unnamed: 7", "34", "68.0%", "5", "Target achievement year; Mention the year in which program teams plan to achieve this target.\nCell Type: Dropdown\nWe recommend program teams to initially plan targets for the Year 1 ...; Year 1"], ["9", "Unnamed: 8", "22", "44.0%", "16", "Target Achieved\n(Year 2025-26); Mention the achievement of Year1 of the Programme in terms of % for the indicators listed in Column D. This achievement is to be compared to the target we ha...; 0.4"], ["10", "Unnamed: 9", "3", "6.0%", "3", "Target\n(Year 2026-27); Mention the target whiach program teams plan to achieve in year 2026-27.; 1"], ["11", "Unnamed: 10", "3", "6.0%", "3", "Target Achieved\n(Year 2026-27); Mention the achievement of Year 2026-27, in terms of % for the indicators listed in Column E. This achievement is to be compared to the target we had set.; 0.5"], ["12", "Unnamed: 11", "37", "74.0%", "6", "KSM Mapping; Please choose whether the indicator listed in Column D can be classified as knowledge, skill, mindset or Process.\nCell type: Dropdown; Knowledge"], ["13", "Unnamed: 12", "37", "74.0%", "9", "Primary tool of measurement; Please choose the main tool you would employ to measure the indicator mentioned in Column E. \nCell type: Dropdown; Survey"], ["14", "Unnamed: 13", "36", "72.0%", "11", "Timeline to measure this indicator/metric; Mention the month when programme team plan to start data collection on the indicator\nCell type: Dropdown; July"], ["15", "Unnamed: 14", "36", "72.0%", "6", "Frequency of data collection; Mention the frequency of data collection\nCell type: Dropdown; BoY - EoY"], ["16", "Unnamed: 15", "37", "74.0%", "18", "Means of verification (If any); Please mention any form of verification for the data collected through the tool mentioned in column M.\nCell type: Text; Teacher interview during DL school visit"], ["17", "Unnamed: 16", "4", "8.0%", "4", "Activity; Please mention where this particular indicator was covered /emphasized on. Which intervention can we map to this indicator?\nCell type: Text; SL Training"], ["18", "Unnamed: 17", "2", "4.0%", "2", "Indicator definition cum Calculation logic; Please explain what do we mean by the indicator (mentioned in column E) and how do we calculate the indicator."], ["19", "Unnamed: 18", "9", "18.0%", "3", "Remarks; Only applicable in the subject pedagogy trainings; Only applicable in the general pedagogy trainings"]]}};
+
+  function renderIptExplorer() {
+    const sel = document.getElementById('iptDatasetSelect');
+    const searchEl = document.getElementById('iptColSearch');
+    const headEl = document.getElementById('iptExplorerHead');
+    const bodyEl = document.getElementById('iptExplorerBody');
+    const subEl = document.getElementById('iptExplorerSubtitle');
+    if (!sel || !headEl || !bodyEl) return;
+
+    const ds = IPT_EXPLORER_DATA[sel.value] || IPT_EXPLORER_DATA.IPT_V2;
+    const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+    if (subEl) subEl.textContent = ds.title;
+
+    headEl.innerHTML = '<tr style="background: var(--surface-subtle); border-bottom: 2px solid var(--surface-border);">' +
+      ds.cols.map(c => `<th style="padding: 7px 10px; font-weight: 800; color: var(--text-main); position: sticky; top: 0; background: var(--surface-subtle);">${c}</th>`).join('') +
+      '</tr>';
+
+    const filtered = q ? ds.rows.filter(r => r.some(cell => String(cell).toLowerCase().includes(q))) : ds.rows;
+    if (!filtered.length) {
+      bodyEl.innerHTML = `<tr><td colspan="${ds.cols.length}" style="padding: 14px; text-align: center; color: var(--text-muted);">No matching columns or questions found.</td></tr>`;
+      return;
+    }
+    bodyEl.innerHTML = filtered.map(r =>
+      '<tr style="border-bottom: 1px solid var(--surface-border);">' +
+      r.map((cell, idx) => `<td style="padding: 6px 10px; ${idx === 1 ? 'font-weight:600;' : ''} color: var(--text-body);">${String(cell).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</td>`).join('') +
+      '</tr>'
+    ).join('');
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderIptExplorer);
+  } else {
+    renderIptExplorer();
+  }
+
+
+</script>
   <div class="modal-backdrop" id="sourceModal" onclick="if(event.target === this) closeSourceModal()">
 <div class="modal-box">
 <div class="modal-head">
